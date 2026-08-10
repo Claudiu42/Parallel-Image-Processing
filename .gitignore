@@ -39,3 +39,31 @@ documentatie/temp_pascu/
 /*.py
 documentatie/*.py
 documentatie/Documentatie_latex/*.py
+
+# Root generated .md files
+/*.md
+!README.md
+
+# Uploads junk
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Documentatie junk files
+documentatie/*.txt
+documentatie/*.md
+documentatie/*.html
+documentatie/documentatie.tex
+
+# LaTeX generated logs
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
