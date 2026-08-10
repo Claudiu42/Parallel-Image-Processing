@@ -25,6 +25,7 @@ build/
 documentatie/Documentatie_latex/Cod/
 documentatie/Documentatie_latex/figuri/punguta.jpg
 documentatie/declaratie_semnata*
+documentatie/Documentatie_latex/standalone_decl*
 
 # PDFs (usually generated from tex or irrelevant downloads)
 *.pdf
