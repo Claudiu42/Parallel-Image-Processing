@@ -1,0 +1,287 @@
+PARTEA 1: Supliment Teoretic Computer Vision & Paralelizare
+1.1 Analiza Avansată a Operatorilor Liniari și Neliniari pe Imagini
+În prelucrarea digitală a imaginilor, abordările tradiționale bazate strict pe convoluții gaussiene
+și operatori de derivare (precum Sobel) prezintă o deficiență inerentă: caracterul lor izotrop
+provoacă degradarea structurilor de înaltă frecvență spațială. Pentru aplicațiile pretențioase de
+Computer Vision, necesitatea prezervării discontinuităților semnalului (muchiilor) a condus la
+dezvoltarea operatorilor avansați.
+Filtrul Bilateral (Netezirea Neliniară Edge-Preserving)
+Filtrul Bilateral este o tehnică de netezire neliniară ce reprezintă o evoluție masivă față de filtrul
+Gaussian convențional. În loc să calculeze o medie ponderată dependentă exclusiv de distanța
+geometrică dintre pixeli (nucleul spațial), filtrul bilateral introduce un termen suplimentar de
+ponderare care măsoară similaritatea fotometrică (nucleul de domeniu sau "range kernel").
+Matematic, evaluarea intensității pixelului filtrat, $I^{filtered}(x)$, într-o poziție $x$, considerând
+o vecinătate locală $\Omega$, se exprimă prin produsul a două funcții Gaussiene:
+$$I^{filtered}(x) = \frac{1}{W_p} \sum_{x_i \in \Omega} I(x_i) \cdot G_{\sigma_s}(\|x_i - x\|) \cdot
+G_{\sigma_r}(|I(x_i) - I(x)|)$$
+Unde factorul de normalizare $W_p$ asigură conservarea energiei semnalului (suma ponderilor
+este unitară):
+$$W_p = \sum_{x_i \in \Omega} G_{\sigma_s}(\|x_i - x\|) \cdot G_{\sigma_r}(|I(x_i) - I(x)|)$$
+În aceste ecuații, $G_{\sigma_s}$ reprezintă kernelul spațial standard, ponderând sever pixelii
+îndepărtați geometric, iar $G_{\sigma_r}$ este kernelul de domeniu care asignează o pondere
+infimă pixelilor ce prezintă o diferență majoră de intensitate tonală față de pixelul central $x$.
+Această formulare matematică garantează că, la intersecția unei muchii ascuțite, pixelii din
+planul opus al discontinuității nu vor contamina rezultatul, evitându-se fenomenul de "blurring"
+la granița obiectelor. Dacă parametrul dispersiei de domeniu $\sigma_r$ se apropie de infinit,
+influența nucleului de intensitate devine o constantă plată, iar filtrul bilateral decade înapoi
+într-un simplu filtru Gaussian spațial.
+Filtrele de Ascuțire: Unsharp Masking și Amplificarea Laplaciană
+În direcția opusă netezirii acționează operatorii de ascuțire (sharpening), esențiali pentru
+evidențierea texturilor microscopice mascate de difracția lentilelor. Fundamentul matematic al
+ascuțirii este "Unsharp Masking" (USM), un proces prin care se sustrage din imaginea originală o
+variantă "neclară" (unsharp/lowpass) a ei, pentru a izola conținutul de frecvență înaltă, care mai
+apoi este reintrodus în semnalul original cu o scalare proporțională.
+Ecuația generală a transformării USM este:
+$$s(x,y) = i(x,y) + \beta \big( i(x,y) - (i * b)(x,y) \big)$$
+unde $i(x,y)$ este matricea imaginii originale, $b(x,y)$ este masca filtrului trece-jos (uzual
+Gaussian), iar $\beta$ este factorul de amplificare (gain factor). Expresia $i(x,y) - (i * b)(x,y)$
+constituie strict informația de tip highpass.
+
+Din perspectiva teoriei sistemelor liniare, izolarea frecvențelor înalte poate fi realizată direct prin
+aplicarea unui filtru derivativ de ordinul doi, precum operatorul Laplacian liniar omnidirecțional,
+notat cu $\nabla^2 f(x,y)$. Astfel, ascuțirea se poate deduce direct prin ecuația:
+$$g(x,y) = f(x,y) - \gamma \nabla^2 f(x,y)$$
+Complexitatea ascuțirii rezidă în faptul că derivata secundă amplifică masiv zgomotul aleator
+intrinsec senzorului camerei, ducând la necesitatea dezvoltării metodelor Adaptive Unsharp
+Masking, unde amplificarea de contrast se desfășoară selectiv, ocolind regiunile netede
+uniform predispuse la zgomot.
+
+1.2 Limitări Adânci ale Ecosistemului Python în Paralelizare
+Arhitecturarea unui sistem de calcul paralel direct în CPython pentru sarcini intensive de
+manipulare matriceală pixel-cu-pixel se izbește brutal de modelul intern de gestiune a
+memoriei.
+Reference Counting și Necesitatea GIL (Global Interpreter Lock) Miezul motorului CPython
+folosește tehnica Reference Counting pentru colectarea automată a gunoiului (Garbage
+Collection). Fiecare instanțare a unui obiect stochează un pointer ascuns care indică de câte ori
+acel obiect este referențiat de alte componente. Fără un mecanism global de sincronizare,
+execuția simultană a două sau mai multe fire (threads) care ar încerca să incrementeze contorul
+aceluiași pointer de memorie simultan ar declanșa un "race condition" sever. GIL-ul a fost
+integrat tocmai pentru a proteja aceste contoare: el funcționează ca un Mutex (Mutual
+Exclusion Lock) global obligatoriu, garantând că un singur thread OS are dreptul de a executa
+bytecode Python la orice moment de timp. Consecința dezastruoasă pentru procesarea de
+imagini este imposibilitatea exploatării reale a nucleelor multiple (multicore parallelism) prin
+multithreading; $N$ fire de execuție vor fi forțate să ruleze strict secvențial pe porțiunile
+CPU-bound.
+OS-GIL Paradox, Context Switching Overhead și Saturation Cliffs Un fenomen și mai
+insidios decât execuția secvențială forțată este "OS-GIL Paradox", detaliat în lucrările
+academice recente ce evaluează rularea modelelor pe edge-devices. Sistemul de operare (ex:
+kernel-ul Linux) trezește (wake-up) multiple thread-uri preemptive crezând că au la dispoziție
+cicluri libere de procesor. Imediat ce aceste thread-uri intră în starea de rulare, se lovesc de
+lacătul GIL indisponibil, fiind nevoite să se întoarcă în starea de blocaj (sleep/wait).
+Această luptă continuă se traduce prin "GIL Contention". Când numărul de thread-uri
+(pool-size) depășește un prag rezonabil de suprasolicitare ($N \ge 512$ fire alocate masiv),
+ratele uriașe de comutare a contextului din sistemul de operare (context-switching) acaparează
+efectiv nucleele. Timpul procesorului este risipit exponențial nu pe efectuarea algoritmului
+matematic, ci pe re-evaluarea cozii de planificare. Rezultatul este o prăbușire acută, o
+degradare netă de peste $20\%$ a throughput-ului global raportat direct, fenomen
+conceptualizat sub denumirea de "Saturation Cliff" (Prăpastia de Saturație).
+
+1.3 Modele Matematice de Paralelizare: Legea lui Amdahl vs. Legea lui Gustafson
+Teoria calculului paralel se axează pe metrici fundamentale pentru a prezice asimptotele
+limitelor scalării hardware, "Speedup" ($S$) și "Eficiența" ($E$). Disputa academică majoră se
+bazează pe ipoteza scalării volumului de muncă.
+Legea lui Amdahl (Amdahl's Law - 1967) Legea lui Amdahl operează sub ipoteza dimensiunii
+fixe a problemei (Fixed problem-size). Aceasta stipulează matematic că accelerarea generală a
+procesării este inerent sugrumată de fracția din algoritm care rămâne strict secvențială, oricâte
+nuclee de calcul s-ar integra hardware. Dacă un program constă într-o fracțiune paralelă $P$ și
+o fracțiune secvențială $(1-P)$, accelerația pe $N$ nuclee, făcând abstractizare de orice
+overhead extern, este:
+
+$$S(N) = \frac{1}{(1 - P) + \frac{P}{N}}$$
+Deducția fundamentală de mare severitate a acestei limite dictează că, asimptotic, când $N \to
+\infty$, accelerația atinge un plafon rigid dat de $S_{max} = \frac{1}{1-P}$.
+Legea lui Gustafson (Scaled Speedup - 1988)
+Legea lui Gustafson a corectat pesimismul structural al modelului Amdahl reevaluând modul
+real în care sunt implementate supercomputerele moderne: pe măsură ce dispunem de mai
+multă capacitate de calcul, nu accelerăm executarea unui grid mic, ci menținem constrângerile
+de timp, mărind vast dimensiunea problemei (Scaled Speedup / Weak Scaling).
+Prin acest model, menținând $s$ ca fracțiunea serială de timp și $p$ ca fracțiunea paralelă
+pentru dimensiunea scalată, ecuația este reformulată astfel:
+$$S_{scaled}(N) = s + p \times N$$
+Legea lui Gustafson demonstrează că accelerația poate crește liniar spre infinit fără o
+asimptotă teoretică plafonată, transformând eficiența scalării distribuite dintr-o problemă
+irealizabilă într-una perfect adaptată mediilor Cloud Native care orchestrează volume imense
+de imagini.
+Impactul Latenței de Rețea și al Overhead-ului de Comunicație (IPC / TCP-IP) Ambele
+asumpții pure, deși elegante matematic, suferă sever din cauza realității de inter-comunicare
+hardware distribuite. Sistemele distribuite implică costuri uriașe de transfer asincron peste
+conducte TCP/IP sau cozi de mesaj. Costul latenței de rețea acționează ca o porțiune dinamică
+strict secvențială care se agravează direct proporțional pe măsură ce topologia nodurilor
+devine din ce în ce mai alambicată. Modelarea extinsă trebuie să țină seama de suprasarcina
+"communication overhead", care alterează complet divizorul Legii lui Amdahl, fiind elementul ce
+explică curbele pragmatice de saturație în cluster-ele paralele.
+
+PARTEA 2: Arhitectura Sistemelor Distribuite (Microservicii)
+Pentru o platformă vastă de prelucrare a imaginilor, limitările fizice menționate justifică direct
+necesitatea dezmembrării aplicației într-un ecosistem autonom de componente distribuite prin
+microservicii orientate pe evenimente.
+
+2.1 Trecerea de la Monolit la Microservicii: Avantaje și Modele de Design
+Arhitectura Monolitică, definită prin combinarea logicii clientului, rutinelor de bază de date și
+procesării vizuale grele într-un singur container și maparea lor în memoria aceluiași proces
+principal, atinge un blocaj absolut de scalare verticală (limitată de câtă putere poate îngloba un
+singur server hardware). Pe un singur nod izolat, analizele de referință efectuate de Grzegorz
+Blinowski et al. validează științific avantajul aplicației monolitice clasice în privința timpului de
+execuție, superioritatea acestui randament fiind obținută tocmai datorită inexistenței
+penalizărilor provenite din overhead-urile transferurilor de protocol inter-servicii din rețea.
+Cu toate acestea, când concurența web (High-Load) expune platforma la cereri masive
+asincrone asimilate imaginilor (care consumă memorie uriașă și resurse I/O secvențiale),
+trecerea la Microservicii devine obligatorie. Arhitectura microserviciilor excelează prin
+conceptul de Scalare Agilă Personalizată (Tailored Scaling). O componentă responsabilă
+strict pe decodarea POST poate fi multiplicată orizontal cu doar $X$ factori pentru a absorbi
+traficul web global, în timp ce lucrătorii care implementează convoluții vizuale extrem de
+greoaie pot fi replicați de 10 ori mai mult, dirijând investițiile doar pe stratul afectat. La
+suprasarcină critică, sistemele distribuite pe microservicii au redus demonstrabil timpii totali de
+răspuns mediatici globali (latența) cu 36% și au coborât volumul rateurilor și prăbușirilor de nod
+cu 71% comparat cu stadiul vechi.
+Soluția arhitecturală utilizează frecvent design-ul de tip API Gateway pentru a orchestra un
+punct centralizat de preluare, dirijare (load balancing) și autentificare unitară. Acest proxy invers
+invizibil evită cerința clientului extern de a face rezoluții complexe de adrese IP interne aflate
+sub virtualizare.
+
+2.2 Ecosistemul ASGI / FastAPI comparativ cu WSGI
+Dezvoltarea interfeței Web necesită o renunțare drastică la framework-urile sincronizate pe
+conceptul Web Server Gateway Interface (WSGI) precum Django sau versiunile pre-asincrone
+ale Flask. Arhitecturile vechi dedicau exclusiv un fir de operare (thread) global per fiecărui
+request HTTP sosit de la client. Când un client așteaptă rezultate lungi vizuale, firul nativ asociat
+blocase iremediabil memoria stând complet oprit pe așteptare I/O.
+Inovația ecosistemului curent folosește capabilitățile Asynchronous Server Gateway Interface
+(ASGI), implementate cu măiestrie tehnică excepțională prin framework-ul FastAPI. FastAPI
+utilizează direct librăria sa foundatională inferioară, Starlette, propulsată nativ de bucla globală
+asincronă (Event Loop din asyncio) capabilă să rezolve intermitențe prin comanda I/O
+non-blocking await. În mod esențial, FastAPI preia un request de prelucrare PDF/Imagine,
+lansează sarcina, iar în ciclul ei inert I/O, eliberează temporar firul către loop, având potențialul
+de a deservi sute de solicitări paralele prin multiplexare cu același nucleu fizic CPU unic. Mai
+mult, intersecția profundă cu ecosistemul Pydantic oferă un avantaj monumental prin
+facilitarea validării structurale automate a obiectelor de date din corpurile cererilor HTTP pe
+
+baza type-hint-urilor limbajului Python la viteze native C (prin extensii Rust in v2).
+
+2.3 Gestionarea Sarcinilor Asincrone (Message Brokers & Workers): Celery și
+Redis
+Pentru decuplarea operațiilor absolut lente care consumă strict CPU și penalizează funcția
+HTTP FastAPI (limitările descrise mai devreme), logica aplicației folosește modelul "Distributed
+Task Queue" dirijat prin suita matură Celery. Deși FastAPI conține funcționalități interne limitate
+tip BackgroundTasks bune strict pentru logica de e-mail asincron sau webhook-uri , acestea
+rulează în același ciclu de memorie cu API-ul. Sarcina grafică matematică masivă necesită
+externalizare totală către un proces complet nou de backend.
+Aici intervine sistemul Pub/Sub susținut de un Message Broker ultra-performant în memoria
+RAM precum Redis. Broker-ul are rol de conductă de mesaje transportoare (transport layer):
+preia sarcina serializată JSON cu metadate, și utilizează liste pentru o gestiune a cozilor
+ordonate perfect structurată la nanosecunde. Același cluster Redis este extrem de abil în
+valența duală tehnică, rulând simultan și sub rolul logic distinct de Result Backend. Ca Backend
+de rezultate, folosește Hashes asincrone (KV Store) destinate preluării, menținerii (pe baza
+parametrului Time-To-Live / TTL) și transmiterii statusului procesului greu (e.g. PENDING,
+SUCCESS) înapoi la FastAPI la cerere.
+Izolarea Proceselor și Bypass-ul GIL (Limitările fork vs spawn) Pentru a asigura paralelismul
+real și eludarea completă a limitării catastrofale a competiției exclusiviste de GIL din Python ,
+motorul Celery (prin biblioteca sa internă de distribuție billiard) produce un pool de "workers",
+care reprezintă procese noi complet delimitate OS, purtând fiecare memorie suverană și, vital,
+o instanță curată și individuală proprie de lock GIL separat. O singură mașină virtuală care
+găzduiește worker-ul Celery va inițializa automat, per nucleu de bază nativ fizic regăsit pe
+socket-ul placii de baza hardware, exact tot atâtea procese unice.
+Un detaliu arhitectural masiv și adesea fatal la crearea microserviciilor de Worker pe distribuții
+Linux nativ reprezintă tehnologia din spatele metodei de clonare procesuală a Python. Apelul
+standard generic istoric pe platforme POSIX este fork(). Această procedură impune clonarea
+instantanee extrem de iute a întregii amprente virtuale RAM din funcția master folosind
+copy-on-write. Eroarea fatală rezidă în faptul că, tehnic conform deciziei POSIX, un proces copil
+nou preia de sus lock-urile / thread-urile copiate blocant din memoria părintelui (precum
+lacătele socket-urilor de file-descriptors I/O logice BD), dar el nu reproduce și firele de
+asistență OS adiacente capabile să elibereze acel sistem, condamnând logic fluxul Worker la
+prăbușire pasivă tăcută permanentă – Deadlock general. Modernizarea tehnologică absolut
+critică impune forțarea instanțierii de worker printr-o tranziție exclusivă obligatorie totală către
+metoda spawn(). Abordarea spawn evită complet moștenirea asimetrică, forțând inițierea
+instanței de cod curată global zero (virgin environment code), sacrificând infim zeci de
+milisecunde la pre-încărcare, pentru evitarea paralizării clusterelor izolate de muncă sub
+tensiunea cererilor concurente multiple.
+
+2.4 Containerizarea cu Docker: Izolare și Orchestrare Reproductibilă
+O arhitectură descentralizată necesită invariabil soluționarea conflictelor masive a
+dependințelor de mediu "it works on my machine". Standardul industrial pentru implementarea
+modernă presupune containerizarea platformei complet prin Docker, tehnologie nativă extrem
+de elegantă care oferă un grad superior de virtualizare ușoară care partajează nucleul direct din
+Host OS cu restul containelor izolate logic.
+Performanța și succesul orchestrării se bazează pe funcții asimilate profund direct din interiorul
+kernel-ului de pe mediile platformelor server Linux :
+1.​ Cgroups (Control Groups): Funcție dedicată monitorizării, limitării de uz uzual și izolării
+hardware granulare, asigurând platformei garanția abstractă că instanța bazelor Redis
+sau microserviciul procesual Worker Celery va folosi doar plafonul exact RAM alocat,
+imposibilitând acapararea totală nedorită a sistemului central care rulează.
+2.​ Namespaces: Mecanism esențial care izolează structurile globale (procesele de ID-uri
+native PID, rutele rețelelor interne virtuale de TCP NET, montarea punctelor persistente
+file-system externe MNT). Fiecare mediu logic din sistem preia impresia total
+izolat-exclusivă de pseudo-mașină dedicată fără niciun "overhead" uriaș necesar
+Hypervizorului VM standardizat clasic.
+Extensia instrumentelor precum Docker Compose construiește rețele private (SDN - Software
+Defined Networks) unitare prin protocol bridge care expun microserviciile exclusiv în rețeaua
+izolată de cluster a companiei, API-ul FastAPI neputând fi vizibil nativ în extern fără decizia
+asumată de publish a rutelor pe proxy-uri gateway (ex: Traefik / NGINX).
+
+2.5 Integrarea Frontend-ului: Gestiunea Stării Asincrone (React)
+Cuprinderea unei platforme cu performanțe remarcabile bazate pe cozi distribuite solicită o
+reproiectare drastică a modului nativ fundamental în care stratul de prezentare SPA
+(Single-Page Application construit sub React sau re-render-uri declarative stateful) comunică
+asincron spre backend.
+Spre deosebire de monoliturile tradiționale sincrone de request-response de pe standardul
+CRUD care determină re-randarea directă prin primirea paginii reîncărcate complet, aplicația
+distribuită pe Celery API răspunde instant doar cu un simplu deținător (identifier GUID) denumit
+abstract task_id, validând adăugarea obiectului pe platforma Broker Redis. Astfel, clientul
+frontend React preia acel ID izolat salvând starea primitivă într-un hook general tip useState de
+așteptare, moment în care trebuie să implementeze decizii critice asincrone pe arhitecturile
+comunicaționale:
+1.​ Metodologia de Polling (Long / Short Polling via HTTP): Reprezintă o abordare
+simplificată standardizată în care efectul din UI al lui React creează un proces repetitiv
+temporal (de ex. via setInterval asincron) care inițiază un GET /api/status/{task_id} nou o
+dată pe secundă direct la instanța backend FastAPI. FastAPI va interoga Redis Result
+Backend rapid. Deși este extrem de ușor și sigur de codificat curat și scalează simplu pe
+
+microservicii decuplate complet state-less, risipa totală de lățime de bandă din
+deschiderea exponențială uriașă repetată inutil pe overhead uriaș TCP handshake
+penalizează scalabilitatea rețelelor masiv.​
+2.​ Arhitectura Full-Duplex prin WebSockets: Frontend-ul inițiază spre backend un tub
+persistat de comunicație TCP activ (WSS - WebSockets Secure protocol upgrades).
+Gestiunea stării asincrone mută complet responsabilitatea spre event-loop-ul din
+serverul asincron (Starlette backend) având sarcina imediat ce s-a scris în Result Backend
+starea finalizată de SUCCESS pe dicționar, să declanșeze imediat fluxul eventului asincron
+pre-stabilit trimițând mesajul final invers către frontend instant. Evită total penalizările
+protocolului de Polling prelungit orb dar introduce provocări colosale tehnice pe
+sincronizarea scalării brokerilor transversali pe mai multe mașini (necesită pattern-uri
+suplimentare de redis channel broadcast inter-node pentru diseminarea alertelor server
+websocket corect localizat sub Load Balancer distribuite asincron).
+
+Bibliografie Extinsă și Referințe Academice Verificate
+1.​ R. C. Gonzalez and R. E. Woods, Digital Image Processing, 4th ed., Pearson, New York,
+NY, USA, 2018..​
+2.​ S. Paris, P. Kornprobst, J. Tumblin, and F. Durand, "Mathematical Analysis of the
+Bilateral Filter using PDEs," in A Gentle Introduction to Bilateral Filtering and its
+Applications, SIGGRAPH Course Notes, MIT CSAIL, 2007..
+3.​ A. Polesel, G. Ramponi, and V. J. Mathews, "Image Enhancement via Adaptive Unsharp
+Masking," IEEE Transactions on Image Processing, vol. 9, no. 3, pp. 505–511, Mar. 2000..
+4.​ C. Tomasi and R. Manduchi, "Bilateral filtering for gray and color images," Proceedings
+of the 1998 IEEE International Conference on Computer Vision, Bombay, India, 1998..
+5.​ D. Rana, "Celery, Redis, FastAPI: The Ultimate 2025 Production Guide (Broker vs Backend
+Explained)," Techkoala Insights / Medium, 2024..​
+6.​ S. Valle, "Python Multiprocessing Idioms: The Global Interpreter Lock, Reference
+Counting, and Context Switching," Svalle.ru..​
+7.​ Y. Zhou, Y. Chen et al., "Mitigating GIL Bottlenecks in Edge AI Systems," ResearchGate /
+arXiv preprint arXiv:2601.10582, 2024..​
+8.​ L. Kleinrock and J.-H. Huang, "On Parallel Processing Systems: Amdahl's Law
+Generalized and Some Results on Optimal Design," IEEE Transactions on Software
+Engineering, vol. 18, no. 5, pp. 434–447, May 1992..​
+9.​ J. L. Gustafson, "Reevaluating Amdahl's Law," Communications of the ACM, vol. 31, no. 5,
+pp. 532–533, 1988..​
+10.​G. Blinowski, A. Ojdowska, and A. Przybyłek, "Monolithic vs. Microservice
+
+Architecture: A Performance and Scalability Evaluation," IEEE Access, vol. 10, pp.
+20357–20374, Jan. 2022..​
+11.​D. H. Woo and H.-H. S. Lee, "Extending Amdahl's law for energy-efficient computing in
+the many-core era," IEEE Computer, vol. 41, no. 12, pp. 24–31, 2008..​
+12.​Polars Open Source Contributors, "Polars Documentation: Why Python multiprocessing
+with fork is unsafe," docs.pola.rs..​
+13.​Python Software Foundation, "Python Official Documentation: Multiprocessing Start
+Methods," docs.python.org..​
+14.​Celery Project Authors, "Celery Documentation: Backends and Brokers,"
+docs.celeryproject.org / docs.celeryq.dev..​
+15.​S. Tiangolo, "FastAPI Documentation: Background Tasks," fastapi.tiangolo.com..​
+
+

@@ -1,0 +1,7 @@
+\babel@toc {romanian}{}\relax 
+\beamer@sectionintoc {1}{Scopul Proiectului}{3}{0}{1}
+\beamer@sectionintoc {2}{Obiectivele Lucrării}{4}{0}{2}
+\beamer@sectionintoc {3}{Arhitectura Sistemului}{5}{0}{3}
+\beamer@sectionintoc {4}{Algoritmii și Implementarea Matematică}{7}{0}{4}
+\beamer@sectionintoc {5}{Analiza Performanței}{9}{0}{5}
+\beamer@sectionintoc {6}{Concluzii și Contribuții}{14}{0}{6}

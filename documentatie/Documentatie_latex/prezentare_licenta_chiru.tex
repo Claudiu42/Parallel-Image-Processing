@@ -1,0 +1,312 @@
+\documentclass[14pt, aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[romanian]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usetikzlibrary{shapes,arrows,positioning,fit,matrix,calc,shadows}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Add slide numbers in footline
+\setbeamertemplate{navigation symbols}{}
+
+\title[Aplicație Cloud pt. Procesarea Imaginilor]{Aplicație Cloud pentru Procesarea Paralelă a Imaginilor}
+\author[CHIRU A. Claudiu-Marian]{
+  Absolvent: CHIRU A. Claudiu-Marian \\
+  \vspace{0.2cm}
+  Coordonator: Ș.l. dr. ing. George Valentin STOICA
+}
+\institute[UPB - ETTI]{UNSTPB - Facultatea de Electronică, Telecomunicații și Tehnologia Informației}
+\date{2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}
+\frametitle{Cuprins}
+\tableofcontents
+\end{frame}
+
+\section{Scopul Proiectului}
+\begin{frame}{Scopul Proiectului}
+\begin{block}{Context și Problemă}
+    Creșterea dimensiunii și a numărului de imagini face ca procesarea secvențială să fie insuficientă. Filtrele complexe (ex. convoluții) blochează firele de execuție clasice, ducând la timpi lungi de execuție.
+\end{block}
+
+\vspace{0.3cm}
+\begin{block}{Scopul Principal}
+    Proiectarea unei soluții arhitecturale care să depășească limitările resurselor unui singur calculator printr-o \textbf{scalare orizontală} folosind tehnologii Cloud distribuite.
+\end{block}
+\end{frame}
+
+\section{Obiectivele Lucrării}
+\begin{frame}{Obiectivele Lucrării}
+\begin{columns}[t]
+\begin{column}{0.48\textwidth}
+\begin{block}{1. Arhitectură Asincronă}
+Sistem distribuit decuplat pe bază de microservicii.
+\end{block}
+\vspace{0.2cm}
+\begin{block}{2. Procesare Matematică}
+Filtre implementate de la zero, strict cu operații pe matrice.
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{3. Optimizarea Memoriei}
+Utilizarea memoriei partajate pentru a reduce traficul de date.
+\end{block}
+\vspace{0.2cm}
+\begin{block}{4. Analiza Performanței}
+Măsurarea timpului de execuție și a factorului Speedup.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{Arhitectura Sistemului}
+\begin{frame}{Arhitectura: Monolit vs Microservicii}
+\begin{columns}
+\begin{column}{0.35\textwidth}
+\begin{itemize}
+    \setlength\itemsep{1.2em}
+    \item \textbf{Monolit:} Sarcina intensă blochează bucla de evenimente (\textit{Event-loop}).
+    \item \textbf{Microservicii:} Componente decuplate. Scalăm exclusiv nodurile de procesare intensivă.
+\end{itemize}
+\end{column}
+\begin{column}{0.65\textwidth}
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.6cm,
+        monobox/.style={rectangle, draw, fill=red!10, align=center, minimum width=2.4cm, minimum height=2.8cm, font=\small},
+        microbox/.style={rectangle, draw, fill=green!10, align=center, minimum width=2.2cm, minimum height=0.6cm, font=\small},
+        arrow/.style={thick,<->,>=stealth}
+    ]
+    % Monolit
+    \node (mono) [monobox] {\textbf{Sistem Monolit} \\[0.2cm] UI + Gateway + \\ Procesare Intensivă \\[0.1cm] (Totul cumulat)};
+    
+    \node (spacer) [right of=mono, xshift=1cm] {\textbf{vs}};
+
+    % Microservicii
+    \node (ui) [microbox, right of=spacer, xshift=0.8cm, yshift=1cm] {Interfață Web};
+    \node (api) [microbox, below of=ui, yshift=0.3cm] {Gateway (API)};
+    \node (worker) [microbox, below of=api, yshift=0.3cm, fill=orange!10] {Noduri Procesare};
+    
+    \draw [arrow] (ui) -- (api);
+    \draw [arrow] (api) -- (worker);
+    
+    \node[rectangle, draw, dashed, fit=(ui) (worker), inner sep=0.3cm] (microborder) {};
+    \node[above=0.1cm of microborder, font=\small] {\textbf{Microservicii}};
+    \end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Pipeline-ul Arhitecturii Distribuite}
+\begin{center}
+    \begin{tikzpicture}[
+        node distance=3.5cm,
+        box/.style={rectangle, draw, rounded corners, fill=blue!10, text width=2cm, align=center, minimum height=1.3cm, drop shadow, font=\small},
+        arrow/.style={thick,->,>=stealth}
+    ]
+    
+    \node (react) [box] {\textbf{React} \\ (Frontend)};
+    \node (fastapi) [box, right of=react] {\textbf{FastAPI} \\ (Gateway)};
+    \node (redis) [box, right of=fastapi] {\textbf{Redis} \\ (Broker)};
+    \node (celery) [box, right of=redis, fill=orange!10] {\textbf{Celery} \\ (Workeri)};
+    
+    \draw [arrow] (react) -- node[anchor=south, yshift=0.15cm, font=\scriptsize] {HTTP} (fastapi);
+    \draw [arrow] (fastapi) -- node[anchor=south, yshift=0.15cm, font=\scriptsize] {Pub/Sub} (redis);
+    \draw [arrow] (redis) -- node[anchor=south, yshift=0.15cm, font=\scriptsize] {Cozi} (celery);
+    
+    \draw [arrow, dashed, bend left=35] (fastapi) to node[anchor=north, yshift=-0.1cm, font=\scriptsize] {Interogare Status} (react);
+    
+    \end{tikzpicture}
+\end{center}
+\vspace{0.4cm}
+\begin{block}{Interogare Asincronă (\textit{Polling})}
+Sistemul evită conexiunile blocate și erorile de \textit{Timeout} printr-un flux decuplat, de tip Request-Acknowledge.
+\end{block}
+\end{frame}
+
+\section{Algoritmii și Implementarea Matematică}
+\begin{frame}{Algoritmi de Procesare Implementați}
+\begin{columns}
+\begin{column}{0.4\textwidth}
+Implementare de la zero prin operații cu matrice (NumPy), fără funcții externe:
+\begin{enumerate}
+    \setlength\itemsep{0.2em}
+    \item Inversie Cromatică
+    \item Tonuri de gri (Grayscale BT.601)
+    \item Ajustare Luminozitate
+    \item Blur Gaussian
+    \item \textbf{Operatorul Sobel}
+\end{enumerate}
+\end{column}
+\begin{column}{0.6\textwidth}
+    \centering
+    \includegraphics[width=0.85\textwidth, height=0.42\textheight, keepaspectratio]{imagini/sobel_example.png}
+    \\
+    \textit{\small Detecție de muchii pe 2 axe ortogonale}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Partiționarea Datelor (Data Chunking) și Optimizări}
+\begin{block}{Evitarea blocajelor secvențiale}
+\begin{itemize}
+    \item Imaginea este împărțită algoritmic pe orizontală în \textit{blocuri} egale.
+    \item Distribuirea acestor blocuri se realizează asincron printr-un grup de execuție (\textit{Process Pool}).
+    \item Pentru a elimina costul de serializare a imaginii 4K, datele se transferă folosind un mecanism de memorie partajată (\textbf{Zero-Copy}).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\section{Analiza Performanței}
+\begin{frame}{Setul de Date și Metodologia de Testare}
+\begin{block}{Testare pe Dataset Sintetic}
+Pentru a testa strict puterea de calcul a procesorului și pentru a nu avea rezultatul influențat de timpul de citire de la periferice, am testat exclusiv în memorie pe o imagine sintetică \textbf{4K UHD ($3840 \times 2160$)}.
+\end{block}
+
+\begin{block}{Spectrul Algoritmilor Evaluați}
+\small
+Pentru a demonstra diferența de paralelizare, am analizat comportamentul pe toți cei 5 algoritmi:
+\begin{itemize}
+    \item \textbf{Complexitate Redusă:} Inversie, Brightness, Grayscale (Operații liniare simple).
+    \item \textbf{Complexitate Ridicată:} Gaussian Blur, Sobel (Convoluții matematice 3x3 complexe care solicită intens procesorul).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Rezultate: Timpul de Execuție (Wall-Clock)}
+\begin{figure}
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        bar width=10pt,
+        width=14cm,
+        height=6.5cm,
+        enlarge x limits=0.15,
+        legend style={at={(0.5,1.15)}, anchor=north, legend columns=-1},
+        ylabel={Timp de Execuție (secunde)},
+        symbolic x coords={Invert, Brightness, Grayscale, Gaussian, Sobel},
+        xtick=data,
+        nodes near coords,
+        nodes near coords align={vertical},
+        every node near coord/.append style={font=\tiny},
+        ymin=0, ymax=10.5
+    ]
+    \addplot[fill=cyan!60] coordinates {(Invert,0.07) (Brightness,0.32) (Grayscale,0.47) (Gaussian,8.80) (Sobel,6.82)};
+    \addplot[fill=green!60!black] coordinates {(Invert,0.49) (Brightness,0.62) (Grayscale,0.72) (Gaussian,5.14) (Sobel,3.69)};
+    \legend{Secvențial (1 Worker), Paralel (8 Workeri)}
+    \end{axis}
+    \end{tikzpicture}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Rezultate: Factorul de Accelerare (Speedup)}
+\begin{figure}
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        bar width=18pt,
+        width=13cm,
+        height=6.5cm,
+        enlarge x limits=0.15,
+        ylabel={Factor de Accelerare (Speedup)},
+        symbolic x coords={Invert, Brightness, Grayscale, Gaussian, Sobel},
+        xtick=data,
+        nodes near coords,
+        nodes near coords align={vertical},
+        ymin=0, ymax=2.3,
+        ymajorgrids=true,
+        grid style=dashed
+    ]
+    \addplot[fill=orange!70, draw=black] coordinates {(Invert,0.15) (Brightness,0.53) (Grayscale,0.66) (Gaussian,1.71) (Sobel,1.85)};
+    \addplot[red, thick, dashed, sharp plot, update limits=false] coordinates {(Invert,1.0) (Sobel,1.0)};
+    \end{axis}
+    \end{tikzpicture}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Rezultate: Scalabilitatea în funcție de Nuclee}
+\begin{figure}
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=13cm,
+        height=6cm,
+        xlabel={Număr de Nuclee (Workeri)},
+        ylabel={Factor de Accelerare (Speedup)},
+        xmin=0, xmax=17,
+        ymin=0, ymax=2.3,
+        xtick={1, 2, 4, 8, 16},
+        grid=major,
+        grid style=dashed
+    ]
+    \addplot[color=blue, thick, mark=square*, mark options={fill=blue}] coordinates {
+        (1, 1.00)
+        (2, 1.45)
+        (4, 1.64)
+        (8, 1.89)
+        (16, 1.72)
+    };
+    \node[anchor=south] at (axis cs:1, 1.00) {1.00x};
+    \node[anchor=south] at (axis cs:2, 1.45) {1.45x};
+    \node[anchor=south] at (axis cs:4, 1.64) {1.64x};
+    \node[anchor=south] at (axis cs:8, 1.89) {1.89x};
+    \node[anchor=south] at (axis cs:16, 1.72) {1.72x};
+    \end{axis}
+    \end{tikzpicture}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Sinteza Analizei de Performanță}
+\begin{block}{1. Întârzieri din cauza Transferului}
+Pentru algoritmii cu complexitate redusă (ex: Invert, Brightness), costul transferului de date depășește timpul câștigat prin paralelizare. Astfel, se introduc întârzieri suplimentare, rezultând un \textit{Speedup} $< 1.0\times$.
+\end{block}
+
+\begin{block}{2. Limita de Scalabilitate}
+Paralelizarea este eficientă pentru algoritmii complecși (ex: Gaussian, Sobel). Totuși, folosirea prea multor workeri scade performanța, deoarece costul transferului de date ajunge să anuleze timpul câștigat prin adăugarea lor.
+\end{block}
+\end{frame}
+
+
+
+\section{Concluzii și Contribuții}
+\begin{frame}{Contribuții Personale}
+\begin{block}{Sistem Full-Stack}
+Conceperea ansamblului distribuit integrând tehnologii moderne (React, FastAPI, Docker).
+\end{block}
+\begin{block}{Filtre de Imagine}
+Implementarea celor 5 algoritmi bazați pe operații cu matrice folosind \texttt{NumPy}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Concluzii Finale}
+\begin{exampleblock}{Tranziția către Microservicii}
+Arhitecturile distribuite elimină blocajele procesării secvențiale, reprezentând standardul industriei pentru aplicațiile scalabile.
+\end{exampleblock}
+\begin{alertblock}{Limitarea Scalării}
+Performanța distribuită nu este dictată doar de numărul și viteza procesoarelor, ci este limitată de \textbf{costul transferului de date}.
+\end{alertblock}
+\begin{block}{Reușita Proiectului}
+Arhitectura dezvoltată oferă o platformă stabilă, scalabilă orizontal și aptă să gestioneze cereri concurente de prelucrare distribuită.
+\end{block}
+\end{frame}
+
+\begin{frame}
+\begin{center}
+    \Huge \textbf{Vă mulțumesc!}
+\end{center}
+\end{frame}
+
+\end{document}

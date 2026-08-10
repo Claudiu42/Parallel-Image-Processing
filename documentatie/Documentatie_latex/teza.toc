@@ -1,0 +1,61 @@
+\babel@toc {romanian}{}\relax 
+\contentsline {chapter}{Declara\IeC {{\textcommabelow t}}ie de onestitate academic\IeC {\u a}}{5}{section*.1}%
+\contentsline {chapter}{Lista figurilor}{9}{chapter*.3}%
+\contentsline {chapter}{Lista tabelelor}{11}{chapter*.4}%
+\contentsline {chapter}{Lista acronimelor}{13}{chapter*.5}%
+\contentsline {chapter}{Introducere}{15}{chapter*.6}%
+\contentsline {chapter}{\numberline {1}Stadiul Actual \IeC {{\textcommabelow s}}i Fundamente Teoretice}{19}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Fundamente Matematice \IeC {\^\i }n Computer Vision}{19}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Opera\IeC {{\textcommabelow t}}ii la Nivel de Pixel \IeC {{\textcommabelow s}}i Transform\IeC {\u a}ri de Culoare}{19}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Teoria Convolu\IeC {{\textcommabelow t}}iei 2D pentru Imagini}{20}{subsection.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.2.1}Gestionarea Spa\IeC {{\textcommabelow t}}ial\IeC {\u a} \IeC {\^\i }n Convolu\IeC {{\textcommabelow t}}ii: Teoria Padding-ului}{21}{subsubsection.1.1.2.1}%
+\contentsline {section}{\numberline {1.2}Filtre Spa\IeC {{\textcommabelow t}}iale \IeC {{\textcommabelow s}}i Procesarea Frecven\IeC {{\textcommabelow t}}elor}{22}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Filtrul Trece-Jos: Netezirea Spa\IeC {{\textcommabelow t}}ial\IeC {\u a} \IeC {{\textcommabelow s}}i Func\IeC {{\textcommabelow t}}ia Gaussian\IeC {\u a}}{22}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Filtrul Trece-Sus: Detec\IeC {{\textcommabelow t}}ia Marginilor prin Operatorul Sobel}{23}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Operatorii Neliniari \IeC {{\textcommabelow s}}i Prezervarea Discontinuit\IeC {\u a}\IeC {{\textcommabelow t}}ilor}{25}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3}Arhitectura Cloud \IeC {{\textcommabelow s}}i Design-ul Sistemelor Distribuite}{26}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Analiza Comparativ\IeC {\u a}: Arhitectur\IeC {\u a} Monolitic\IeC {\u a} vs. Microservicii}{26}{subsection.1.3.1}%
+\contentsline {section}{\numberline {1.4}Calcul Paralel \IeC {{\textcommabelow s}}i Metricile de Performan\IeC {{\textcommabelow t}}\IeC {\u a}}{27}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Accelera\IeC {{\textcommabelow t}}ia (Speedup) \IeC {{\textcommabelow s}}i Eficien\IeC {{\textcommabelow t}}a (Efficiency)}{27}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Legea lui Amdahl \IeC {{\textcommabelow s}}i Laten\IeC {{\textcommabelow t}}a Comunica\IeC {{\textcommabelow t}}iilor}{28}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}Legea lui Gustafson (Scaled Speedup)}{28}{subsection.1.4.3}%
+\contentsline {subsection}{\numberline {1.4.4}Constatarea Asimptotei Fizicii Pure: The Memory Wall}{29}{subsection.1.4.4}%
+\contentsline {section}{\numberline {1.5}Limit\IeC {\u a}ri Arhitecturale \IeC {\^\i }n Ecosistemul Python}{29}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Conceptul Global Interpreter Lock (GIL)}{29}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Paradoxul OS-GIL \IeC {{\textcommabelow s}}i Saturation Cliffs}{30}{subsection.1.5.2}%
+\contentsline {chapter}{\numberline {2}Arhitectura de Ansamblu a Sistemului}{31}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Trecerea de la Monolit la Microservicii}{32}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Ecosistemul ASGI / FastAPI comparativ cu WSGI}{32}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Gestionarea Sarcinilor Asincrone: Celery \IeC {{\textcommabelow s}}i Redis}{33}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Izolarea Proceselor \IeC {{\textcommabelow s}}i Bypass-ul GIL (Fork vs. Spawn)}{33}{subsection.2.3.1}%
+\contentsline {section}{\numberline {2.4}Containerizarea cu Docker: Izolare \IeC {{\textcommabelow s}}i Orchestrare}{35}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Integrarea Frontend-ului: Gestiunea St\IeC {\u a}rii Asincrone (React)}{35}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Interfa\IeC {{\textcommabelow t}}a Grafic\IeC {\u a} \IeC {{\textcommabelow s}}i Fluxul Utilizatorului}{37}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Implementarea Algoritmilor de Procesare Vizual\IeC {\u a}}{37}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Conversia Monocromatic\IeC {\u a} \IeC {{\textcommabelow s}}i Standardul CCIR 601}{38}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}Inversia Cromatic\IeC {\u a} (Invert)}{39}{subsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.7.3}Netezirea Spa\IeC {{\textcommabelow t}}ial\IeC {\u a} prin Convolu\IeC {{\textcommabelow t}}ie (Gaussian Blur)}{40}{subsection.2.7.3}%
+\contentsline {subsubsection}{\numberline {2.7.3.1}Parametrizarea Itera\IeC {{\textcommabelow t}}iilor (Slider Control)}{40}{subsubsection.2.7.3.1}%
+\contentsline {subsection}{\numberline {2.7.4}Extrac\IeC {{\textcommabelow t}}ia Contururilor (Sobel Edge Detection)}{41}{subsection.2.7.4}%
+\contentsline {subsection}{\numberline {2.7.5}Modularea Luminozit\IeC {\u a}\IeC {{\textcommabelow t}}ii (Brightness)}{42}{subsection.2.7.5}%
+\contentsline {subsection}{\numberline {2.7.6}Combinarea Filtrelor \IeC {\^\i }n Pipeline (Chaining)}{43}{subsection.2.7.6}%
+\contentsline {subsection}{\numberline {2.7.7}Parti\IeC {{\textcommabelow t}}ionarea Datelor (\textit {Data Chunking}) pentru Procesare Paralel\IeC {\u a}}{44}{subsection.2.7.7}%
+\contentsline {section}{\numberline {2.8}Definirea \IeC {{\textcommabelow s}}i Ordonan\IeC {{\textcommabelow t}}area Sarcinilor Asincrone}{45}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Integrarea Arhitecturii Docker \IeC {{\textcommabelow s}}i Gestiunea Mediilor}{45}{section.2.9}%
+\contentsline {section}{\numberline {2.10}Evolu\IeC {{\textcommabelow t}}ia Arhitectural\IeC {\u a} \IeC {{\textcommabelow s}}i Rezolvarea Blocajelor (Trial and Error)}{46}{section.2.10}%
+\contentsline {subsection}{\numberline {2.10.1}Faza 1: \IeC {\^I}ncercarea Naiv\IeC {\u a} \IeC {{\textcommabelow s}}i Capcana \texttt {fork}}{46}{subsection.2.10.1}%
+\contentsline {subsection}{\numberline {2.10.2}Faza 2: Co\IeC {{\textcommabelow s}}marul Serializ\IeC {\u a}rii (\textit {Pickle Overhead})}{46}{subsection.2.10.2}%
+\contentsline {subsection}{\numberline {2.10.3}Faza 3: Arhitectura Matur\IeC {\u a} cu Memorie Partajat\IeC {\u a}}{47}{subsection.2.10.3}%
+\contentsline {chapter}{\numberline {3}Analiza Performan\IeC {{\textcommabelow t}}ei \IeC {{\textcommabelow s}}i Rezultate Experimentale}{49}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Metodologia de Testare \IeC {{\textcommabelow s}}i Configura\IeC {{\textcommabelow t}}ia Mediului}{49}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Rezultatele Timpului de Execu\IeC {{\textcommabelow t}}ie}{49}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Analiza Factorului de Accelerare (Speedup) \IeC {{\textcommabelow s}}i Legea lui Amdahl}{50}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Eficien\IeC {{\textcommabelow t}}a \IeC {{\textcommabelow s}}i Evaluarea Costurilor Computa\IeC {{\textcommabelow t}}ionale}{51}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Impactul Granularit\IeC {\u a}\IeC {{\textcommabelow t}}ii Sarcinii: CPU-bound vs. I/O-bound}{52}{section.3.5}%
+\contentsline {chapter}{\numberline {4}Interfa\IeC {{\textcommabelow t}}a Grafic\IeC {\u a} de Utilizator (\textit {Frontend} React)}{55}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Filosofia de Design \IeC {{\textcommabelow s}}i Experien\IeC {{\textcommabelow t}}a Utilizatorului (UX)}{55}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Orchestrarea Asincron\IeC {\u a} \IeC {\^\i }n Interfa\IeC {{\textcommabelow t}}\IeC {\u a} (Mecanismul de Polling)}{57}{section.4.2}%
+\contentsline {chapter}{Concluzii}{59}{chapter*.13}%
+\contentsline {unnumberedsection}{Bibliografie}{61}{chapter*.14}%
+\contentsline {chapter}{Anexa 1. Codul Surs\IeC {\u a} al Aplica\IeC {{\textcommabelow t}}iei}{65}{chapter*.15}%
+\contentsline {chapter}{Anexa 2. Interfa\IeC {{\textcommabelow t}}a Grafic\IeC {\u a} \IeC {{\textcommabelow s}}i Fluxul de Utilizare}{75}{chapter*.16}%

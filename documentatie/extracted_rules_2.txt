@@ -1,0 +1,147 @@
+k.
+
+Bibliografie – va conține lista tuturor surselor de informație utilizate de către absolvent pentru
+redactarea proiectului și care au fost citate în text.
+
+l.
+
+Anexe opționale – acestea se numerotează în ordine crescătoare, începînd cu Anexa 1 (fără
+legătură cu Anexele din acest Regulament). Fiecare anexă se va menționa cel puțin o dată în
+textul lucrării, ca referință. Tipic, în anexe se includ scheme electrice complete, desene de
+cablaj imprimat, codul sursă scris de absolvent, fotografii ale machetei/ cablajului/
+experimentelor (dacă există), anumite grafice (dacă sunt prea numeroase pentru a fi listate
+direct în cadrul capitolelor), diagrama Gantt a proiectului (opțională) etc. Nu se vor include
+în anexe materiale care nu reprezintă contribuția absolventului (de exemplu: cod sursă a unor
+biblioteci deja existente, foi de catalog a unor componente etc) decît în cazuri bine justificate
+și cu menționarea explicită a faptul că aceste materiale sînt pre-existente.
+
+2. Reguli de redactare a lucrării
+Pentru redactare se va folosi un program de tehnoredactare (exemple: Microsoft Word, LaTeX, Open
+Office). Formatul lucrării va fi A4, numărul de pagini (exclusiv anexele) fiind între 40 și 80 (pentru
+proiectul de diplomă) și între 60 și 100 (pentru lucrarea de disertație), cu următoarele elemente:
+a. Limba de redactare: Se va utiliza obligatoriu limba programului de studiu al absolventului;
+pentru limba română, se impune utilizarea diacriticelor specifice (ă, î, â, ș, ț). Prin excepție,
+proiectele realizate în cadrul unor stagii/burse la facultăți din străinătate efectuate în ultimul
+semestru universitar, și avînd ca scop pregătirea proiectului în străinătate, pot fi redactate în
+limba străină respectivă, cu aprobarea conducătorului de proiect din ETTI și a directorului de
+departament / coordonatorului de master de care aparține absolventul. Acest Regulament și
+Anexele aferente pentru programele în limba engleză se găsesc în aceeași locație pe site-ul
+ETTI.
+b. Modul de legare/îndosariere – proiectul tipărit se va lega obligatoriu folosind sistemul cu
+inele de plastic, copertă față din plastic transparent și copertă spate din carton subțire sau
+plastic. Din motive de spațiu de arhivare, nu este permisă legarea folosind coperți cartonate.
+c. Modul de tipărire – textul se va tipări pe ambele fețe ale foii de hîrtie (double-sided). Fiecare
+element prezentat în partea 1 a acestui regulament va începe pe o pagină impară; aceasta
+înseamnă că, dacă este nevoie, va exista o pagină goală pară la sfîrșitul unor capitole.
+d. Marginile paginii – se vor utiliza următoarele valori pentru marginile paginii:
+• stînga: 2 cm;
+• dreapta: 2 cm
+• sus: 2 cm
+• jos: 2 cm
+e. Spațiere între rînduri - textul va respecta o spațiere între rînduri de 1 - maxim 1.2 rînduri.
+f. Alinierea textului în cadrul paragrafelor - textul din cadrul paragrafelor normale va fi aliniat
+între marginile din stînga și dreapta (justified). Excepție fac titlurile capitolelor, care pot fi
+aliniate centrat, precum și etichetele tabelelor și figurilor (a se vedea explicațiile de mai jos);
+g. Font – fontul utilizat pentru redactare (atît în capitole, cît și în anexe):
+11
+
+•
+
+•
+
+Pentru textul lucrării se va utiliza un font de tip proporțional (exemplu: Times New
+Roman, Computer Modern etc), cu dimensiunea corpului de 11..12 puncte. Este
+recomandată folosirea unui font cu serifuri cum sînt cele exemplificate. Folosirea unui
+font de tip sans serif (de exemplu, Arial) nu este indicată pentru documente tipărite, întrucît
+încetinește citirea.
+Pentru listarea codului sursă se va utiliza un font cu dimensiune fixă (exemplu: Courier
+New etc), cu dimensiunea corpului de 8 .. 12 puncte. Este recomandabilă reducerea
+corpului în anexe. Listarea codului sursă se poate face pe 2 coloane.
+
+h. Numerotarea paginilor - numerotarea paginilor se face consecutiv cu cifre arabe (1,2,...)
+începînd cu pagina de titlu, pînă la ultima pagină a proiectului, inclusiv anexele, dar numărul
+paginii apare doar începînd cu Introducerea. Numărul de pagină se inserează în subsolul
+paginii, centrat.
+i. Antetul paginii – opțional – poate apărea începînd cu introducerea și poate conține elemente
+de identificare cum ar fi numele absolventului, titlul capitolului etc.
+j. Tabele – tabelele se numerotează cu 2 cifre, prima reprezentînd numărul capitolului, iar cea
+de a doua reprezentînd numărul tabelului din capitolul respectiv. Fiecare tabel are număr și
+titlu, care se menționează sub tabel, centrat. In toate cazurile în care datele sunt preluate dintro sursă externă, sursa datelor se precizează sub tabel, ca referință bibliografică (exemplu:
+Sursa: [1] sau Sursa: [AB1]).
+k. Figuri - figurile (aici sunt incluse imagini, grafice, capturi de ecran) se numerotează cu 2
+cifre, prima reprezentînd numărul capitolului, iar cea de a doua fiind numărul figurii din
+capitolul respectiv; fiecare figură are număr și titlu, care se menționează sub figură, centrat.
+Dacă figura reprezintă un grafic, axele de coordonate vor fi obligatoriu etichetate. In toate
+cazurile în care figura este preluată dintr-o sursă externă, sursa datelor se precizează sub
+figură, ca referință bibliografică (sub forma Sursa: [1] sau Sursa: [AB1]).
+Observație: în cazul în care tabelul/figura provine din foaia de catalog (datasheet-ul) unei
+componente electronice produsă de o firmă, este acceptabil să se scrie sursa în eticheta
+figurii/tabelului (exemplu- Sursa: National Semiconductor) în locul creării unei intrări în
+bibliografie numai pentru acea foaie de catalog.
+l. Referințele bibliografice în text - se citează materiale tipărite (cărți și capitole în cărți, articole
+și lucrări conferințe tipărite), surse electronice (articole și lucrări conferințe disponibile on
+line, site-uri consultate) și standarde/propuneri de standarde; referințele în text se fac sub una
+din următoarele forme, care vor corespunde întocmai între text și bibliografie. Se poate folosi
+una din variantele:
+• numerotare crescătoare, în ordinea citării în text: [1], [2], ...
+• numele autorului/primului autor, sau numele standardului/documentului, urmat de anul
+apariției: [Bernoulli, 1750], [National Instruments Application note 150, 1999]
+• o prescurtare unică formată din litere și cifre, de exemplu: pentru cărți/articole, inițialele
+autorului (primului autor) urmate de anul apariției: [AB86], [MW06], ...; pentru standarde,
+numele sau prescurtarea standardului: [RFC4531], ...; pentru documente de firmă, foi de
+catalog, sau alte documente la care nu se precizează explicit autorul, o prescurtare la
+alegere: [TEK01], [NAT01], [WWW1], ...
+m. Bibliografia - constituie înșiruirea referințelor bibliografice citate în text. Dacă s-a ales
+varianta numerotării [1][2]..., referințele se vor lista în ordine crescătoare, iar dacă s-a ales o
+12
+
+variantă literară, în ordine alfabetică a numelui sau prescurtării folosite. Se vor respecta
+următoarele reguli de redactare:
+1.
+
+Carte:
+Exemplu:
+[1] Neanderthal, H., Tranzistoare MOS cu grila de piatră, Editura Papyrus,
+Stonehenge, 20000 î. Hr.
+
+2.
+
+Articol dintr-o revistă sau din volumele unei conferințe:
+Exemplu:
+[2] Ivanovici, I. I. , “Electronic Nothingness”, în Journal of Emo Electronics, nr.
+5/2012, pp.12-30.
+
+3.
+
+Standarde, documente ale unor organizații:
+Exemplu:
+[3] RFC90210, A standard for waterless communications between whales,
+International Standards Organization, Section XVIII, 2030
+
+4.
+
+Documente disponibile exclusiv online:
+Exemplu:
+[4] Transistors considered harmful for the future of vacuum tubes, http://www.leede-forest.org/Transistor, accesat la data: 23.8.1944
+
+Observații:
+• Numărul paginii/paginilor se trec dacă citarea se referă la o anumită pagină sau grup de
+pagini, iar în cazul articolelor publicate într-un volum, pentru găsirea ușoară a articolului
+în volum
+• În cazul în care resursa bibliografică a fost accesată pe Internet, se va specifica URL-ul
+complet și mențiunea „accesat la data...”
+• Nu se vor introduce referințe bibliografice pentru care nu există citare în cuprinsul lucrării
+• Se pot accepta mici variații față de stilul de citări bibliografice prezentat aici, cu condiția
+respectării unui stil consistent pe tot parcursul lucrării
+• dacă se lucrează în LaTeX, se poate folosi pachetul BibTeX
+• este recomandat ca bibliografia să fie echilibrată, în acest sens incluzîndu-se toate
+categoriile uzuale de documentație: cărți tipărite la edituri, reviste, articole de specialitate,
+documentații online.
+• În general, este recomandată evitarea citării de articole din Wikipedia sau alte enciclopedii
+online, întrucît astfel de articole pot fi editate de oricine și nu reprezintă informații
+științifice controlate. Puteți folosi Wikipedia pentru a găsi referințele pe baza căruia a fost
+scrisă pagina respectivă, și le citați pe acelea.
+
+13
+
+

@@ -1,0 +1,436 @@
+Cum se face, și mai ales cum
+nu se face, prezentarea
+proiectului de diplomă
+Q&A 2019
+
+1
+
+Cuprins
+
+1.
+2.
+3.
+
+Cele 10 păcate ale prezentărilor la diplomă
+Exemple de slide-uri cu probleme și greșeli
+Exemple pozitive, idei bune și sugestii
+
+2
+
+1
+
+Cele 10 păcate ale prezentărilor
+proiectelor de diplomă
+1.
+2.
+3.
+4.
+
+Prea mult text pe slides
+Introducere teoretică prea lungă pe slides
+Slides sau grafice greu de citit (font prea mic)
+Neprezentarea inițială clară a scopului proiectului, nu se
+înțelege de către nespecialiști (și DA, o parte dintre
+membrii comisiei sînt sigur nespecialiști în domeniul
+restrîns al prezentării dvs.)
+5. Contribuții insuficient evidențiate; ce a făcut concret
+studentul?
+6. Nivel științific redus („Electronica pt. tonți”)
+7. Vorbiți despre una, pe slide este altceva
+8. Concluzii irelevante
+9. Depășirea timpului maxim (10 minute !)
+10. Indirect: nu știți să răspundeți la întrebări de pe slides
+3
+
+Disclaimers
+1. Această prezentare conține mult text și încalcă regula nr. 1
+„nu puneți prea mult text pe slides” !!!
+De ce ?
+Spre deosebire de prezentările dvs la diplomă, această
+prezentare este ținută și oral, dar va fi pusă și pe site pt a fi citită
+de cei care nu au fost prezenți !
+În cazul dvs, prezentarea la diplomă este NUMAI pt susținerea
+orală !
+2. Prezentarea conține slide-uri și exprimări preluate întocmai,
+ca exemplu, din PPT-uri ale studenților ETTI.
+Copyright (C): the respective owners.
+4
+
+2
+
+Exemple de slide-uri cu probleme și modul de corectare al
+acestora
+
+5
+
+DESCRIEREA PROIECTULUI
+- Proiectul constă în realizarea unui sistem electronic bazat pe
+o placă Arduino Uno care comandă 2 motoare de c.c. în
+scopul urmăririi unei linii negre pe fond alb
+- Plăcuța Arduino este bazată pe microprocesorul ATMEGA328
+care include 1K de RAM și 16K de Flash
+- Motoarele de c.c. sunt comandate de un driver de motor dual
+L293D
+- Senzorul de urmărire a liniei este format din 3 perechi LED
+IR-Fotodiodă
+- prea mult text pe slide
+- citiți ceea ce vede deja și comisia – nu sînteți un crainic TV
+care citește de pe prompter !
+- textul ar trebui înlocuit cu o schemă (bloc) pe care puteți
+adăuga mici etichete explicative
+6
+
+3
+
+SCURT ISTORIC
+-
+
+Arduino este o familie de plăci de dezvoltare bazate pe microprocesoare
+Atmel AVR, lansate în anul 2003 în Ivrea, Italia
+Primele variante Arduino au folosit procesoarele AT Mega 168 și AT Mega 8
+Următoarele variante au inclus și procesoare mai puternice cum este AT
+Mega 2560 și AT Mega 1280
+700000 plăci Arduino au fost vândute între 2003 și 2013 la nivel mondial
+Seria bazată pe procesoare AVR a fost numită Arduino UNO, urmată de
+seria Arduino DUE bazată pe procesoare de 32 biți compatibile ARM: Atmel
+SAM 3X8E
+
+- tot slide-ul este COMPLET inutil și tb. scos !
+- prezentarea la diplomă tb. să se axeze pe contribuțiile dvs !
+- lăsați aceste info. în proiectul tipărit (eventual)
+7
+
+ARHITECTURA SISTEMULUI
+- Creierul proiectului este format din microprocesorul AT Mega
+328, alături de alte componente electronice
+- elementele de acționare sunt două servomotoare de c.c. de
+tip POLOLU
+
+- de înlocuit cu o schemă bloc, cu text minimal opțional adăugat
+pe schemă
+- „creierul proiectului și alte componente electronice” – nu scrieți
+pt. ciclul „Electronica pt. tonți !”
+8
+
+4
+
+PROBLEME ÎNTÂMPINATE
+- Alimentarea circuitului s-a făcut inițial din sursa 78L05 –
+puterea consumată de fiecare modul este prea mare,
+scăzând tensiunea sursei
+- Lipsa rezistenței de pull-up duce la un comportament ciudat al
+butoanelor conectate la portul A al procesorului
+
+- prea mult text
+- candidați la titlul de inginer ! Inginerii se exprimă cu cantități
+exacte; ce înseamnă „putere prea mare” ? tb. date valori:
+100mA modulul X, 250mA modulul Y; la cît a scăzut tensiunea?
+- „comportament ciudat”  „comportament aleator” ! învățați să
+vă exprimați tehnic.
+9
+
+Universitatea “Politehnica” din Bucureşti
+Facultatea de Electronică, Telecomunicaţii şi Tehnologia
+Nu uitați:
+candidați la
+titlul de
+inginer !
+
+Informaţiei
+
+Sistem autonom de navigație
+
+Proiect de diplomă
+prezentat ca cerinţă parţială pentru obţinerea titlului de
+Inginer în domeniul Inginerie Electronică și Telecomunicații
+programul de studii de licenţă Electronică Aplicată
+10
+
+5
+
+- schema aceasta e desenată de student sau preluată ?
+- faptul că D1 este „DIODE” în lb. engleză sugerează a doua
+variantă (trebuia scris tipul diodei cum ar fi 1N4148)
+- comisia nu tb. să aibă impresia că v-a fost lene să desenați!
+(la facultatea ETTI, utilizarea unui program CAD pt.
+desenarea schemelor ar tb. să fie o operațiune de bază)
+11
+
+Q: Căutați greșeli în acest slide !
+
+12
+
+6
+
+A:
+Greșeli slide precedent:
+-prea mult conținut  dimensiunile elementelor prea mici ! se
+putea separa conținutul în 2 slide-uri
+-cine este x1T ? nu se vede pe diagramă ! de ce nu se vede ?
+-nu includeți în figuri și caption-ul „fig. 7”, „Tab.1” ; era fig. 7 în
+lucrarea scrisă, nu aici.
+- textul mic și axele graficului nu se pot citi !
+
+13
+
+Before and after: cosmetizarea unui slide a.î. schema să apară
+pe cea mai mare parte din ecran
+De comparat următoarele 2 slide-uri !
+Efortul de cosmetizare e minim, efectul e maxim !
+
+14
+
+7
+
+Contribuția 3: Modelarea sistemului în Simulink și
+sincronizarea cu un observator de tip mod glisant
+
+9/12/2016
+
+Fig. 12. Schema Simulink a
+circuitului și a conexiunii
+unidirecționale cu receptorul .
+
+BEFORE
+
+15
+
+Contribuția 3: Modelarea Simulink și sincronizarea cu un observator de tip mod
+glisant
+
+Schema
+circuitului și a
+conexiunii
+unidirecționale
+cu receptorul
+
+AFTER
+
+16
+
+8
+
+- Alt exemplu de folosire ineficientă a spațiului
+- Siglele și elementele de decor nu sînt obligatorii ! (pot să
+apară pe unele slide-uri, dar nu neapărat pe toate)
+- Imaginea poate fi mărită de aprox. 2 ori și va deveni lizibilă !
+17
+
+a
+
+Acest slide/poză nu se poate rearanja, tb. redesenat complet !
+18
+
+9
+
+a
+
+Amestec de text de dimensiuni f. diferite
+- dimensiunile tb. uniformizate !
+- text sub 20pt.  neindicat pt. prezentări (acest text are 24pt.)
+19
+
+• Dvs înțelegeți ce a făcut autorul acestui slide? comisia nu.
+• Slide-ul conține probleme foarte tehnice (modelul EAST, filtrul
+median pe imagini, etc) doar pomenite, fără detalii
+• Poze și grafice corespunzătoare acestor probleme se află în
+doc. tipărit DAR nu pe slides
+• În special contribuțiile tehnice tb. să fie și pe slides !
+20
+
+10
+
+Exemple de idei bune
+
+21
+
+a
+
+-
+
+bine: contrast mare între culorile celor 3 f.u.
+ce e fiecare se poate explica oral
+rău: legenda (în special pe axa Y) ilizibilă
+dacă programul nu vă lasă să măriți fontul legendei, adăugați
+o legendă suplimentară sub forma unei cutii de text
+
+22
+
+11
+
+Tensiune [V]
+
+Timp [s]
+
+- Adăugat etichete axe: cutii de text cu Fill color=alb și
+Transparency=0%
+- Acoperă vechea etichetă prea mică
+23
+
+Gantt
+
+Idee bună: introd. diagramei Gantt
+• arată că ați lucrat mai mult de 2 săptămîni la P.D.
+• bonus – o altă formă de listare a contribuțiilor.
+24
+
+12
+
+Contribuţii
+• am construit prototipuri pentru modulul de recepţie şi robot
+• am construit un labirint
+• am realizat o legătură radio între cele două dispozitive utilizând
+module radio pentru care am adaptat o bibliotecă software existentă
+• am proiectat şi construit două circuite electronice trecând prin toate
+etapele
+• am dezvoltat software pentru microcontrolerele celor două
+dispozitive
+• am dezvoltat o aplicaţie pentru calculator
+• am implementat algoritmi şi metode pentru parcurgerea, maparea,
+rezolvarea unui labirint şi pentru localizarea robotului în acesta
+
+- Contribuții enumerate temeinic
+- Se poate expr. și impersonal (“construirea de prototipuri...”)
+- Slide-ul de contribuții poate fi printre primele slide-uri !
+25
+
+Contribuții
+
+Evidențierea contribuțiilor – acest PCB a fost dezvoltat integral
+de către student, dar are aspect industrial. Nefiind pus explicit
+în „contribuții”, cel puțin un membru al comisiei a crezut că
+este cumpărat – caz real (scrisul cu numele stud. nu se vede
+de la distanță).
+Morala: „vindeți-vă marfa” cît mai bine!
+26
+
+13
+
+Alimentare 3,3V: problemă
+
+- Idee bună: captură
+de f.u. de pe
+osciloscop
+- Arată că ați lucrat
+efectiv
+- Și mai bine:
+osciloscop +
+simulare pe același
+slide
+27
+
+Slide-ul de Concluzii
+Cum se scrie, și cum nu se scrie slide-ul de concluzii ?
+• Ultimul slide – cel de contribuții poate fi printre primele.
+Contribuțiile se pot repeta și la concluzii.
+• Concluzii tehnice !
+Q: Promisiunile „viitoare” – ce utilitate au ?
+A: Practic 0 !
+• este nerelevant ce n-ați făcut, dar ați fi putut să faceți
+• nu crede nimeni că veți îmbunătăți, cu adevărat, proiectul,
+după ce absolviți facultatea
+• nimeni nu va prelua spre extindere proiectul dvs; cei care vor
+dezvolta ceva asemănător o vor lua de la 0 (proiecte cu caracter
+didactic - nimic rău în asta, principiul „learn by doing”)
+28
+
+14
+
+Concluzii
+
+(așa nu)
+
+Robotul funcționează conform specificațiilor
+
+Îmbunătăţiri și dezvoltări viitoare:
+• algoritmi noi
+• lucrul în echipă de mai mulți roboți
+• comunicație prin WiFi
+• control distant prin intermediul unui PC
+• recunoaștere de imagini
+• utilizarea în intervenții la dezastre, pentru salvarea de vieți
+- Concluzii fără sens sau total exagerate
+29
+
+Concluzii
+
+(așa da)
+
+Îndeplinirea obiectivului propus, după rezolvarea problemelor
+apărute:
+• alimentarea de 3,3V
+• alegerea optimă a senzorilor de distanţă dintre mai multe
+variante disponibile
+• corecţii pentru menţinerea robotului în centrul celulelor
+• corecţii executare viraje
+Îmbunătăţiri:
+• implementare algoritm SLAM
+• metodă nouă de păstrare a poziţiei în centrul celulelor
+
+- Concluzii tehnice
+- Contribuții viitoare realiste (și nu prea extinse)
+30
+
+15
+
+Nota pe răspunsurile la întrebări
+Contribuția 2: Identificarea singularităților de observabilitate
+
+ ∆x3 = 1+
+
+a
+x3e x2 / b
+b2
+
+- Q: Din ce credeți că veți fi întrebați mai ales?
+- A: din ce ați scris pe slides ! Ați înțeles bine tot ce ați scris ?
+- puteți fi întrebați din ceva ce dvs. considerați mai puțin relevant,
+dar apare pe un slide și corespunde specialității unui membru al
+comisiei
+31
+
+Sfaturi pt. prezentare
+- Repetați prezentarea în fața prof. coordonator, dacă e posibil.
+- Repetați prezentarea și în fața cuiva care nu se pricepe
+(prieten ne-student la ETTI), pt că s-ar putea să observe
+aspecte la care nu v-ați gîndit
+- Repetați cu ceasul pt. că altfel este imposibil să vă încadrați
+în timp
+- Aduceți un laser pointer (sau măcar un băț) pt. indicare – nu
+vorbiți fără să indicați la ecranul de proiecție !
+- Conducătorul știe deja ce ati făcut; nu prezentați pentru el, ci
+pentru comisie !
+- Unii profesori vă vor depuncta explicit pt. greșeli la prezentare
+- Alți profesori vă vor depuncta pt. că nu au înțeles cît de mult
+ați lucrat (vezi exemplul cu PCB cu aspect industrial), pt că nu
+ați punctat suficient aceste lucruri
+- Mai multe info. pe: http://ham.elcom.pub.ro/diploma/
+32
+
+16
+
+Imediat după prezentare
+- Veți demonstra funcționarea softului/hardului realizat
+- Tipic: 10 min. prezentarea, max 5 min. demonstrația
+- Variantă (mai ales pt teme software, matlab etc):
+- nu aveți demonstrație separată
+- includeți poze, capturi de ecran, eventual chiar filmări în timpul
+prezentării
+- declarați de la început această intenție și puteți lungi prezentarea la 15
+minute.
+
+- Pregătiți demonstrația cu grijă dinainte, să meargă !
+- Mai des decît credeți: demonstrații eșuate !
+- macheta nu pornește
+- se rupe vreun fir (lipit impropriu)
+- altă problemă tehnică banală
+
+33
+
+Q&A
+
+34
+
+17
+
+

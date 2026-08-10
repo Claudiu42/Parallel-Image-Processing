@@ -1,0 +1,3000 @@
+Universitatea Națională de Stiință și Tehnologie POLITEHNICA
+București
+Facultatea de Electronică, Telecomunicații și Tehnologia Informației
+
+Aplicație de tip set de tobe virtual
+
+Proiect de diplomă
+Prezentată ca cerință parțială pentru obținerea titlului de
+Inginer în domeniul Calculatoare și Tehnologia Informației
+programul de studii Ingineria Informației
+
+Conducător științific
+Ș.l. dr. ing. Mihai DOGARIU
+
+Absolvent
+Matei-Mihail BOTÎLCĂ
+
+Anul 2025
+
+Universitatea Națională de Știință și Tehnologie POLITEHNICA București
+Facultatea de Electronică, Telecomunicaţii şi Tehnologia Informaţiei
+Program de studiu INF
+
+Anexa 1
+
+TEMA PROIECTULUI DE DIPLOMĂ
+a studentului BOTÎLCĂ V. Matei-Mihail, 441A
+1. Titlul temei: Aplicație de tip set de tobe virtual
+2. Descrierea temei:
+Lucrarea va consta în dezvoltarea de algoritmi de inteligență artificială bazați pe tehnici de învățare
+automată și, în special, rețele neuronale, ce permit recunoașterea gesturilor implicate în cântatul la tobe
+și transpunerea lor în cadrul unui set de tobe virtual. Aplicațiile vizate sunt: crearea unui layout virtual al
+modului de aranjare al tobelor, antrenarea unui model de recunoaștere a gesturilor astfel încât să
+detecteze mișcări ale bețelor toboșarului și, în final, filmarea acestuia în timp ce cântă la tobele virtuale,
+sunetele fiind redate ca și când ar cânta la instrumentul real. Algoritmii presupun realizarea sau
+identificarea unui set de date etichetat ce va permite antrenarea sistemului, antrenare ce va presupune
+implementarea de tehnici de pre-procesare a datelor. Cercetarea aferentă va include: sinteză
+bibliografică a realizărilor actuale din domeniu, contribuții teoretice la nivel de algoritmi, simularea
+acestora și validarea experimentală în medii precum PyCharm, Spyder, Google Colab și Jupyter
+Notebook - folosind biblioteci precum PyTorch, Keras și TensorFlow, concluzionarea rezultatelor obținute
+și a contribuției originale, cât și enunțarea perspectivelor ulterioare de cercetare.
+3. Contribuția originală:
+1. Crearea layout-ului virtual al modului de aranjare a tobelor.
+2. Antrenarea unui model de recunoaștere a gesturilor/acțiunilor.
+3. Realizarea interfeței prin care utilizatorul interacționează cu aplicația propusă.
+4. Resurse și bibliografie:
+5. Data înregistrării temei: 2024-12-04 08:46:36
+Conducător(i) lucrare,
+Ș.L. dr. ing. Mihai DOGARIU
+
+Director departament,
+Conf. dr. ing Bogdan FLOREA
+
+Cod Validare: e4d10de365
+
+Student,
+BOTÎLCĂ V. Matei-Mihail
+Decan,
+Prof. dr. ing. Mihnea UDREA
+
+Declarație de onestitate academică
+Prin prezenta declar că lucrarea cu titlul “Aplicație de tip set de tobe virtual”, prezentată în
+cadrul Facultății de Electronică, Telecomunicații și Tehnologia Informației a Universității Naționale
+de Știință și Tehnologie POLITEHNICA Bucureștica cerință parțială pentru obținerea titlului de
+Inginer în domeniul Calculatoare și Tehnologia Informației, programul de studii Ingineria
+Informației este scrisă de mine și nu a mai fost prezentată niciodată la o facultate sau instituție de
+învățămînt superior din țară sau străinătate.
+Declar că toate sursele utilizate, inclusiv cele de pe Internet, sunt indicate în lucrare, ca
+referințe bibliografice. Fragmentele de text din alte surse, reproduse exact, chiar și în traducere
+proprie din altă limbă, sunt scrise între ghilimele și fac referință la sursă. Reformularea în cuvinte
+proprii a textelor scrise de către alți autori face referință la sursă. Înțeleg că plagiatul constituie
+infracțiune și se sancționează conform legilor în vigoare.
+Declar că toate rezultatele simulărilor, experimentelor și măsurătorilor pe care le prezint ca
+fiind făcute de mine, precum și metodele prin care au fost obținute, sunt reale și provin din
+respectivele simulări, experimente și măsurători. Înțeleg că falsificarea datelor și rezultatelor
+constituie fraudă și se sancționează conform regulamentelor în vigoare.
+
+București, 11.06.2025
+Absolvent Matei-Mihail BOTÎLCĂ
+
+_________________________
+(semnătura în original)
+
+Cuprins
+LISTA FIGURILOR ................................................................................................................................ 9
+LISTA TABELELOR ............................................................................................................................. 11
+LISTA ACRONIMELOR ....................................................................................................................... 13
+INTRODUCERE................................................................................................................................... 15
+CONTEXT ȘI MOTIVAȚIE.................................................................................................................................. 15
+SCOPUL ȘI OBIECTIVELE LUCRĂRII ................................................................................................................. 16
+1.
+
+LUCRĂRI ANTERIOARE ............................................................................................................. 17
+1.1.
+1.2.
+1.3.
+
+2.
+
+SISTEME EXISTENTE PENTRU SETURI VIRTUALE DE TOBE BAZATE PE VEDERE COMPUTERIZATĂ ............ 17
+REȚELE NEURONALE UTILIZATE PENTRU APLICAȚII CARE FUNCȚIONEAZĂ ÎN TIMP REAL ..................... 18
+ALEGEREA ARHITECTURII MODELULUI PE BAZA LUCRĂRILOR STUDIATE ............................................. 21
+
+TEHNOLOGII UTILIZATE .......................................................................................................... 23
+2.1.
+REȚELE NEURONALE CONVOLUȚIONALE ............................................................................................ 23
+2.1.1. Introducere și concepte fundamentale ............................................................................................. 23
+2.1.2. Arhitectură și componente structurale ............................................................................................. 23
+2.1.3. Considerente despre implementare și optimizare .............................................................................. 25
+2.2.
+ARHITECTURA MODELULUI ALES ....................................................................................................... 25
+2.2.1. Descrierea generală a arhitecturii .................................................................................................... 26
+2.2.2. Avantajele modificărilor aduse față de modelul clasic U-Net............................................................. 30
+2.3.
+LIMBAJ DE PROGRAMARE, BIBLIOTECI ȘI ALTE INSTRUMENTE ............................................................ 31
+2.3.1. Python .......................................................................................................................................... 31
+2.3.2. PyTorch ........................................................................................................................................ 31
+2.3.3. OpenCV ....................................................................................................................................... 32
+2.3.4. Tkinter ......................................................................................................................................... 33
+2.3.5. Roboflow...................................................................................................................................... 33
+2.3.6. Alte biblioteci ............................................................................................................................... 34
+
+3.
+
+IMPLEMENTARE ........................................................................................................................ 35
+3.1.
+MEDIILE HARDWARE ȘI SOFTWARE .................................................................................................... 35
+3.1.1. Hardware ...................................................................................................................................... 35
+3.1.2. Software ....................................................................................................................................... 36
+3.2.
+STRUCTURA PROIECTULUI ................................................................................................................. 37
+3.3.
+BAZA DE DATE ................................................................................................................................... 38
+3.3.1. Colectarea imaginilor și anotarea acestora cu Roboflow ................................................................... 39
+3.3.2. Preprocesarea și augmentarea datelor .............................................................................................. 40
+3.4.
+ANTRENAREA ȘI EVALUAREA MODELULUI .......................................................................................... 42
+3.4.1. Etapele procesului ......................................................................................................................... 42
+3.4.2. Analiza și justificarea alegerii hiperparametrilor antrenării ............................................................... 46
+3.5.
+PROIECTAREA APLICAȚIEI ................................................................................................................. 47
+3.5.1. Segmentarea în timp real a cadrelor ................................................................................................ 48
+3.5.2. Urmărirea bețelor și detecția mișcărilor ........................................................................................... 50
+3.5.3. Redarea sunetelor și creearea layout-ului virtual .............................................................................. 51
+3.6.
+INTERFAȚA GRAFICĂ ......................................................................................................................... 53
+
+4.
+
+REZULTATE EXPERIMENTALE .................................................................................................. 57
+4.1.
+
+METRICI DE PERFORMANȚĂ ALE MODELULUI ALES ............................................................................. 57
+
+4.1.1. Intersecție supra reuniune............................................................................................................... 57
+4.1.2. Dice ............................................................................................................................................. 60
+4.1.3. Timp de inferență .......................................................................................................................... 61
+4.2.
+EVOLUȚIA FUNCȚIEI DE PIERDERE PE PARCURSUL ANTRENĂRII ........................................................... 62
+4.3.
+FLUIDITATEA, ACURATEȚEA ȘI VITEZA ALGORITMULUI APLICAȚIEI ..................................................... 63
+5.
+
+CONCLUZII ................................................................................................................................ 65
+
+6.
+
+ÎMBUNĂTĂȚIRI VIITOARE ........................................................................................................ 67
+6.1.
+6.2.
+6.3.
+
+OPTIMIZĂRI SUPLIMENTARE ALE REȚELEI NEURONALE ...................................................................... 67
+EXTINDEREA BAZEI DE DATE.............................................................................................................. 67
+IMPLEMENTAREA UNOR FUNCȚIONALITĂȚI NOI .................................................................................. 68
+
+BIBLIOGRAFIE ................................................................................................................................... 69
+ANEXA 1: CODUL SURSĂ DIN FIȘIERUL ADAPTEDUNET.PY ................................................................ 73
+ANEXA 2: CODUL SURSĂ DIN FIȘIERUL FUNCTIONS.PY .................................................................... 75
+ANEXA 3: CODUL SURSĂ DIN FIȘIERUL TRAIN.IPYNB ...................................................................... 77
+ANEXA 4: CODUL SURSĂ DIN FIȘIERUL PROCESSING.PY .................................................................. 79
+ANEXA 5: CODUL SURSĂ DIN FIȘIERUL GUI.PY ................................................................................ 81
+ANEXA 6: CODUL SURSĂ DIN MAIN.PY .............................................................................................. 83
+
+Lista figurilor
+Figura 1.1: Arhitectura U-Net ............................................................................................................ 20
+Figura 2.1: Operația de convoluție (K=1 și F=3) ............................................................................... 24
+Figura 2.2: Operația de max-pooling (S=2 și F=2) ............................................................................ 24
+Figura 2.3: Arhitectura adaptată a modelului de tip U-Net folosit .................................................... 26
+Figura 2.4: Codul clasei DoubleConv ............................................................................................ 27
+Figura 2.5: Codul clasei Down........................................................................................................... 27
+Figura 2.6: Codul clasei Up ............................................................................................................... 28
+Figura 2.7: Codul clasei OutConv ................................................................................................... 28
+Figura 2.8: Codul clasei ce conține modelului ales ........................................................................... 29
+Figura 3.1: Hardware-ul necesar aplicației de tip set virtual de tobe ................................................. 36
+Figura 3.2: Structura generală a proiectului ....................................................................................... 37
+Figura 3.3: Funcția extrage_si_salveaza_frame ................................................................ 39
+Figura 3.4: Editorul pentru anotări din Roboflow.............................................................................. 40
+Figura 3.5: Funcția convert_masks ............................................................................................. 41
+Figura 3.6: Exemplu de preche formată din imagine și masca binară corespunzătoare .................... 42
+Figura 3.7: Setarea unității de procesare cu torch.device ......................................................... 42
+Figura 3.8: Transformările în tensori aplicate imaginilor și măștilor ................................................ 43
+Figura 3.9: Crearea listelor cu căile către toate imaginile și maștile binare ...................................... 43
+Figura 3.10: Împărțirea căilor pentru seturile de antrenare, validare și testare .................................. 43
+Figura 3.11: Clasa SegmentationDataset................................................................................ 44
+Figura 3.12: Crearea obiectelor de tip Dataloader....................................................................... 44
+Figura 3.13: Inițializările specifice antrenării .................................................................................... 44
+Figura 3.14: Bucla de antrenare ......................................................................................................... 45
+Figura 3.15: Funcția train_one_epoch ...................................................................................... 46
+Figura 3.16: Fluxul de procesare al unui cadru .................................................................................. 48
+Figura 3.17: Cadrul video bordat ....................................................................................................... 49
+Figura 3.18: Rezultatul segmentării binare realizată de modelul ales ............................................... 49
+Figura 3.19: Detecția vârfului ficărui băț și redimensionarea imginii ............................................... 50
+Figura 3.20: Regiunile de interes definite pe cadrul video ................................................................ 51
+Figura 3.21: Imaginea suprapusă peste fluxul video și masca sa binară............................................ 52
+Figura 3.22: Logica de suprapunere a layout-ului virtual .................................................................. 52
+Figura 3.23: Cadrul procesat ce conține layout-ul virtual .................................................................. 53
+Figura 3.24: Codul ferestrei principale .............................................................................................. 53
+Figura 3.25: Fereastra principală a interfeței grafice ......................................................................... 54
+Figura 3.26: Fereastra cu instrucțiuni ................................................................................................ 54
+Figura 3.27: Metoda show_video .................................................................................................. 55
+Figura 3.28: Fereastra în care se regăsește fluxul video .................................................................... 55
+Figura 4.1: Funcția compute_iou.................................................................................................. 57
+Figura 4.2: Exemplu de imagine segmentată din ,,Retina Blood Vessel" ......................................... 58
+Figura 4.3: Exemplu de imagine segmentată din ,,Satellite Images for Road Segmentation” .......... 59
+Figura 4.4: Exemplu de imagine segmentată din baza de date proprie.............................................. 59
+Figura 4.5: Funcția compute_dice ............................................................................................... 60
+Figura 4.6: : Exemplu de imagine segmentată dintr-o bază de date cu dezechilibru între clase ....... 61
+Figura 4.7: Calcularea timpului de inferență ..................................................................................... 62
+Figura 4.8: Graficul evoluției valorii funcției de pierdere cu numărul de epoci ................................ 63
+
+Lista tabelelor
+Tabelul 2.1: Diferențele principale între U-Net și modelul ales ........................................................ 30
+Tabelul 3.1: Sumarizarea bazei de date utilizate................................................................................ 38
+Tabelul 3.2: Hiperparametrii procesului de antrenare ....................................................................... 46
+Tabelul 3.3: Definirea regiunilor de interes ....................................................................................... 52
+Tabelul 4.1: IoU pentru diverse baze de date..................................................................................... 58
+Tabelul 4.2: Dice pentru diverse baze de date ................................................................................... 60
+Tabelul 4.3: Timpul de inferență pentru diverse baze de date ........................................................... 62
+Tabelul 4.4: Funcționalitățile parametrilor ajustabili ai algoritmului ................................................ 63
+
+Lista acronimelor
+ARM = Advanced RISC Machines
+CNN = Convolutional Neural Network
+CPU = Central Processing Unit
+GPU = Graphical Processing Unit
+GUI = Graphical User Interface
+HD = High-Definition
+IoU = Intersection over Union
+LRCN = Long-term Recurrent Convolutional Network
+LSTM = Long Short-Term Memory
+MPS = Metal Performance Shadders
+RAM = Random-Access Memory
+RNN = Reccurent Neural Network
+
+Introducere
+Context și motivație
+Motivația realizării acestei aplicații este strâns legată de pasiunea pe care am descoperit-o în urmă
+cu cațiva ani pentru cântatul la tobe. Prin experiența personală am realizat că în momentul în care o
+persoană dorește să achiziționeze un set de tobe, există multiple aspecte care trebuie luate in calcul,
+iar în privința unora dintre acestea pot apărea diverse inconvenientele.
+Câteva dintre problemele cu care se poate confrunta cineva aflat în această situație sunt: costul
+ridicat al unui astfel de instrument, necesitatea unui spațiu generos pe care sa îl ocupe într-o încăpere,
+dar și faptul că lovirea tobelor sau a cinelelor produce un sunet foarte puternic care îi poate deranja
+pe cei din jur în anumite contexte. Aceste obstacole limitează accesul multor pasionați și pot duce
+chiar la abandonarea dorinței de a practica cântatul la tobe sau reorientarea spre alte instrumente.
+Luând în calcul ideile expuse mai sus, o soluție posibilă pentru cei care se află într-unul dintre
+aceste cazuri este cea propusă prin acest proiect și anume dezvoltarea unei aplicații de tip set de tobe
+virtual care poate fi utilizată prin deținerea unui laptop pentru a rula programul, a unei camere web
+care să capteze fluxul video și a două bețe de tobă. Majoritatea persoanelor fie deja dispun de cele
+enumerate anterior, fie pot procura cele necesare mai ușor, astfel facilitând practicarea acestui
+instrument de către mai mulți entuziaști.
+Proiectul vizeză în special domeniile vederii computerizate și învățării profunde, fiind realizat cu
+algoritmi de inteligență artificială bazați pe tehnici de învățare automată, cu accent pe rețele
+neuronale, ce permit segmentarea obiectelor implicate în cântatul la tobe, mai exact a bețelor,
+urmărirea acestora și detecția gesturilor de lovire a instrumentului. Am ales această abordare datorită
+preciziei ridicate și latenței scăzute, factori esențiali pentru interacțiunea în timp real cu instrumentul
+virtual.
+Aplicația este dezvoltată utilizând biblioteca PyTorch datorită eficienței și flexibilițătii în ceea ce
+privește implementarea și antrenarea rapidă a modelului folosit. OpenCV oferă procesarea cadrelor
+extrase din fluxul video într-un mod cât mai performant si robust. Tkinter permite implementarea
+unei interfețe grafice care asigură navigarea facilă a utilizatorului, iar Roboflow ajută la generarea
+măștilor binare corespunzatoare pentru fiecare imagine folosită în procesele de antrenare, validare și
+testare.
+Astfel, lucrarea de față reprezintă o variantă accesibilă pentru inițierea în practicarea cântatului la
+tobe, mai ales pentru cei care preferă o alternativă ce nu implică investiții semnificative sau un spațiu
+dedicat pentru a desfășura această activitate. Mai mult, pentru cei experimentați în practicarea acestui
+instrument sau pentru cei care dețin un set clasic, poate reprezenta o soluție de a exersa chiar și în
+momentele în care nu au la dispoziție tobele proprii.
+
+15
+
+Scopul și obiectivele lucrării
+Scopul lucrării este reprezentat de dezvoltarea unei aplicații care să simuleze cântatul la tobe.
+Acesta trebuie atins utilizând un model de rețea neuronală antrenat complet pe o bază de date proprie
+adecvată arhitecturii alese. De asemenea, este important ca alegerile tehnice ce privesc modul de
+implementare să fie făcute în concordanță cu resursele hardware disponibile.
+Principalele obiective ale lucrării, și în același timp contribuțiile personale în cadrul proiectului,
+cuprind:
+• Generarea setului de date potrivit pentru procesul de antrenare a modelului ales prin crearea
+de măști binare pe baza unor imagini reprezentative cu bețe de tobă.
+• Implementarea unui model cu o arhitectură corespunzatoare pentru aplicația vizată, dar și cu
+o dimensiune robustă și o complexitate adecvată pentru resursele platformei hardware pe care
+este realizat proiectul, astfel încât antrenarea să se producă într-un timp rezonabil, iar
+segmentarea cadrelor video în timp real să aibă loc cât mai rapid.
+• Antrenarea, validarea si testarea modelului, calculând metrici relevante pentru tipul aplicației.
+• Integrarea modelului antrenat în aplicația propriu-zisă în care va fi preluat fluxul video de la
+camera web, din care vor fi extrase în mod continuu cadre urmând a fi segmentate cu ajutorul
+său.
+• Detecția vârfurilor bețelor din imaginea segmentată și urmarirea poziției acestora în cadre
+consecutive pentru a determina viteza si direcția în care se mișcă.
+• Fixarea unor regiuni de interes din cadrul video și delimitarea acestora astfel încât fiecare să
+corespundă unei tobe sau unui cinel, dar și stabilirea unor condiții privind viteza și direcția
+vârfurilor bețelor pentru a defini o lovitură corectă în zonele predefinite.
+• Redarea sunetelor specifice fiecărei tobe atunci când este înregistrată o lovitură în funcție de
+regiunea in care aceasta s-a produs.
+• Realizarea unui layout virtual al modului de așezare al setului de tobe și suprapunerea acetuia
+peste fluxul video redat de cameră pentru a oferi un plus de intuitivitate aplicației.
+• Crearea unei interfețe grafice care sa faciliteze ușurința în utilizare pentru cel care folosește
+aplicația și pentru a face interacțiunea mai placută și eficientă.
+
+16
+
+1. Lucrări anterioare
+În vederea alegerii celui mai potrivit mod pentru implementarea și atingerea obiectivelor
+prezentate anterior, studierea literaturii de specialitate și a lucrărilor anterioare existente în domeniu
+este un pas necesar care oferă o perspectivă utilă asupra modului în care va funcționa aplicația finală.
+1.1. Sisteme existente pentru seturi virtuale de tobe bazate pe vedere computerizată
+Pe parcursul ultimilor ani, s-au remarcat mai multe lucrări cu abordări variate ale aceluiași tip de
+aplicație, toate având ca scop crearea unui set de tobe virtual drept o alternativă la instrumentul
+tradițional.
+Bering și Famador [1] au realizat un astfel de sistem care se bazează pe o cameră web orientată
+înspre utilizator pentru a îl filma pe acesta din față. Sistemul folosește conversia la spațiul de culoare
+YCbCr, aplicarea unui filtru Gaussian și intervalul de valori specific pentru culoarea pielii pentru a
+identifica mâinile persoanei în cauză. Se presupune că acestea sunt cele mai mari două obiecte din
+imagine și le sunt extrase contururile care sunt încadrate în câte o casetă de delimitare, iar apoi sunt
+urmarite pentru a detecta o posibilă lovitură declanșatoare pentru redarea sunetului de tobă. O lovitură
+este definită ca o mișcare de sus în jos în interiorul unei zone de interes prestabilită din cadrul video.
+Deși această abordare nu necesită deținerea unor bețe de tobă, are o limitare semnificativă întrucât
+dacă este prezentă fața utilizatorului în filmare, aceasta poate fi interpretată greșit ca fiind o mână,
+cea ce ar duce la rezultate nedorite.
+Fidan et al. [2] au propus un sistem care utilizează o cameră video cu rată de reîmprospătare
+ridicată și bețe cu capetele colorate. Imaginile sunt segmentate în spațiul HSV pentru a detecta
+capetele bețelor, iar apoi cu ajutorul filtrării Kalman, care este folosită pentru urmărire, loviturile sunt
+anticipate pentru a oferi o experiență cât mai apropiată de realitate, fără întârzieri. Detecția unei
+lovituri ia în calcul aspect precum valoarea accelerației sau direcția mișcării bețelor. Când se produce
+o lovitură, este generat un semnal MIDI care redă sunetul în funcție de regiunea din cadru unde
+aceasta a fost înregistrată. Dezavantajul abordării este dependența de condițiile de iluminare și de o
+cameră mai performanta care poate fi mai costisitoare.
+Tolentino et al. [3] au adus o inovație semnificativă, reușind includerea mișcării piciorului,
+responsabil pentru lovirea tobei mari. Acest detaliu oferă o senzație mai apropiată de cea a cântatului
+la instrumentul clasic, dar și presupune un sistem mai complex. Totul se bazează pe o cameră web și
+pe indicatori colorați care se află pe capetele bețelor sau pe genunchiul piciorului folosit. Cadrele care
+sunt primite de la cameră sunt segmentate cu praguri alese astfel încât să fie evidențiați doar acei
+indicatori, după care este realizată o dilatare a obiectelor rămase în imagine. Acestea sunt urmarite și
+sunt aplicate apoi două metode de detecție a loviturilor: prin calculul accelerației și prin compararea
+pozițiilor din cadre succesive. În cadrul video sunt predefinite regiuni de interes unde trebuie să se
+producă lovitura pentru ca sunetele să fie redate. O limitare specificată de cei care au creat aplicația
+apare în momentul în care în fluxul video se mai află un obiect care este de aceeași culoare cu unul
+dintre indicatori și are o dimensiune mai mare decât acesta sau atunci când doi indicatori au o culoare
+identică.
+Cele prezentate sunt trei dintre numeroasele soluții de seturi de tobe virtuale realizate anterior.
+Acestea sunt asemănătoare din punctul de vedere al abordării, al algoritmilor și al utilizării bibliotecii
+OpenCV. În schimb niciuna nu folosește tehnici de învățare automată bazate pe rețele neuronale, ceea
+17
+
+ce și-a propus de la bun început lucrarea de față să facă, însă reprezintă un punct de plecare în vederea
+dezvoltării aplicației finale.
+1.2. Rețele neuronale utilizate pentru aplicații care funcționează în timp real
+În cazul aplicațiilor care au la bază procesare vizuală în timp real folosind rețele neuronale,
+arhitectura modelului trebuie aleasă cu atenție și în cunoștință de cauză luând în considerare modul
+de funcționare vizat, dar și resursele hardware deținute. Domeniul rețelelor neuronale care sunt
+utilizate pentru aplicații de vedere computerizată este vast, ceea ce implică o multitudine de algoritmi
+și tehnici deja existente. Bineînțeles, acestea pot fi clasificate în mai multe categorii.
+Una dintre acestea este reprezentată de rețelele neuronale convoluționale clasice, denumirea
+acestora uzuală în literatura de specialitate fiind cea din limba engleză: convolutional neural networks
+(CNN), care au fost inițial create pentru aplicații cu o complexitate scazută, precum recunoașterea
+caracterelor scrise de mână. LeNet-5 (1998) [4] propune o arhitectură cu șapte straturi antrenabile,
+două convoluționale, două de subeșantionare și trei complet conectate, astfel punând bazele
+conceptelor de câmpuri receptive locale, partajare a parametrilor și a subeșantionării spațiale folosită
+pentru a evita variațiile relative la transformări geometrice ale datelor de intrare. Cu toate că
+arhitectura LeNet-5 și-a aratat utilitatea pentru provocări simple, din cauza adâncimii reduse și a
+capacității modeste de extragere a anumitor caracteristici, aceasta a prezentat limitări în probleme
+complexe de clasificare.
+Apariția AlexNet (2012) [5] a marcat un moment de tranziție în evoluția rețelelor neuronale
+convoluționale. Cu o arhitectură formată din cinci straturi convoluționale și trei complet conectate,
+acesta a introdus pentru prima oară funcția de activare ReLU pentru accelerarea convergenței,
+normalizarea răspunsului local, dar și tehnicile de dropout și max-pooling cu suprapunere. Integrarea
+ReLU a contribuit semnificativ la rezolvarea problemei dispariției gradientului, iar dropout-ul a ajutat
+la regularizarea modelului.
+Arhitecturile de tip VGGNet (2014) [6] au arătat că prin eliminarea normalizării răspunsului local
+și prin folosirea exclusivă a filtrelor cu dimensiuni reduse de 3x3, se poate adânci progresiv rețeaua,
+astfel fiind îmbunătațită capacitatea de reprezentare în timp ce este redus și numărul de parametrii cu
+aproximativ jumatate față de filtrele cu nuclee de dimensiuni mai mari.
+În acest timp, GoogLeNet (2014) [7], prin Inception v1 a revoluționat arhitecturile rețelelor
+neuronale convoluționale cu modulele de tip inception care folosesc în paralel convoluții 1x1, 3x3 și
+5x5 pentru a compensa variația distanței dintre obiect și cameră în combinație cu pooling, după care
+aplică convoluții 1x1 pentru a reduce dimensiunile, astfel reușind obținerea unui model eficient pentru
+extragerea caracateristicilor multi-nivel. Urmatoarele versiuni, Inception v2-v4, adaugă factorizarea
+nucleelor si procedeul de batch normalization pentru robustețe și eficiență ridicată.
+ResNet (2015) [8] este una dintre cele mai influente arhitecturi, dar și cea mai populară. Prin
+utilizarea conexiunilor reziduale, permite propagarea gradientului fără ca acesta să dispară prin
+evitarea straturilor problematice. Astfel este facilitată antrenarea rețelelor foarte adânci cu atenuarea
+fenomenelor nedorite și fără ca performanța să fie afectată.
+Rețelele prezentate anterior au rezultate foarte bune pentru lucrări ce presupun clasificarea de
+obiecte sau chiar detecția acestora utilizând scheletul de bază al arhitecturilor pentru extragerea
+trăsăturilor, dar sunt foarte costisitoare din punctul de vedere al resurselor computaționale, fiind mai
+dificil de integrat în aplicații care trebuie sa indeplinească sarcini în timp real pe hardware limitat.
+18
+
+Există însă și o categorie a modelelor de rețele neuronale convoluționale eficiente computațional
+care au fost gândite și dezvoltate pentru dispozitive cu putere de calcul restrânsă. Un exemplu relevant
+în acest sens este MobileNet v1 [9] care descompunând operația convoluțională standard în două
+etape diferite: depth-wise și point-wise, reușește să reducă drastic numărul de parametri și
+complexitatea computațională. MobileNet v2 [10] implementează blocurile reziduale inversate și
+modulele bottleneck liniare care sunt utilizate pentru prevenirea pierderii informației în spații reduse
+dimensional. MobileNet v3 [11] aduce ca noutate algoritmul NetAdapt care în combinație cu Neural
+Architecture Search poate face anumite ajustări ale rețelei cum ari fi numărul de filtre, modulul de
+atenție Squeeze-and-Excitation și funcția de activare h-swish pentru optimizarea eficienței și a
+acurateții.
+ShuffleNet [12] îmbină convoluțiile de tip point-wise cu operațiile de amestecare a canalelor și
+cu strategii de împărțire a acestora pentru facilitarea comunicării inter-grup, reușind optimizarea atât
+a numaărului de operații în virgulă mobilă pe secundă, cât și costul de acces la memorie. Acest aspect
+este unul imporant pentru performanța pe arhitecturi GPU și ARM.
+Așadar, pentru aplicații care sunt destinate rulării în timp real, în contextul unor resurse harware
+limitate cum am avut la dispoziție pentru realizarea acestei lucrări, mai exact un laptop fără GPU
+dedicat, dintre toate arhitecturile expuse până în acest moment, varianta mai potrivită ar fi
+reprezentată de cele concepute pentru dispozitive cu putere computațională redusă. Însă modelele
+enumerate sunt specializate pe prelucrarea de imagini, fără a fi capabile să recunoască acțiuni întinse
+pe o perioadă mai lungă de timp în cazul în care setul de date este unul format din fluxuri video.
+Astfel, o soluție poate fi constituită de adăugarea unor module care sunt capabile gasească
+corespondențe temporale între cadrele videoclipului.
+O variantă hibridă de arhitectură este cea care combină module Long Short-Term Memory
+(LSTM) cu rețele de tip CNN. LSTM constituie o extensie complexă a Reccurent Neural Network
+(RNN), creată cu scopul de a rezolva problema degradării gradientului în procesul de învățare a
+dependențelor temporale întinse pe mai multe cadre. Unitățiile LSTM au în componență trei funcții
+de control care acționează asupra intrării, uitării și ieșirii, astfel controlând proporția stării interne
+anterioare care se păstrează, se actualizează și se transmite mai departe. Acest mecanism de reglare
+are rol în acumularea și eliminarea selectivă a informațiilor, permițând astfel modelarea dinamicilor
+complexe din secvențe de lungime variabilă, exemplificate prin fluxurile video. [13]
+Long-term Recurrent Convolutional Network (LRCN) [13] este compus dintr-o rețea care extrage
+caracteristici spațiale, anume un CNN pre-antrenat, și un strat temporal format din celule LSTM care
+este antrenat pentru a învăța să realizeze legăturile între componenta vizuală și cea temporală a
+acțiunilor. Secvența video este luată cadru cu cadru, este procesată independent prin CNN, după care
+vectorul de caracteristici care rezultă este transmis secvențial către o rețea LSTM. Astfel, această
+arhitectură profundă din punct de vedere spațial și temporal reușește capturarea dependențelor pe
+termen lung, spre deosebire de metodele care pot realiza doar operații de pooling temporal sau pot
+detecta doar reprezentări statice.
+Este clar avantajul integrării modelelor CNN profunde cu rețele recurente capabile să exploateze
+contextul temporal în analiza secvențelor video. Această abordare ar fi fost potrivită pentru realizarea
+aplicației de tip set de tobe virtual, alegând o rețea CNN concepută pentru dispozitive cu putere de
+calcul limitată pentru a detecta bețele de tobă, apoi completând-o cu un modul format din celule de
+memorie LSTM pentru a învăța diferitele mișcări ale acestora, fiecare fiind caracateristică pentru
+lovirea unei anumite tobe. Totuși, arhitectura rezultată ar fi avut o complexitate ridicată, iar antrenarea
+ar fi avut nevoie de resurse hardware semnificative pentru a fi realizată pe o bază de date formată din
+secvențe video, ceea ce reprezintă un iconvenient.
+19
+
+În schimb, o soluție mai simplă de extragere a obiectelor de interes dint-un cadru video pentru a
+fi urmărite este reprezentată de segmentarea semantică. În cazul aplicației de față, este suficintă chiar
+și segmentarea binară, care presupune împărțirea pixelilor în doar două clase, prin care să fie
+identificate bețele de tobă, sa le fie atribuite eticheta 1, iar restul imaginii să primească eticheta 0.
+Arhitectura U-Net (2015) [14] constituie o rețea neuronală convoluțională specializată, concepută
+inițial pentru segmentarea semantică a imaginilor biomedicale, având ca obiectiv etichetarea tuturor
+pixelilor pentru a delimita precis structurile anatomice din imaginile realizate cu ajutorul
+microscopului. Utilizând extensiv tehnici de augmentare a datelor, acest model demonstrează
+capacitatea de exploatare eficientă a seturilor de date restrânse, premițând antrenarea completă
+pornind de la câteva zeci de exemple anotate și atingând performanțe notabile. În cadrul unor
+competiții pentru procesare a imaginilor din domeniul medical, U-Net a avut o precizie excepțională,
+surclasând semnificativ soluțiile existente și realizând inferența pentru imagini de 512×512 pixeli în
+intervale sub o secundă pe arhitecturile GPU de la acea vreme.
+Din perspectiva organizării structurale care este reprezentată vizual în Figura 1.1, U-Net propune
+o arhitectură simetrică constituită din căile de downsampling (encoder) și de upsampling (decoder).
+Encoder-ul implementează blocuri iterative constituite din două convoluții succesive 3×3, activate
+prin unități ReLU și max-pooling 2×2, care dublează progresiv numărul canalelor de caracteristici și reduc
+rezoluția spațială. Decoder-ul realizează la fiecare nivel câte un upsampling, prin up-convolution 2×2,
+care înjumătățește numărul canalelor, urmat de concatenarea caracteristicilor de înaltă rezoluție
+propagate din calea de downsampling (pentru conservarea contextului granular) și de două convoluții
+3×3 cu activare ReLU. În final, o convoluție 1×1 transformă vectorii de caracteristici într-un număr
+de canale egal cu cel al claselor de segmentare, generând o asociere precisă fără utilizarea straturilor
+complet conectate. [14]
+
+Figura 1.1: Arhitectura U-Net [14]
+
+20
+
+Dezvoltarea unor variante ale arhitecturii U-Net restrânse din punct de vedere al complexității a
+fost necesară datorită cerințelor segmentării semantice în timp real folosind platforme computaționale
+cu constrângeri hardware, exemplificate prin microcontrolere, sistemele de navigație autonomă sau
+stații de lucru fără GPU. Nevoia obținerii latențelor reduse și eficienței energetice optimizate în acest
+context a determinat modificarea arhitecturii U-Net clasice, care, deși atinge rezultate remarcabile pe
+procesoare grafice dedicate, poate fi cu greu implementată pe sisteme care nu dispun de o putere de
+calcul semnificativă.
+Prin urmare, strategia de optimizare propusă în [15] include eliminarea a două straturi
+convoluționale cu densitate ridicată de filtre și reducerea progresivă a numărului filtrelor din fiecare
+bloc, păstrând însă topologia simetrică formată din căile de upsampling și de downsampling, alături
+de mecanismul de concatenare a caracteristicilor de înaltă rezoluție pentru menținerea contextului
+granular al imaginii.
+Din perspectivă structurală, prima soluție propusă de lucrarea citată, U-Net Architecture v1,
+conservă configurația cu patru niveluri ale căii de contractare și patru niveluri ale căii de expandare,
+eliminând însă cele două straturi centrale, rezultând o arhitectură cu ≈482.000 parametri și o amprentă
+de memorie de circa 5,7 MB anterior compresiei, fără degradări dramatice ale performanței de
+segmentare. Iterația U-Net Architecture v2 merge și mai departe prin înjumătățirea numărului de filtre
+din fiecare strat convoluțional, fiind creat un model cu 120.888 parametri și o amprentă de stocare de
+1,55 MB, facilitând astfel execuția în timp real pe microcontrolere cu doar 472 KB de memorie flash
+comprimată, atingând timpi de inferență de 269 ms pentru imagini de rezoluție 64×64 pixeli. [15]
+Așadar, este dovedită posibilitatea creării unui model de tip U-Net care sa păstreze o parte dintre
+principiile originale pentru a funcționa identic, dar să prezinte modificări care sa îl simplifice din
+punct de vedere arhitectural pentru a avea complexitatea și dimensiunea reduse. Această abordare
+facilitează obținerea unei rețele care să poată fi antrenată și folosită în cadrul unui proiect dezvoltat
+pe o platformă fără GPU, dar să reușească performanțe comparabile cu cea clasică.
+1.3. Alegerea arhitecturii modelului pe baza lucrărilor studiate
+Ținând cont de cele prezentate anterior, soluția aleasă pentru implementare este reprezentată de
+un model de tip U-Net. Această decizie este motivată prin ușurința cu care poate fi implementată o
+astfel de rețea spre deosebire de o variantă hibridă și de faptul că este mai avantajosă computațional
+antrenarea pe un set de date format din imagini și măștile binare corespunzătoare decât pe unul format
+din secvențe video. Mai mult, modelul U-Net nu necesită o dimensiune considerabilă a setului de
+date, ceea ce reprezintă un avantaj în plus în contextul în care acesta va fi realizat complet manual.
+De asemenea, logica ulterioară de funționare a aplicației poate genera o detecție mult mai precisă
+a lovirii unei anumite tobe decât în cazul în care nu ar fi fost utilizată segmentarea binară. Cu alte
+cuvinte, o arhitectură CNN-LSTM ar fi găsit unele tipare în mișcarea bețelor caracteristică lovirii
+fiecărei tobe, pe care urma să le caute și în momentul procesării în timp real a fluxului video primit
+de la cameră. Din cauza faptului că mișcările bețelor sunt destul de asemănătoare indiferent de toba
+sau cinelul lovit, exista riscul clasificării greșite a acestora și de redare a unor sunete nedorite.
+În contrast, arhitectura de tip U-Net va segmenta cadrele extrase din ceea ce transmite camera,
+atribuind bețelor eticheta 1 și fundalului eticheta 0. Pe baza acestor măști prezise va fi construit modul
+de funcționare al aplicației. Odată ce modelul furnizează masca, va fi căutat vârful bețelor detectate
+care urmează să fie urmărit prin cadrul video. Pentru fiecare băț vor fi reținute coordonatele spațiale
+ale vârfului cu rol în conceperea algoritmul de detecție al unei lovituri. Când are loc un astfel de
+21
+
+eveniment, dacă poziția din acel moment a vârfului se găsește într-o regiune de interes predefinită, va
+fi redat sunetul de tobă sau cinel asociat. Prin această abordare nu vor fi clasificate mișcările bețelor,
+ci pixelii imaginii ceea ce este mult mai facil, reducând riscul unor predicții eronate.
+Bineînțeles, au fost obligatorii anumite modificări structurale ale modelului U-Net astfel încât să
+fie adaptat resurselor hardware disponibile pentru realizarea aplicației de tip set virtual de tobe. O
+complexitate ridicată a arhitecturii este sinonimă cu nevoia de putere de calcul superioară, ceea ce
+implică antrenarea modelului cu ajutorul unui GPU, dar si integrarea acestuia într-o aplicație care
+rulează pe o astfel de unitate de procesare. Acestă cerință nu poate fi îndeplinită pe dispozitivul pe
+care este dezvoltată aplicația, anume un laptop Apple MacBook Pro, fabricat în anul 2020, care
+dispune de un procesor Apple M1 cu arhitectură ARM și de 8 GB de memorie RAM, dar nu și de un
+GPU dedicat care să aducă un plus de performanță. Dat fiind acest inconvenient, rețeaua U-Net a fost
+adaptată arhitectural, fiind redusă complexitatea, ceea ce a rezultat într-o dimensiune mai mică a
+modelului din punctul de vedere al numărului de parametri. În acest fel, atât posibilitatea antrenării
+cu rezultate foarte bune pe hardware-ul disponibil, cât și procesarea în timp real a cadrelor primite de
+la camera web, au devenit o realitate.
+
+22
+
+2. Tehnologii utilizate
+Algoritmii de inteligență artificială, aleși în concordanță cu sarcinile pe care trebuie să le
+îndeplinească aplicația de față, au la bază rețele neuronale convoluționale care împreună cu alte
+elemente necesare obținerii rezultatelor dorite formează arhitectura modelului propus. Descrierea
+detaliată a acestuia, a elementelor sale componente precum și a celor mai importante biblioteci
+utilizate pentru crearea aplicației sunt prezentate în cele ce urmează.
+2.1. Rețele neuronale convoluționale
+În contextul complexității unei arhitecturi de tip U-Net, prezentarea modului de funcționare al
+rețelelor neuronale convoluționale pe care le are în componență, facilitează o înțelegere mai bună a
+modului de funcționare al acesteia.
+2.1.1.
+
+Introducere și concepte fundamentale
+
+După cum este specificat în secțiunea „Convolutional Neural Networks (CNNs/ConvNets)” a
+cursului „Deep Learning for Computer Vision” de la Universitatea Stanford [16], rețelele neuronale
+convoluționale reprezintă o categorie specială de rețele neuronale artificial proiectate pentru
+procesarea eficientă a datelor cu o structură de tip grilă, cum sunt imaginile. Diferența față de rețelele
+neuronale clasice, care conectează fiecare neuron cu toți neuronii din stratul următor, este că CNNurile se bazează pe două principii esențiale: conexiunile locale între neuroni și partajarea parametrilor.
+Mai mult, se disting și prin capacitatea lor de a procesa date tridimensionale (lățime, înălțime și
+adâncime), unde dimensiunea de adâncime corespunde canalelor de culoare sau caracteristicilor
+extrase. Aceste caracteristici permit prelucrarea eficientă a imaginilor, reducând drastic numărul de
+parametri și crescând capacitatea de generalizare a rețelei.
+Cele doua principii precizate anterior contribuie la diminuarea semnificativă a complexității
+computaționale. Conectivitatea locală semnifică faptul că fiecare neuron are legături doar cu o
+anumită regiune din stratul precedent, denumită câmp receptiv. Partajarea parametrilor pleacă de la
+premisa că o caracteristică utilă care este extrasă dintr-o anumită poziție spațială va fi la fel de
+relevantă și în alte părți din imagine, permițând rețelei să detecteze aceleași caracteristici vizuale
+independent de localizarea lor. Pentru a putea funcționa astfel, toți neuronii dintr-un strat de adâncime
+folosesc același set de greutăți. [16]
+2.1.2. Arhitectură și componente structurale
+În mod tipic, o rețea neuronală convoluțională este organizată sub formă de structuri
+tridimensionale (W×H×D), unde W și H sunt lățimea, respectiv înălțimea imaginilor (sau ale
+caracteristicilor extrase), iar D reprezintă adâncimea (numărul de canale). Odată cu avansului de-a
+lungul straturilor, W și H pot scădea (în funcție de operațiile de pooling sau a parametrilor convoluției
+însărcinațti cu paul de deplasare), în timp ce D crește (numărul de filtre aplicate). [16]
+Stratul convoluțional, nucleul unei arhitecturi CNN, funcționează pe baza aplicării prin convoluție
+pe întreaga suprafață a imaginii a unor filtre cu dimensiuni spațiale reduse, dar a căror adâncimea este
+23
+
+egală cu cea a volumului de intrare. Această operație implică calcularea produsului scalar între
+valorile filtrului și o regiune locală din volumul de intrare, Procesul se repetată pentru toate pozițiile
+spațiale posibile, până când filtrul a fost aplicat întregii imagini. Rezultatul este o hartă de activare
+bidimensională care evidențiază prezența anumitor caracteristici vizuale în imagine. [16]
+Parametrii cheie ai stratului convoluțional includ: numărul de filtre (notat cu K, care determină
+adâncimea volumului de ieșire), dimensiunea spațială a filtrelor (notată cu F), pasul de deplasare
+(denumit și stride, notat cu S, definește cu câți pixeli se deplasează fereastra filtrului la fiecare pas) și
+bordarea cu zerouri (denumită și padding, notată cu P, pentru menținerea dimensiunilor spațiale). [16]
+În Figura 2.1 este reprezentată vizual operația de convoluție cu cei doi operanzi ai săi, regiunea
+din imagine selectată și filtrul, dar și cu rezultatul final al acesteia.
+
+Figura 2.1: Operația de convoluție (K=1 și F=3) [17]
+Funcțiile de activare, printre care se numără sigmoid, tanh sau ReLU, sunt aplicate de regulă după
+unul sau mai multe straturi convoluționale și introduc non-linearitatea necesară pentru ca rețeaua să
+poată învăța reprezentări complexe. Spre deosebire de celelalte funcții, ReLU nu suferă de problema
+saturării gradientului pentru valori pozitive și este mai eficientă din punct de vedere computațional.
+[16]
+Straturile de pooling sunt introduse de obicei după mai multe perechi de straturi convoluționale
+și de activare. Acestea implementează o funcție de reducere a dimensionalității spațiale, a
+complexității computaționale și a riscului de supraînvățare. Cele mai des folosite tipuri sunt average
+pooling (calculează media valorilor dintr-o fereastră locală) și max-pooling (selectează valoarea
+maximă dintr-o regiune), care estre prezentat în Figura 2.2. [16]
+
+Figura 2.2: Operația de max-pooling (S=2 și F=2) [16]
+24
+
+La sfârșitul arhitecturii CNN sunt folosite de cele mai multe ori unul sau mai multe straturi
+complet conectate. În urma operațiilor anterioare, rezultatul este un volum tridimensional cu
+dimensiunile reduse care este aplatizat sub formă de vector cu o singură dimensiune. După care, cu
+ajutorul straturilor complet conectate, care se comportă ca o rețea neuronală clasică, acest vector de
+caracteristici primit la intrare este convertit în scorurile de apartenență pentru fiecare clasă posibilă.
+[16]
+Combinareaa tuturor straturilor prezentate oferă flexibilitate în conceperea arhitecturii rețelelor,
+fiecare tip de strat având roluri specifice: straturile convoluționale extrag caracteristici, straturile de
+pooling reduc dimensionalitatea spațială, straturile de activare introduc non-liniaritate, iar straturile
+complet conectate sunt resposabile cu clasificarea finală.
+2.1.3. Considerente despre implementare și optimizare
+Pentru utilizarea în practică a rețelelor neuronale convoluționale este necesară atenție sporită
+pentru gestionarea memoriei, deoarece structurile de date din straturile intermediare pot avea
+dimensiuni considerabile. Principalele surse de consum de memorie sunt reprezentate de: volumele
+de activări și gradienții asociați acestora, parametrii rețelei și cache-urile de optimizare, date
+suplimentare pentru procesarea batch-urilor. [16]
+Pentru a lucra cu o arhitectură CNN cât mai eficientă din punct de vedere computațional, este
+recomandată urmărirea anumitor principii printre care se numără: dimensiunile de intrare preferabil
+divizibile cu puteri ale lui 2, utilizarea filtrelor mici (3x3) cu padding potrivit pentru menținerea
+dimensiunilor, aplicarea pooling-ului cu configurația standard F=2 și S=2, creșterea treptată a
+numărului de canale pe măsură ce sunt reduse dimensiunile spațiale. [16]
+2.2. Arhitectura modelului ales
+Abordarea aleasă pentru modul de funcționare al aplicației determină direct arhitectura rețelei
+neuronale implementată. Așadar, având în vedere faptul că din fluxul video furnizat de camera web
+sunt alese cadre care vor fi segmentate astfel încât să fie extrase bețele de tobă, modelul utilizat face
+parte din categoria arhitecturilor de tip U-Net.
+Însă după cum am precizat anterior, modelul U-Net clasic așa cum este propus în [14], are o
+complexitate structurală superioară, un număr ridicat de parametrii și un cost computațional care nu
+se pretează platformei hardware disponibilă. Astfel, este nevoie de adaptarea acestuia prin modificări
+arhitecturale pentru a crea o variantă mai compactă și eficientă care să atingă un compromis între
+acuratețea predicțiilor măștilor și viteza cu care procesează imaginile primite la intrare.
+
+25
+
+2.2.1. Descrierea generală a arhitecturii
+În cele ce urmează, sunt descrise în amănunt cele mai relevante module și operații constituente
+ale arhitecturii implementate, însoțite de diagrama modelului din Figura 2.3. Pe baza acestora sunt
+prezentate descrieri ale funcționalității, motivații ale alegerilor respective, dar si avantaje aduse rețelei
+neuronale din punct de vedere computațional și al complexității.
+
+Figura 2.3: Arhitectura adaptată a modelului de tip U-Net folosit
+•
+
+Modulul DoubleConv
+
+Este un modul de bază ce conține aplicarea unor straturi convoluționale, de normalizare și de
+activare la fiecare nivel de rezoluție din cele două căi simetrice ale arhitecturii: encoder și decoder.
+Așa cum se poate observa și în codul din Figura 2.4, mai întâi sunt utilizate două operații de
+convoluție bidimensională cu dimensiunea ferestrei de 3x3, imaginea fiind bordată cu un pixel pe
+fiecare margine, astfel încât să fie conservată dimensiunea spațială fără pierdere a rezoluției. Primul
+filtru extrage structuri simple cum ar fi contururi sau regiuni cu contrastul mic, pe când cel de-al
+doilea este le combină non-liniar pe acestea pentru a spori capacitatea de reprezentare.
+Apoi, este folosit batch normalization care normalizează datele menținând media ≈ 0 și deviația
+standard ≈ 1 pe fiecare canal, ajutând la accelerarea convergenței rețelei și la stabilitatea antrenării
+mai ales când sunt utilizate batch-uri mici. Prezența după fiecare convoluție permite rate mai mari de
+învățare și antrenarea mai eficientă pe hardware-ul disponibil, după cum se arată și în [18].
+În final, este aplicată funcția de activare neliniară ReLu, cu formula ReLU(x) = max(0, x),
+preferată în detrimentul funcțiilor sigmoid și tanh datorită costului computațional mai scăzut.
+
+26
+
+Figura 2.4: Codul clasei DoubleConv
+•
+
+Blocul de Downsampling
+
+Este implementat prin clasa Down al cărei cod prezent în Figura 2.5 este responsabil cu aplicarea
+stratului de pooling, prin operația de max-pooling 2x2 cu dimensiunea pasului de 2 care injumătățește
+rezoluția volumului cu care se lucrează. Prin acest procedeu sunt pastrate doar cele mai relevante
+caracteristici, deoarece sunt reținute doar valorile maxime dinr-o fereastră de 2x2. De asemenea, are
+o contribuție în creșterea domeniului receptiv și în reducerea resurselor de calcul necesare la
+urmatoarele niveluri ale arhitecturii prin faptul că vor fi mai puțini pixeli de procesat. Ulterior
+pooling-ului, este aplicat DoubleConv pentru a găsi caracteristici complexe la rezoluție mai mică.
+
+Figura 2.5: Codul clasei Down
+•
+
+Blocul de Upsampling
+
+În cadrul acestui modul, reprezentat de clasa din Figura 2.6, este folosită operația de upsampling
+bilinear care dublează dimensiunea spațială a volumelor de date prin folosirea factorului de 2. În
+comparație cu utlizarea ConvTranspose2d, care este caracteristică modelului U-Net original, este
+preferată această alternativă, deoarece folosește mai puține argumente ceea ce facilitează o
+implementare mai simplă, dar și pentru că sunt produse mai puține artefacte de tip checkerboard,
+argument prezentat în [19].
+După aceea este adăugată o bordare simetrică de un pixel pe fiecare latură pentru a evita cazurile
+în care rezoluțiile nu se potrivesc perfect. Acest proces este premergător utilizării unui skip
+connection și garantează că nu vor apărea probleme odată cu folosirea unei asemenea de conexiuni.
+27
+
+Prin concatenarea în etapa de upsampling a informației spațiale fine pierdute pe calea de
+downsampling, este asigurată păstrarea la ieșire a contururilor și a detaliilor mai slab reprezentate.
+Aplicarea DoubleConv după această etapă esre necesară pentru a produce hărți de caracteristici
+coerente la rezoluția actuală și pentru a rafina caracteristicile extrase atât din nivelul arhitectural
+anterior cât și din blocul de downsampling.
+
+Figura 2.6: Codul clasei Up
+•
+
+Stratul OutConv
+
+Înainte de ieșirea rețelei neuronale se află un strat de convoluții 1x1, cel definit în Figura 2.7, în
+care fiecare pixel este transformat într-un vector de lungimea numărui de clase. Astfel, este realizată
+clasificarea fiecărui pixel în funcție de componenta de valoare maximă din vectorul rezultat.
+
+Figura 2.7: Codul clasei OutConv
+•
+
+Clasa AdaptedUNet
+
+Cu ajutorul tuturor blocurilor, modelulelor și operațiilor descrise anterior, prin combinarea atentă
+a acestora, este creat modelul adaptat de tip U-Net a cărui clasă este prezentată în Figura 2.8.
+În principal, rețeaua neuronală implementată este caracterizată printr-un encoder ierarhic cu trei
+niveluri pe calea downsampling și un decoder simetric cu trei niveluri de upsampling. Inițial este
+aplicat modulul DoubleConv care transformă imaginea de rezoluție 512x512 cu trei canale din
+spațiul RGB într-o reprezentare cu 16 canale. Urmează aplicarea succesivă a operațiilor MaxPool2D
+și DoubleConv în conformitate cu vectorul de filtre [16, 32, 64, 128], până când este atinsă o
+reprezentare cu 128 de canale de rezoluție 64x64.
+28
+
+Se remarcă lipsa prezenței nivelului suplimentar de procesare la rezoluție mică denumit
+bottleneck premergător decoder-ului care are drept rezultat o inferență rapidă a modelului și mai
+puțini parametrii, cu prețul pierderii capacității de a înțelege reprezentările mai complexe și de a
+integra context global. Arhitectura propusă consideră nivelul de 64x64x128 punctul de tranziție către
+calea de upsampling.
+Structura de decoder utilizează nn.Upsample(mode='bilinear') pentru a realiza
+upsampling-ul care dublează rezoluția reprezentărilor, daatorită factorului 2. Urmează concatenarea
+cu structura provenită din skip connection la fiecare nivel, apoi este introdus câte un procedeu
+DoubleConv pentru ca aceste prelucrări să conducă în final la o structură cu dimensiunile
+512x512x16.
+Ultimul strat este format din convoluții 1x1 care reduc adâncimea reprezentării de la 16 canale la
+2 canale, generând scorurile ficărui pixel necesare pentru segmentarea binară.
+
+Figura 2.8: Codul clasei ce conține modelului ales
+
+29
+
+2.2.2. Avantajele modificărilor aduse față de modelul clasic U-Net
+Spre deosebire de modelul original U-Net, rețeaua neuronală propusă în această lucrare are un
+număr redus de parametrii, are o structură ce conține mai puține niveluri de rezoluție, extrage trăsături
+cu ajutorul unor filtre de dimensiuni mai mici și înlocuiește unele operații cu alternative care scad
+costul computațional.
+În Tabelul 2.1 sunt evidențiate diferențele importante dintre modelul de referință inițial (U-Net
+clasic) și modelul final (U-Net adaptat) rezultat în urma unor schimbări relevante pentru reducerea
+complexității rețelei la nivel structural.
+Caracteristică
+U-Net clasic
+U-Net adaptat
+Număr de
+4 pe fiecare cale
+3 pe fiecare cale
+niveluri
+Număr inițial de
+64
+16
+filtre
+Număr maxim
+de filtre
+1024
+128
+(nivelul cel mai
+adânc)
+Mod de
+ConvTranspose2d
+nn.Upsample(mode='bilinear')
+upsampling
+Batch
+după fiecare convoluție din DoubleConv
+uneori prezent
+Normalization
+Număr total de
+~30M
+~500K
+parametrii
+Cost
+Mare (necesită GPU pentru Redusă (poate rula şi pe CPU performant,
+computațional
+antrenare eficientă)
+fără GPU dedicat)
+Dimensiune
+Zeci de MB
+2 MB
+model
+Consum de
+Ridicat
+Mult redus
+memorie în
+(VRAM disponibilă pe
+(se încadrează în 8 GB RAM)
+timpul antrenării
+GPU necesară)
+Tabelul 2.1: Diferențele principale între U-Net și modelul ales
+În primul rând, prin decizia de a folosi doar 3 niveluri de anâncime a rețelei în loc de 4 și de a
+aplica vectorul de filtre cu valori mici [16, 32, 64, 128] în loc de [64, 128, 256, 512, 1024], este redus
+semnificativ numărul de parametrii ai modelului (≈500K față de ≈30M), rezultând un model cu o
+dimensiune de 2 MB. Efectul concret al acestei modificări este că antrenarea poate fi realizată în doar
+câteva ore pe platforma harware disponibilă care dispune de doar 8 GB de memorie RAM. Mai mult,
+facilitează rularea în timp real al aplicației finale de tip set de tobe virtual pentru care latența trebuie
+să fie foarte mică.
+Apoi, utilizarea interpolării bilineare ca metodă de upsampling în detrimentul convoluțiilor
+transpuse nu necesită stocarea parametrilor asociați filtrelor ce trebuie învățate, astfel este evitat un
+pas adițional care poate adăuga timp de procesare. Un alt beneficiu al acestei alternative este evitarea
+30
+
+apariției de artefacte de tip checkerboard care afectează acuratețea segmentării, așa cum este
+menționat în [19].
+Nu în ultimul rând, normalizarea batch-urilor după fiecare convoluție, spre deosebire de
+implementarea originală U-Net, oferă o serie de beneficii prezentate în lucrarea „Batch normalization:
+Accelerating deep network training by reducing internal covariate shift” [18]. Printe acestea se
+numără asigurarea reducerii fenomenului denumit covariate shift și posibilitatea antrenării cu rate de
+învățare mai mari, astfel fiind mai rapid atinsă convergența pe batch-uri mai mici. De asemenea,
+probabilitatea de supraantrenare a modelului este diminuată și îmbunătățește capacitatea de
+generalizare a modelului atunci când setul de date nu are dimensiuni mari.
+În final, principalul avantaj oferit de modelul propus în această lucrare este că poate fi antrenat
+folosind doar CPU, fără a fi nevoie și de GPU, chiar și pentru imagini de intrare cu dinensiunea de
+512x512x3. Acesta poate fi și integrat ulterior fără probleme în segmentarea cadrelor extrase din
+fluxul video primit în timp real, inferența fiind suficient de rapidă.
+2.3. Limbaj de programare, biblioteci și alte instrumente
+
+2.3.1. Python
+În documentația oficială [20], Python este prezentat ca fiind un limbaj de programare puternic,
+intuitiv și popular, definit de structuri de date de nivel înalt eficiente și de o abordare simplă, dar
+eficace a programării orientate pe obiecte și de un sistem automat de gestionare a memoriei, aceste
+aspecte contribuind la scrierea unui cod concis și ușor de întreținut. Sintaxa elegantă, numărul mare
+de biblioteci proprii sau oferite de dezvoltatori terți și faptul că este un limbaj de programare
+interpretat fac Python o alegere ideală pentru dezvoltarea rapidă de aplicații în domenii foarte
+diversificate implementate pe platforme variate.
+Din articolul [21] reiese faptul că datorită preferințelor cercetătorilor și inginerilor în inteligență
+artificială pentru acest limbaj de programare, au fost create de-a lungul timpului framework-uri pentru
+dezvoltarea și antrenarea rețelelor neuronale în domeniul deep learning. Unele dintre cele mai
+cunoscute sunt: Tensorflow, PyTorch și Keras. Acestea folosesc Python ca front-end pentru că oferă
+avantajul codului ușor de citit, realizării rapide a unor prototipuri arhitecturale și suport pentru cea
+mai mare parte dintre modelele concepute.
+Pentru îndeplinirea obiectivelor ce țin de antrenarea unei rețele neuronale și integrarea modelului
+respectiv în cadrul aplicației propuse în această lucrarea, este utilizat Python din motive ce țin de
+natura și domeniul proiectului, de lucrul facil cu memoria și de bibliotecile existente care oferă
+instrumente necesare pentru implementarea tuturor funcționalităților.
+2.3.2. PyTorch
+PyTorch este o bibliotecă open-source dezvoltată de Meta AI pentru deep learning vizând în
+special calculule în care sunt implicați tensori, disponibilă atât pentru utilizarea pe platforme CPU,
+cât și pe GPU, după cum este specificat în documentația oficială [22]. Este o platformă accesibilă și
+puternică pentru crearea și antrenarea rețelelor neuronale datorită integrării cu instrumente native
+Python, remarcându-se prin flexibilitatea și viteza pe care le oferă.
+31
+
+În [23] sunt prezentate elementele care stau la baza acestui framework, anume structura
+torch.Tensor care este un vector n-dimensional și modulul torch.autograd cu care este
+realizată diferențierea automată. Folosind aceste două concepte, devine posibilă modificarea
+arhitecturii rețelei neuronale în timpul execuției, astfel simplificând modul de implementare al
+arhitecturilor complexe.
+Pe pagina web din [24] este menționat faptul că Pytorch a devenit rapid una dintre cele mai
+populare alegeri pentru cercetare și aplicații comerciale bazate pe inteligență artificială. Se remarcă
+prin susținerea constantă a mediului deschis care să îi reunească pe cei ce inovează pentru crearea
+unor tehnologii noi.
+În cadrul proiectului este utilizată această bibliotecă pentru crearea rețelei neuronale. Din clasa
+de bază
+torch.nn.Module sunt folosite straturi precum torch.nn.Conv2d,
+torch.nn.MaxPool2d sau torch.nn.BatchNorm2d pentru a defini arhitectura.
+Reprezentarea intrărilor și a parametrilor modelului este realizată cu torch.Tensor, iar
+mecanismul torch.autograd ajută la calcularea automată a gradientului, acesta fiind prezent prin
+apelarea loss.backward.
+Și în procesul de antrenare prezența PyTorch este vizibilă prin funcția de pierdere
+torch.nn.BCEWithLogitsLoss și prin optimizatorul torch.optim.Adam responsabil cu
+actualizarea parametrilor. Mai mult, manipularea eficientă a datelor în timpul procesului de antrenare,
+validare și testare a modelului este asigurată de torch.utils.data.Dataset și de
+torch.utils.data.DataLoader. Astfel, utilitatea PyTorch este relevantă în toate etapele
+dezvoltării rețelei neuronale, componentă fundamentală a aplicației propuse.
+2.3.3. OpenCV
+Documentația OpenCV (Open Source Computer Vision Library) [25] precizează faptul că aceasta
+este o bibliotecă open-source creată de Intel pentru procesarea imaginilor care pune la dispoziție
+utilizatorilor sute de algoritmi de procesare a imaginilor și a secvențelor video care cuprind o gamă
+vastă de operații de la simple precum filtrări până la procedee complexe ca detecția sau recunoașterea
+obiectelor. Datorită varietății, a devenit una dintre cele mai populare alegeri din domeniul computer
+vision.
+Există multiple avantaje care să susțină optarea pentru OpenCV, prezentate în [26], printre care
+se numără faptul că oferă o documentație bine pusă la punct, integrarea facilă cu framework-uri de
+deep learning precum PyTorch, dar și compatibilitatea cu multiple platforme. În plus, realizează cu
+succes sarcini de procesare în timp real, ceea ce este necesar în contextul acestei lucrări.
+Această bibliotecă are sarcini importante în implementarea cu succes a aplicației de tip set virtual
+de tobe, fiind utilizată în multiple scopuri. În primul rând, realizează captarea și preprocesarea
+continua a flxului video care este furnizat de camera web cu ajutorul clasei cv2.VideoCapture.
+Apoi, după ce rețeaua neuronală realizează segemntarea binară a unui cadru, prin
+cv2.connectedComponentsWithStats sunt conectați toți pixelii care au aceeași etichetă
+pentru a crea obiectele ce urmează a fi urmarite ulterior. Mai mult, prin cv2.rectangle sau
+cv2.circle sunt suprapuse peste imagine diferinte elemente vizuale care sunt de folos în procesul
+de dezvoltare a modului de funcționare al aplicației. În plus, cu ajutorul OpenCV sunt redimensionate
+cadre și este controlată rata de procesare a acestora, pentru a atinge un compromis cât mai aproape
+de ideal între o latență minimă și o performanță cât mai bună în timp real.
+32
+
+2.3.4. Tkinter
+Tkinter este o componentă intergată a distribuției oficiale Python, după cum subiliează
+documentația oficială a acestei biblioteci [27], și reprezintă interfața standard a acestui limbaj de
+programare pentru biblioteca grafică Tcl/Tk, fiind inclus implicit în configurațiile de instalare pe
+diverse sisteme de operare. Pachetul Tkinter oferă clase și metode orientate pe crearea facilă a
+interfețelor grafice compuse din ferestre, elemente de control de tip buton, etichete sau diverse
+componente specializate.
+Luând în considerare faptul ca Tkinter este una din bibliotecile oferite de Python, aceasta nu
+impune proceduri de instalare adiționale sau dependențe externe, fiind compatibilă în mod nativ cu
+versiunile Tcl/Tk distribuite cu interpretorul limbajului de programare. Cu toate că prezintă limitări
+estetice în comparație cu alte unelte contemporane, aceasta este în continuare varianta de bază pentru
+dezvoltarea rapidă a interfețelor grafice care nu necesită o complexitate ridicată. [27]
+În proiectul de față, Tkinter este utilizat pentru construirea unui Graphical User Interface (GUI)
+care să facă interacțiunea utilizatorului cu aplicația una mult mai intuitivă și placută. Fereastrele
+principale sunt create prin clasa Tk, în care sunt inserate diferite componente cum ar fi Label,
+Button, ScrolledText sau Canvas, acesta din urmă fiind responsabil cu afișarea în timp real
+a cadrelor capturate și procesate de OpenCV. În acest mod, este realizată integrarea componentelor
+de control și afișare într-un flux coerent și ușor de folosit.
+2.3.5. Roboflow
+Documentația Roboflow [28] indică faptul că aceasta este o platformă destinată dezvoltării
+complete a proiectelor din domeniul computer vision, oferind soluții variate printre care se numără
+gestionarea seturilor de date, etichetarea acestora, dar și găzduirea antrenării sau chiar a implementării
+rețelelor neuronale. Dezvoltatorii pot înărca și organiza imagini, le pot adnota manual sau asistați
+pentru eficiență de unelte care folosesc inteligența artificială, pot accesa statistici despre bazele de
+date create și le pot exporta în formate ce sunt folosite la antrenare.
+La capitolul de etichetare a imaginilor, Roboflow poate fi folosită pentru multiple sarcini ce țin
+de computer vision, precum detecție de obiecte, detecție de puncte cheie ale acestora, clasificare,
+segmentare de instanțe sau segmentare semantică. O funcție care poate facilita adnotarea rapidă este
+folosirea unor modele antrenate pe o parte deja existentă a setului de date personal pentru a automatiza
+acest proces.
+Platforma prezentată are un rol foarte imporant în generarea bazei de date pe care este antreanat
+modelul ales pentru acest proiect. Măștile binare corespunzătoare fiecărei imagini care are în primplan bețe de tobă sunt realizate cu funcția de etichetare pentru segmentare semantică. Mai mult, din
+cauza timpului semnificativ și a tehnicii minuțioase de creare a acestora, numărul de perechi imaginemască create manual este unul limitat, însă acesta a fost triplat cu ajutorul tehnicilor de augmentare
+de care dispune Roboflow.
+
+33
+
+2.3.6. Alte biblioteci
+În proiect sunt folosite și alte biblioteci care nu au un impact semnificativ, dar fără de care
+funcționalitatea nu ar fi aceeași. Prima dintre acestea este NumPy cu rol în conversia tipului de date
+ale cadrului ce urmează a fi segmentat, în extragerea obiectelor cărora le sunt detectate vârfurile din
+masca prezisă și în calcularea vitezei și a unghiului loviturii pentru decizia înregistrării unei lovituri.
+Apoi, redarea sunetelor de tobă în momentul lovirii acestora este asigurată de Pygame care datorită
+letențelor reduse face ca feedback-ul auditiv să apară instant, oferind o experiență cât mai apropiată
+de realitate. În final, Pillow convertește imaginile dintr-un format specific OpenCV într-unul acceptat
+de Tkinter pentru a putea fi afișat în interfața grafică fără pierderi de calitate.
+
+34
+
+3. Implementare
+Procesul de creare a proiectului a presupus o serie de etape strâns legate între ele care sunt
+discutate pe larg în cadrul următoarelor subcapitole. Fiecare dintre acestea corespunde unui pas pe
+care l-am parcurs ținând cont de specificul lucrării, de rezultatul dorit și de resursele hardware.
+3.1. Mediile hardware și software
+Cunoașterea detaliată a componentelor disponibile care alcătuiesc atât partea harware, cât și pe
+cea software a aplicației este esențială, pentru a dezvolta o soluție cât mai eficientă, într-un mod cât
+mai facil, profitând de toate avantajele pe care acestea le oferă.
+3.1.1. Hardware
+Alegerea ca tema lucrării să fie realizarea unui set de tobe virtual are la bază dorința de a facilita
+accesul la acest instrument pentru cât mai mulți entuziaști, fie și într-o altă formă decât cea clasică.
+Din start, aspectul legat de spațiul fizic necesar alternativei propuse prin acest proiect este rezolvat,
+deoarece un laptop și un stativ pe care să fie montată camera web externă ocupă mult mai puțin loc
+decât un set de tobe convențional, după cum poate fi observat și în Figura 3.1. De asemenea, nu mai
+există posibilul inconvenient al sunetelor puternice generate de lovirea unei tobe sau a unui cinel cu
+bățul, datorită faptului că răspunsul audio oferit de aplicația propusă este redat prin difuzoarele
+laptopului, astfel volumul putând fi ajustat după preferințele personale.
+Singurul aspect care mai trebuie luat în calcul este costul achiziționării unui set de tobe clasic
+comparativ cu cel al utilizării setului de tobe virtual. Așadar, având în vedere că un număr semificativ
+de persoane au în posesie un laptop, pentru utilizarea aplicației din această lucrare nu este nevoie de
+o investiție mare, posibilele componente ale setup-ului de care este nevoie și care trebuie eventual
+achiziționate fiind o camera web externă și un stativ pentru aceasta. Într-adevăr nu este garantată
+funcționarea optimă pe orice laptop, însă caracteristicile celui pe care este dezvoltat setul de tobe
+virtual pot oferi o perspectivă asupra specificaților minime de care trebuie să dispună dispozitivele
+altor posibili utilizatori.
+Prin urmare, aplicația a fost creată integral cu ajutorul unui laptop produs de Apple, numele
+modelului fiind MacBook Pro, produs în anul 2020. Specificațiile tehnice ale acestuia [29] arată că
+dispune de un procesor Apple M1 cu arhitectură ARM, echipat cu 8 nuclee CPU, dintre care 4
+dedicate performanței și 4 eficienței, dar și cu 8 nuclee GPU. Deci, dispozitivul nu are în componență
+de o placă video dedicată, ci doar de nuclee specializate cu procesarea grafică integrate în unitatea
+principală de calcul. Laptopul are memorie RAM de 8 GB și capacitate de stocare de 256 GB, 2
+porturi USB-C cu standardul Thunderbolt/USB 4 pentru conectivitate și o cameră web integrată
+deasupra ecranului cu rezoluție HD (720p), pe care însă nu am folosit-o pentru proiectul de față.
+În schimb, pentru a capta mișcările bețelor de tobă am utilizat o cameră web adițională, fabricată
+de firma Logitech, modelul C920, capabilă să transmită flux video la o rezoluție maximă de
+1920x1080, adică Full HD, la o rată de reîmprospătare a cadrelor de până la 30 fps. Această alegere
+a permis amplasarea sursei video deasupra mâinilor utilizatorului și implicit a bețelor de tobă și a fost
+preferată datorită modului în care am conceput algoritmul de detecție al loviturilor, dar și pentru o
+mai mare ușurință de aranjare a layout-ului virtual. Pentru a fixa camera în acea poziție, am folosit
+35
+
+un stativ special, parte a unui set de tobe clasic, de pe care am demontat cinelul și l-am înlocuit cu
+camera web. Bineînțeles, acestă soluție poate fi schimbată cu alte variante care sunt la îndemâna altor
+posibili utilizatori. Din cauza incompatibilității dintre mufa USB-A a camerei și cele USC-C, am avut
+nevoie și de un adaptor special pentru a realiza conexiunea.
+În ultimul rând, obiectele care au fost detectate, segementate și urmărite au fost două bețe de tobă,
+dar în lipsa cărora pot fi utilizate și două bețe obișnuite de lemn de dimensiuni comparabile.
+
+Figura 3.1: Hardware-ul necesar aplicației de tip set virtual de tobe
+3.1.2.
+
+Software
+
+În ceea ce privește partea software a acestei lucrări, sistemul de operare pe care am creat proiectul
+este macOS Sequoia, versiunea 15.2, caracteristică laptop-urilor produse de Apple. Limbajul de
+programare folosit este Python, versiunea 13.2, instalat deja pe unitatea de lucru anterior realizării
+aplicației. Mediul de dezvoltare ales a fost PyCharm, versiunea 2024.3, Community Edition, datorită
+simplității aspectului interfeței și a ușurinței în utilizare.
+Am preferat o abordare organizată, drept urmare am creat un mediu virtual (virtual environment),
+în care am instalat următoarele bibliotecile necesare acestui proiect:
+• Pytorch,
+• Torchvision,
+• OpenCV,
+• Pygame,
+• Pillow,
+• Matplotlib,
+• Jupyter Notebook
+• IPython Kernel for Jupyter.
+36
+
+Ultimele două instalări au fost necesare pentru a putea folosi Jupyter Notebook la antrenarea
+rețelei neuronale aleasă.
+Alte biblioteci folosite în cadrul proiectului care nu au avut nevoie de instalare, dar care au fost
+importate sunt:
+• Numpy,
+• Random,
+• Time,
+• Threading,
+• Typing,
+• Tkinter,
+• Os,
+• Glob.
+Pentru crearea măștilor corespunzătoare fiecărei imagini din setul de date, am folosit platforma
+Roboflow disponibilă online la adresa: https://roboflow.com. Versiunea gratuită a permis accesul
+doar prin crearea unui cont și a oferit toate uneltele necesare anotări cadrelor cu bețe de tobă, iar apoi
+generării bazei de date în componența căreia au intrat acestea.
+3.2. Structura proiectului
+Implementarea aplicației de tip set de tobe virtual a presupus mai multe etape diferite, implicând
+crearea și utilizarea mai multor fișiere care se regăsesc în Figura 3.2, pentru a păstra proiectul
+organizat. Acestea pot fi împărțite pe categorii în funcție de utilitatea în cadrul aplicației. Astfel, se
+disting cele care au fost folosite pentru generarea și antrenarea rețelei neuronale, cele pentru
+procesarea cadrelor segmentate și pentru implementarea funcționalităților sau cele care realizează
+interfața grafică.
+
+Figura 3.2: Structura generală a proiectului
+
+37
+
+Pentru antrenare au fost utilizate fișierele AdaptedUNet.py (Anexa 1), functions.py
+(Anexa 2) și Train.ipynb (Anexa 3). În AdaptedUNet.py se află definirea modelului ales,
+functions.py conține diverse funcții care sunt folosite în procesul de antrenare pentru calcularea
+unor metrici pentru antrenare, validare și testare, iar Train.ipynb este notebook-ul în care am ales
+să efectuez antrenarea rețelei neuronale.
+În fișierul processing.py (Anexa 4) se află codul funcțiilor responsabile pentru procesarea
+cadrelor segmentate furnizate de către model, în GUI.py (Anexa 5) este realizată efectiv aplicația
+înglobând toate funcționalitățile pe care aceasta le oferă într-o interfață simplă și prietenoasă, iar
+pentru pornirea programului trebuie rulat fișierul main.py (Anexa 6).
+Se remarcă și prezența unor directoare în structura proiectului: drums_overlay, models și
+sounds. În drums_overlay sunt imaginea cu un set de tobe clasic și masca binară a acestuia cu
+care am creat layout-ul virtual suprapus peste fluxul video care este primit de la camera web. În
+directorul models am stocat modelele pe care le-am antrenat pe diferite seturi de date pentru testarea
+rețelei neuronale, iar sounds conține sunetele de tobă care sunt redate în momentul detecției lovirii
+unei tobe.
+
+3.3. Baza de date
+Setul de date este un element fundamental în contextul antrenării unei rețele neuronale, deoarece
+în funcție de conținutul acestuia, modelul învață anumite tipare și caracteristici pe care le caută și în
+datele necunoscute cu care este testat, dar și în cele care îi sunt furnizate ca intrare în cadrul aplicației
+în care este integrat.
+Ca o consecință a faptului că în lucrarea de față am folosit o arhitectură de tip U-Net cu o serie de
+modificări, a fost o cerință obligatorie ca baza de date pe care modelul a fost antrenat să aibă o
+structură ce îi permite să învețe ce pixeli dintr-un cadru intră în componența bețelor de tobă și ce
+pixeli reprezintă fundalul. Astfel, setul de date este format din două părți constituente, una
+reprezentată de imagini care conțin bețe de tobă și de cealaltă de măștile binare ale acestora, denumite
+și groundtruth, în care obiectele de interes au eticheta 1, iar restul 0.
+O bază de date consistentă care conține fotografii cu bețe de tobă și măștile acestora la rezoluții
+decente nu este atât de des întâlnită, așa că varianta în care aceasta putea fi importată de pe internet
+nu a fost realizabilă. Prin urmare acest proiect a necesitat și crearea unui set de date propriu,
+personalizat pe nevoile procesului de antrenare a rețelei neuronale aleasă, ale cărui caracteristici
+principale sunt prezentate în Tabelul 3.1. Deși a implicat un pas în plus și un proces minuțios, a și
+sporit rezultatele dorite, deoarece am beneficiat de flexibilitate în crearea datelor de antrenare și am
+avut posibilitatea de a le genera astfel încât să avantajeze funcționalitatea finală a aplicației.
+Caracteristică
+Valoare
+Număr de perechi imagine-mască
+1368
+Rezoluție
+512x512
+Împărțire antrenare/validare/testare
+70/15/15 [%]
+Număr de clase din măști
+2 (fundal & băț de tobă)
+Sarcini vizate
+segmentare binară
+Tabelul 3.1: Sumarizarea bazei de date utilizate
+38
+
+3.3.1. Colectarea imaginilor și anotarea acestora cu Roboflow
+Primul pas în construirea bazei de date a fost obținerea imaginilor în care să se regăsească bețe de
+tobă. Pentru diversitatea unor astfel de imagini, în care obiectele de interes să fie capturate în cât mai
+multe poziții și unghiuri diferite implicate în mișcările specifice de lovire a tobelor, cea mai eficientă
+soluție a fost înregistrarea video de câteva minute a unei sesiuni de cântat la instrumentul clasic.
+Filmarea a fost realizată cu rezoluția 1440x1440 la o rată de reîmprospătare de 60 fps, fiind necesare
+cât mai multe cadre posibile.
+Apoi, din video am extras mii de imagini cu bețe de tobă cu ajutorul unei funcții special creată
+pentru acest proces, extrage_si_salveaza_frame, din Figura 3.3, care primește ca parametrii
+calea către video, calea către folderul ales pentru a salva cadrele, intervalul de cadre la care să salveze
+unul și formatul dorit pentru imagini. Decizia de a salva sau nu un cadru este luată printr-o operație
+modulo a cărei rezultat trebuie să fie 0, între numărul cadrului curent și intervalul primit ca parametru.
+Dacă este îndeplinită condiția, cadrul curent este salvat în folderul specificat.
+
+Figura 3.3: Funcția extrage_si_salveaza_frame
+Pornind de la setul de imagini cu bețe de tobă cu o dimensiune semnificativă, am continuat crearea
+bazei de date pe platforma Roboflow. Am făcut un nou proiect de tipul ,,Semantic Segmentation” în
+care am importat o parte din cadrele pe care le-am avut la dispoziție, după care am început adnotarea
+acestora. Am folosit unealta „Polygon Tool”, care este selectată și în captura din imaginea Figura 3.4,
+pentru a trasa cu exactitate conturul bețelor de tobă, astfel încât măștile binare să fie cât mai precise.
+Am acordat atenție sporită acestui pas pentru ca modelul să fie antrenat pe un set de date cât mai
+calitativ cu dorința de a obține rezultate cât mai bune.
+39
+
+Figura 3.4: Editorul pentru anotări din Roboflow
+3.3.2. Preprocesarea și augmentarea datelor
+După trasarea contururilor bețelor pentru 503 imagini, am generat baza de date conform
+următorilor pași. Mai înâi, am creat o versiune nouă pentru setul de date în meniul „Versions” și am
+selectat toate cadrele anotate. Deși a existat opțiunea de împarțire a datelor în trei seturi: antreanre,
+validare și testare, cu ajutorul Roboflow, nu am apelat la aceasta, ci am ales să pun toate datele în
+același folder. În acest fel am putut decide asupra proporților fiecăruia dintre cele trei seturi în etapele
+anterioare procesului de antrenare din Jupyter Notebook.
+Apoi, am aplicat două tehnici de preprocesare a datelor. Prima dintre acestea, „Auto-orient”,
+garantează consistența și acuratețea datelor de intrare în fluxul de antrenare și asigură realinierea
+automată a imaginilor în concordanță cu câmpul EXIF „Orientation”, după cum reiese din [30].
+Confuzia stocarării pixelilor sub forma x, y sau y, x apare atunci când camera îi memorează pe aceștia
+la fel indiferent dacă senzorul a fost sau nu rotit în momentul capturii. Astfel, cu ajutroul funcției
+,,Auto-orient” oferită de Roboflow, am eliminat artefactele de rotație și am asigurat uniformitatea
+setului de date, prevenind transmiterea informațiilor eronate modelului și evitând una dintre cele mai
+des întâlnite probleme din domeniul vederii computerizate.
+Cealaltă metodă de preprocesare pe care am utilizat-o a fost redimensionarea imaginilor de la
+rezoluția 1440x1440 la 512x512, pentru a reduce cantitatea de informație care a fost furnizată rețelei
+neuronale. Prin această decizie am micșorat semnificativ timpul de procesare a unui cadru, deci și
+timpul de antreanare al modelului, păstrând totuși o dminesiune ce permite extragerea și învățarea
+unor caracateristici detaliate.
+Augmentarea datelor a reprezentat următorul pas necesar, deoarece mărimea bazei de date
+influențează direct performanțele modelului. Așadar, cu cât imaginile pe care acesta se antrenează
+sunt mai numeroase și variate, cu atât învață să generalizeze mai bine și să ofere rezultate
+mulțumitoare în situații diverse. Întrucât pentru trasarea manuală a contururilor pentru fiecare cadru
+cu bețe de tobă a fost nevoie de mai mult timp, soluția augmentării geometrice a fost o alternativă
+viabilă de a mări instantaneu dimensiunea setului de date de la cele 503 imagini anotate până la 1368.
+40
+
+Tehnicile aplicate au fost de rotire a cadrelor la 90° și 180° pentru a multiplica direcțiile și orientările
+bețelor de tobă.
+În final, după ce imaginile anotate au fost trecute prin toate aceste procese, am generat baza de
+date și am descărcat-o local pe laptop. Pixelii care s-au aflat în exteriorul conturului trasat manual au
+fost etichetați cu 0, deoarece au fost considerați parte din fundal, iar ceilalți au primit alte etichete.
+Totuși, măștile furnizate de Roboflow nu au conținut de la bun început valori ale pixelilor în intervalul
+[0, 1] specifice măștilor binare, ci a fost nevoie de normalizare la acea scală.
+În acest sens, am implementat funcția convert_masks din Figura 3.5, care primește ca
+argumente directorul în care sunt stocate și extensia măștilor care trebuie modificate și directorul
+unde urmează să fie salvate dupa procesare și extensia dorită. Funcția tratează două cazuri, cel în care
+măștile au un singur plan de culoare, adică sunt grayscale și cel în care au mai multe plane de culoare.
+În ambele situații, pixelilor care nu au eticheta 0 li se atribuie valoarea 1, astfel realizând conversia
+dorită.
+
+Figura 3.5: Funcția convert_masks
+Crearea setului de date a fost un proces laborios și minuțios, dar formarea acestuia într-un mod
+corect și atent, după cum se poate vedea și în exemplul din Figura 3.6, ales aleator din baza de date,
+este un aspect de o importanță sporită având în vedere că se află la baza funcționării performante a
+modelului de rețea neuronală care stă în centrul aplicației dezvoltate.
+
+41
+
+Figura 3.6: Exemplu de preche formată din imagine și masca binară corespunzătoare
+3.4. Antrenarea și evaluarea modelului
+
+3.4.1. Etapele procesului
+Am ales să desfășor procesele de antrenare, validare și testare a modelului într-un Jupyter
+Notebook, denumit Train.ipynb, datorită posibilității de a rula secvențial celule cu cod Python,
+această abordare facilitând un debug mai ușor în cazul apariției unor probleme.
+În prima secțiune a notebook-ului am importat toate bibliotecile și modulele necesare, care urmau
+a fi folosite ulterior. Apoi, în celula din Figura 3.7 am setat cu ajutorul torch.device unitatea de
+procesare pe care s-a realizat antrenarea la Metal Performance Shadders (MPS), după cum este
+recomandat în [31], astfel sporind și accelerând puterea nucleelor GPU integrate în procesorul Apple
+M1 prezent pe laptopul personal. Dacă MPS nu ar fi fost disponibil, ar fi fost setat CPU ca unitate de
+calcul.
+
+Figura 3.7: Setarea unității de procesare cu torch.device
+Următoarea celulă de cod, cea din Figura 3.8, este responsabilă cu pregătirea a două transformări,
+una pentru imaginile cu bețe, iar alta pentru măștile binare corespunzătoare. Am definit mărimea de
+512 la care să fie redimensionate acestea cu transforms.Resize(image_size,
+image_size), în cazul imaginilor color folosind metoda implicită de interpolare biliniară, pentru
+rezultatele vizuale superioare, iar în cel al măștilor apelând la interpolarea prin nearest-neighbor
+pentru a păstra doar valori de 0 și 1. Cu ajutorul transforms.ToTensor am convertit imaginile
+și măștile în tensori PyTorch de forma (C, H, W), cu valori de tip real în intervalul [0.0, 1.0].
+
+42
+
+Figura 3.8: Transformările în tensori aplicate imaginilor și măștilor
+A urmat extragerea tuturor căilor către imagini și maștile corespunzătoare pe care le-am reținut
+în două liste ordonate crescător cu sorted. Am introdus și o verificare privind lungimea listelor
+pentru a mă asigura că nu a fost pierdută nicio cale. Am realizat acest proces cu codul din Figura 3.9.
+
+Figura 3.9: Crearea listelor cu căile către toate imaginile și maștile binare
+După aceea, în secțiunea de cod din Figura 3.10 am generat o nouă listă în care am asociat cu
+funcția zip fiecare cale către o imagine cu calea către masca corespunzătoare acesteia, profitând de
+sortarea de la pasul precedent. Am amestecat această listă și am împărțit-o astfel încât să aleg
+perechile formate din căi către imagini și căi către maștile binare care vor constitui seturile de
+antrenare (70% din baza de date), validare (15%) și testare (15%). În cazul bazei pe care am efectuat
+antrenarea modelului integrat ulterior in aplicație, aceste procente se traduc în: 958 perechi imaginemască în setul de antrenare, 205 perechi în cel de validare și 205 perechi în cel de testare.
+
+Figura 3.10: Împărțirea căilor pentru seturile de antrenare, validare și testare
+Am realizat seturile de date cu funcțiile din clasa SegmentationDataset al cărei cod este
+prezentat în Figura 3.11 și care moștenește clasa Dataset din torch.utils.data. Metoda
+__init__ primește ca argumente lista cu căile către cadrele cu bețele de tobă, lista cu căile către
+măștile binare asociate și transformările în tensori pe care le-am definit anterior. Metoda
+__getitem__ primește un index, iar apoi încarcă cadrul RGB și masca greyscale coresponzătoare,
+le convertește în tensori, și binarizează tensorul măștii pentru a conține doar valori de 0 și 1. Prin
+apelarea acestei metode cu argumentelor potrivite fiecărui set, am generat tensorii imaginilor și ai
+măștilor binare care intră în componența bazelor de date de antrenare, validare și testare.
+43
+
+Figura 3.11: Clasa SegmentationDataset
+În fragmentul de cod din Figura 3.12, care succede generarea seturilor de date, am creat câte o
+instanță Dataloader, importată din torch.utils.data, pentru fiecare dintre acestea, cărora
+le-am transmis ca argument variabila batch_size inițializată cu valoarea 8 cu scopul de a fixa
+dimensiunea loturilor în care sunt automat grupate datele. Acestea sunt preîncărcate și preprocesate
+în paralel, crescând eficiența. Se poate observa că numărul loturilor de antrenare, validare și testare
+corespund proporțiilor în care am împărțit baza de date inițială.
+
+Figura 3.12: Crearea obiectelor de tip Dataloader
+Premergător procesului efectiv de antrenare, în celula de cod din Figura 3.13, am inițializat
+folosirea modelului prezentat anterior, de tip U-Net, adaptat la resursele hardware disponibile. Am
+ales funcția de pierdere Binary Cross-Entropy, optimizatorul Adam și rata de învățare de 10-3.
+
+Figura 3.13: Inițializările specifice antrenării
+44
+
+Pentru antrenare am ales 20 de epoci, reprezentând numărul de parcurgeri a întregului set de date
+de antrenare pentru ca rețeaua neuronală să învețe să recunoască pixelii imaginilor care compun bețele
+de tobă. Am specificat numele fișierului în care să fie salvat modelul de la epoca la care se obține cea
+mai mică valoare a funcției de pierdere. Apoi, am definit bucla de antrenare care poate fi observată și
+în Figura 3.14.
+
+Figura 3.14: Bucla de antrenare
+Procesul efectiv de antrenare l-am efectuat cu funcția train_one_epoch din Figura 3.15 în
+care se regăsește în fișierul functions.py și care primește ca argumente modelul, dataloader-ul
+cu datele din setul de antrenare, optimizatorul, criteriul de pierdere și variabila care conține numele
+unității de procesare dorite. Am folosit o buclă for care iterează prin toate perechile formate din
+imaginile cu bețe de tobă și măștile asociate. Linia de cod optimizer.zero_grad setează toți
+gradienții la 0 la fiecare iterație, deoarece în PyTorch calculele acestora se acumulează la fiecare apel
+al funcției loss.backward care realizează propagarea înapoi a valorii curente a funcției de
+pierdere, astfel încât modelul să își actualizeze parametrii pentru a învăța mai bine reprezentările din
+imagini. Valoarea funcției de pierdere este calculată pe baza cadrului segmentat de către model și a
+măștii adevărate a acestuia și reprezintă diferența de similitudine dintre cele două, care pe parcursul
+antrenării trebuie sa devină cât mai mică.
+La fiecare epocă este realizată și o testare a modelului pe setul de validare pentru care este
+calculată similar valoarea funcției de pierdere, însă de această dată nu mai eeste propagată înapoi în
+întreaga rețea neuronală, asfel fiind economisite memorie și resurse de calcul.
+
+45
+
+Figura 3.15: Funcția train_one_epoch
+În final, am incheiat procesul de antrenare cu etapa de evaluare a modelului pe setul de testare,
+imagini pe care modelul nu le cunoștea. Am calculat două metrici relevante sarcinii de segmentare
+binară, intersecție supra reuniune (IoU) și dice, dar și timpul de inferență pentru fiecare imagine
+procesată. În urma acestor rezultate, dar și a afișării vizuale a măștilor prezise, am luat decizia de a
+integra rețeaua neuronală în aplicația de tip set virtual de tobe care necesită un model care să ofere un
+compromis între acuratețea segmentării și timpul de care are nevoie pentru a o realiza.
+
+3.4.2. Analiza și justificarea alegerii hiperparametrilor antrenării
+Spre deosebire de parametrii modelului, greutăți și bias-uri, pe care rețeaua neuronală îi învață
+de-a lungul procesului de antrenare, hiperparametrii sunt aleși înaintea efectuării propriu-zise a
+acestuia. Așadar, înainte de rularea celulei de cod specifice, am am setat hiperparametrii în
+conformitate cu cel eprezentate în Tabelul 3.2, astfel încât antrenarea să aibă loc cât mai eficient, dar
+cu rezultatele dorite.
+Hiperparametru
+Valoare
+Optimizator
+Adam
+Rată de învățare
+10-3
+Dimensiunea loturilor
+8
+Număr de epoci
+20
+Tabelul 3.2: Hiperparametrii procesului de antrenare
+În lucrarea [32] sunt prezentate informații despre optimizatorul Adam (Adaptive Moment
+Estimation), cel mai popular în prezent, care asigură convergența eficientă și stabilă, fără a avea
+nevoie de reglaje complexe, datorită capacității sale de a menține și corecta momentele gradientului,
+46
+
+astfel fiind adaptată rata de învățare. Acesta se potrivește sarcinii de segemntare binară și ajută la
+minimizarea timpului de antrenare, oferind totuși predictibilitate procesului. Mai mult, este o metodă
+care folosește resurse computaționale și de memorie reduse, ceea ce se potrivește cu cerințele
+proiectului de față.
+Rata de învățare reprezintă pasul la care sunt calculați gradienții parametrilor unei rețele și la care
+implicit, aceștia sunt actualizați. Este unul dintre cei mai importanți hiperparametrii, deoarece are un
+impact direct asupra vitezei cu care modelul converge spre greutățile optime. Am optat pentru o rată
+de învățare de 10-3, un compromis eficient între viteză și stabilitate. O valoare mai mare ar putea
+însemna o accelerare a convergenței, însă ar exista riscul ratării punctului optim pentru parametrii, pe
+când o valoare mai mică ar crește posibilitatea blocării într-un minim local și ar înceti semnificativ
+procesul de antrenare.
+Dimensiunea loturilor setată la 8 prin variabila batch_size determină câte imagini sunt
+procesate de rețeaua neuronală până când este realizată o recarculare a gradienților și o actualizare a
+parametrilor. Această valoare reprezintă un echilibru între consumul de memorie a unității de
+procesare și stabilitatea gradientului, facilitând obținerea unui timp mediu per epocă decent fără a
+afecta calitatea rezultatelor. O valoare mai mică ar însmna un zgomot crescut în estimarea
+gradienților, dar și un timp mai mare de atingere a convergenței, pe când o valoare mai mare ar face
+ca gradientul să fie mai stabil, însă nevoia de memorie să crească foarte mult, cerință ce nu poate fi
+susținută de hardware-ul disponibil.
+Am decis că numărul de epoci potrivit este de 20, datorită rezultatelor empirice bune și a timpului
+de antrenare rezonabil, pe care le-am obținut cu această valoare a parametrului în antrenările
+anterioare ale acestui model pe alte baze de date asemănătoare cu cea creată manual. Un număr mai
+mare de epoci nu ar fi însmnat un câștig major în acuratețe, dar ar fi crescut riscul de supraînvățare și
+timpul necesar antrenării. Mai mult, activarea opţiunii de amestecare pentru setul de antrenare ajută
+la varietaeta înlănțuirii exemplelor la fiecare epocă, evitând corelările nedorite şi îmbunătăţind
+generalizarea.
+3.5. Proiectarea aplicației
+În dezvoltarea proiectului au fost implicate multiple etape, fiecare dintre acestea conținând diferite
+procesări de imagini sau implementări ale unor funcționalități menite să îmbunătățească experiența
+utilizatorului și să ofere o senzație cât mai autentică în momentul în care folosește tobele virtuale.
+Crearea aplicației poate fi separată în 3 faze: cea de integrare a modelului antrenat astfel încât
+rezultatele să aibă o acuratețe acceptabilă și atunci când segmentarea are loc în timp real, cea de
+procesare a măștilor prezise care stau la baza întregii gândiri din spatele algoritmilor și cea de
+includere a elementelor definitorii ale unui set de tobe cum ar fi răspunsul sonor la fiecare lovitura.
+Astfel, prima etapă se ocupă de preprocesarea datelor prin diverse procedee, pentru ca acestea să
+fie compatibile cu intrările în rețeaua neuronală și să fie prelucrate cât mai bine. După segmentare
+este aplicată și o postprocesare a măștilor prezise care ajută la utilizarea facilă a acestora ulterior.
+Apoi, cunoscând pixelii exacți din cadru care reprezintă obiectele de interes, aceștia sunt etichetați
+și sunt folosiți pentru a găsi vârfurile bețelor și pentru a determina viteza și traiectoria lor care ajută
+la detecția mișcărilor.
+Etapa finală presupune încorporarea în aplicație a sunetelor care să fie redate în momentul unor
+lovituri, dar și a unui layout virtual cu aranjarea în cadru a tobelor și a cinelelor, un detaliu vizual care
+crește intuitivitatea.
+47
+
+Toate cele prezentate anterior pot fi vizualizate în diagrama din Figura 3.16 în care sunt
+evidențiate principalele procese ce au loc pe tot parcursul rulării aplicației.
+
+Figura 3.16: Fluxul de procesare al unui cadru
+3.5.1.
+
+Segmentarea în timp real a cadrelor
+
+Din motive ce țin de puterea de procesare a platformei hardware pe care am dezvoltat acest
+proiect, am decis să nu trec prin etapele de procesare a tuturor cadrelor primite de la camera web. Am
+inițializat o variabilă denumită skip cu o valoare întreagă ce semnifică intervalul la care să fie extras
+un cadru. La fiecare cadru citit este incrementat un index ce reprezintă numărul unic al acestuia.
+Pentru a verifica dacă cadrul actual trebuie procesat sau nu, este realizată operația modulo dintre
+identificatorul său și skip.
+Premergător segmentării propriu-zise realizată de modelul antrenat, cadrele extrase din fluxul
+video au avut nevoie de o preprocesare pentru a îmbunătății calitatea binarizării. Această cerință
+suplimentară apare ca o consecință a faptului că am desfășurat procesul de antrenare pe imagini cu
+rezoluția 512x512, pe când camera web pe care am folosit-o filmează la rezoluția 1920x1080. Așa că
+am decis să aplic o redimensionare fiecărui cadru, urmată de o bordare cu pixeli de valoare 0 care să
+nu influențeze în mod negativ segmentarea.
+Astfel, am creat funcția preprocess_frame, din fișierul processing.py, care primește
+ca argument imaginea căreia urmează să îi aplice transformările. Mai întâi îi extrage dimensiunile pe
+48
+
+care le utilizează în calcularea factorului cu care urmează să fie scalată. Cu ajutorul cv2.resize
+am redimensionat-o la 512x288, lungimea cadrului inițial de 1920 de pixeli fiind micșorată la doar
+512. Apoi, pentru a atinge rezoluția dorită, am adăugat margini negre sub și deasupra cadrului cu
+cv2.copyMakeBorder, pentru ca acesta să rămână centrat. În final, am returnat imaginea nou
+obțiuntă, un exemplu fiind cea din Figura 3.17, împreună cu varianta acesteia transformată în tensor
+și un tuplu ce conține variabile care au ajutat ulterior la eliminarea marginilor dupa segmentare.
+
+Figura 3.17: Cadrul video bordat
+Odată ce am obținut imaginea bordată, am oferit-o modelului antrenat pentru a o segmenta binar,
+așa cum se poate vedea în Figura 3.18. Rețeaua neuronală este folosită efectiv în cadrul funcției
+segment_and_unpad din fișierul processing.py, cu linia de cod out = model(inp),
+unde inp este tensorul returnat de funcția responsabilă de preprocesare. Deoarece modelul oferă la
+ieșire valori neprelucrate, a fost nevoie de aplicarea suplimentară a funcții sigmoid pentru a obține
+probabilitățile de apartenență la fiecare clasă din imagine cu valori în intervalul [0, 1].
+
+Figura 3.18: Rezultatul segmentării binare realizată de modelul ales
+49
+
+În plus, cu ajutorul find_tip_endpoints am implementat detecția coordonatelor vârfurilor
+celor două bețe, utilizate pentru urmărirea mișcării acestora. Funcția primește ca argument masca
+binară în care caută componentele conexe cu cv2.connectedComponentsWithStats care
+etichetează imaginea și resturnează numărul de obiecte, etichetele asociate și câteva caracteristici ale
+acestora. Dacă am găsit cel puțin două componente utile, le-am reținut ariile într-o listă. Apoi, după
+ce am ordonat crescător lista cu arii și am convertit indicii acesteia pentru a se potrivi cu etichetele
+imaginii, am selectat cele mai mari două obiectele, pentru a nu lua în calcul artefactele de segmentare
+sau alte componente mai mici care pot apărea în cadru. Pentru fiecare băț am returnat coordonatele
+vârfului pe care l-am găsit cu np.argmin presupunând că este pixelul cu coordonata y minimă,
+adică cel mai sus în cadru.
+Tot în funcția segment_and_unpad, după find_tip_endpoints, am prelucrat
+imaginea de rezoluție 512x512, am eliminat marginile adăugate în pașii anteriori prin apelarea
+funcției postprocess_mask, care primește ca argumente masca inițială și tuplul returnat de
+funcția preprocess_frame. Aceasta taie pixelii adiționali, după care redimensionează imaginea
+de la 512x288 la 1920x1080 pe care o și returnează, după cum poate fi observat în Figura 3.19.
+
+Figura 3.19: Detecția vârfului ficărui băț și redimensionarea imginii
+3.5.2. Urmărirea bețelor și detecția mișcărilor
+Pentru a înregistra o lovitură, mișcarea bețelor trebuie să fie caracterizată de anumite proprietăți
+ce țin de viteza de deplasare între cadre și de schimbarea direcției sau a traiectoriei acestora. Ținând
+cont că în cazul instrumentului clasic lovirea tobelor sau a cinelelor se face cu partea superioară a
+bețelor, am decis să urmăresc doar felul în care se schimbă pozițiile vârfurilor obiectelor între măștile
+de segmentare prezise de model.
+În primul rând, am efectuat o conversie a coordonatelor vârfurilor bețelor, deoarece acestea au
+fost extrase din imagini de rezoluție 512x512. După transformarea în valori relative la rezoluția
+1920x1080, am utilizat funcția process_tip implementată în fișierul processing.py care
+primește ca argumente istoricul pozițiilor punctelor de interes din precedentele două cadre procesate,
+coordonatele vârfurilor bețelor din cadrul actual, etichetele bețelor, momentul de timp la care poate
+fi realizată următoarea lovitură, pragurile relevante în verificarea vitezei, schimbării direcției și
+intervalul de așteptare dintre lovituri.
+Apoi, în process_tip am reținut în variabila now momentul exact de timp la care a început
+procesarea cu această funcție și am adăugat poziția vârfurilor bețelor din imaginea curentă la istoricul
+primit ca argument. Am verificat dacă istoricul conține 3 elemnte și dacă now are o valoare mai mare
+50
+
+decât momentul de timp la care poate fi realizată următoarea lovitură, condiție introdusă pentru a
+evita detecția accidentală a unei lovituri ca două separate. Am calculat vectorii de mișcare pentru
+cadrul anterior cu v_prev = np.array(p1) - np.array(p0) și pentru cadrul curent cu
+v_cur = np.array(p2) - np.array(p1), unde și p0 reprezintă pozițiile vârfurilor bețelor
+din penultimul cadru, p1 pe cele din cadrul anterior și p2 pe cele din cadrul curent.
+Cu Formula 3.1 am calculat cosinusul dintre acești vectori pentru a verifica dacă s-a produs vreo
+schimbare de direcție bruscă caracteristică unei lovitri normale a unei tobe sau a unui cinel. Dacă
+valoarea cosinusului a fost mai mare decât pragul primit ca argument, atunci înseamna că bățul și-a
+schimbat traiectoria rapid.
+cos 𝜃 =
+
+𝑣_𝑝𝑟𝑒𝑣 ∙ 𝑣_𝑐𝑢𝑟
+‖𝑣_𝑝𝑟𝑒𝑣‖ ∙ ‖𝑣_𝑐𝑢𝑟‖
+Formula 3.1
+
+De asemenea, am inclus și verificarea vitezei de deplasare a vârfurilor bețelor prin condiția ca
+modeului vectorului v_cur să aibă o valoare mai mare decât pragul transmis ca argument, pentru a
+preveni detecția de lovituri atunci când utilizatorul pur și simplu mișcă bețele prin cadrul video.
+În final, dacă a fost înregistrată o lovitură, este actualizat momentul la care se poate produce
+următoarea prin adăugarea la variabila now a valorii perioadei de așteptare.
+3.5.3. Redarea sunetelor și creearea layout-ului virtual
+Pentru a oferi utilizatorului aplicației o experiență cât mai apropiată de realitate, am integrat în
+proiect diferite sunete de tobe sau cinele care se regăsesc în componența instrumentului convențional.
+Mai mult, pentru ca folosirea setului virtual să fie cât mai autentică, am decis să delimitez în cadrul
+video câteva regiuni de interes, care sunt evidențiate în Figura 3.20, fiecare fiind specifică unui
+element constituent al unui set clasic de tobe. Astfel, în momentul în care este înregistrată o lovitură
+într-una dintre aceste zone, va fi redat sunetul caracteristic tobei sau cinelului pe care îl reprezintă.
+Am inceput implementarea acestei idei prin definirea unei liste denumită roi_rects care
+conține coordonatele punctelor ce defintesc regiunile de interes. Cu ajutorul cv2.rectangle am
+desenat peste fereastra de afișare a fluxului video dreptunghiurile care reprezintă zonele stabilite.
+
+Figura 3.20: Regiunile de interes definite pe cadrul video
+51
+
+În Tabelul 3.3 se regăsesc asocierile dintre fiecare regiune care apare pe cadrul video,
+coordonatele acesteia și toba sau cinelul pe care o reprezintă.
+Număr regiune
+0
+1
+2
+3
+4
+5
+
+Coordonate
+Element din setul clasic de tobe
+(150, 5, 620, 365)
+Crash Cymbal
+(1345, 40, 1845, 480)
+Ride Cymbal
+(1400, 570, 1840, 990)
+Floor Drum
+(825, 650, 1350, 1075)
+Bass Drum
+(400, 650, 780, 1050)
+Snare Drum
+(95, 380, 510, 645)
+Hi-Hat
+Tabelul 3.3: Definirea regiunilor de interes
+
+Pentru o simulare cât mai autentică a cântatului la tobe, am suprapus peste fluxul format din
+cadrele prelucrate imagini din realitate cu setul de tobe personal. Am realizat o fotografie care conține
+toate tobele și cinelele din care acesta este format, pentru care am creat manual cu ajutorul Roboflow
+o mască binară. Cele două se regăsesc în Figura 3.21.
+
+Figura 3.21: Imaginea suprapusă peste fluxul video și masca sa binară
+Am folosit masca binară a tobelor și pe cea a bețelor, prezisă de model, pentru a implementa
+logica de suprapunere peste cadrele extrase din fluxul video. Ideea de bază a fost ca imaginea cu
+tobele să fie intercalată între fundal și bețe. Deci, în momentul în care unul dintre bețe ajunge într-o
+zonă în care a fost fixată o imagine cu tobe, acesta va avea prioritate.
+
+Figura 3.22: Logica de suprapunere a layout-ului virtual
+Pentru a ajunge la rezultatul dorit, am folosit codul din Figura 3.22, unde dm_bool este masca
+tobelor și sm_bool este masca prezisă a bețelor, ambele conținând doar valori în intervalul [0, 1],
+drum_img este imaginea încărcată în program cu tobele, iar overlay este cadrul video procesat
+care va fi afișat utilizatorului. Variabila drum_only reprezintă o mască binară adițională prin care
+se specifică în ce zone din overlay trebuie să fie afișată drum_img. Codul acesta asigură faptul
+că va fi afișată drum_img doar în cazul în care peste un pixel cu eticheta 1 al dm_bool nu se
+suprapune un pixel cu eticheta 1 al sm_bool. Rezultatul final poate fi vizualizat în Figura 3.23.
+52
+
+Figura 3.23: Cadrul procesat ce conține layout-ul virtual
+3.6. Interfața grafică
+Crearea unei interfețe grafice pentru utilizator, denumită și Graphical User Interface (GUI), a fost
+necesară pentru a oferi aplicației un plus de intuitivitate și pentru ca utilizatorul să o poată folosi cu
+ușurință. Am dorit implementarea unei interfețe simple, dar plăcută din punct de vedere vizual, care
+să conțină toate componentele necesare pentru navigarea fără dificultăți printre meniuri și pentru
+lansarea în execuție și oprirea funcționalității principale, cea de cântat la setul de tobe virtual.
+Am ales să folosesc biblioteca Tkinter, oferită implicit împreună cu Python, specializată în
+generarea de interfețe grafice. Deși nu permite conceperea unor elemente vizuale avansate, este
+potrivită pentru aplicația de față datorită integrării cu limbajul de programare și a interacțiunii facile
+cu aceasta.
+Meniul principal conține logo-ul aplicației realizat manual și 3 butoane cu funcționalități diverse:
+„Cântă”, „Instrucțiuni” și „Ieșire”.
+
+Figura 3.24: Codul ferestrei principale
+Pentru a crea logo-ul am folosit tk.Label căreia i-am dat ca argument o imagine încărcată
+anterior în program, Pentru butoane am utilizat tk.Button și am asociat fiecăruia câte o comandă
+53
+
+în funcție de acțiunea pe care mi-am dorit sa o facă. Apoi, am plasat aceste elemente în fereastră cu
+pack, după cum se poate vedea în codul prezent în Figura 3.24.
+
+Figura 3.25: Fereastra principală a interfeței grafice
+La apăsarea butonului „Instrucțiuni” din meniul principal a cărui captură este inclusă în Figura
+3.25, este afișată o nouă fereastră ce conține câteva informații despre modul de funcționare al
+aplicației de cântat la tobe, dar și obervații despre meniul la care conduce apăsarea fiecărui buton. În
+plus, apare și butonul „Înapoi” la apăsarea căruia utilizatorul este intors la fereastra principală.
+
+Figura 3.26: Fereastra cu instrucțiuni
+54
+
+După cum poate fi observat în Figura 3.26, am optat pentru afișarea instrucțiunilor în cadrul unui
+un element care poate fi derulat cu ajutorul bării de pe margine, creat cu ajutorul
+scrolledtext.ScrolledText, fiind o abordare elegantă chiar și în cazul în care textul ar fi
+unul mai lung, evitând aglomerarea ferestrei și păstrând caracterul aerisit al acesteia.
+Dacă utilizatorul dorește să înceapă să cânte la tobe, acesta trebuie sa apese butonul „Cântă” care
+deschide fereastra în care este afișată transmisiunea video formată din cadrele trecute prin fluxul de
+procesare al programului.
+
+Figura 3.27: Metoda show_video
+Metoda show_video din Figura 3.27 schimbă fereastra care este afișată în cea care conține setul
+virtual de tobe, pornește captarea cadrelor de la camera web cu cv2.VideoCapture, acțiune
+vizibilă și în Figura 4.28, și inițializează un fir de execuție cu threading.Thread pentru
+procesarea acestora în buclă prin metoda videp_loop.
+
+Figura 3.28: Fereastra în care se regăsește fluxul video
+Apăsarea butonului „Stop” oprește firul de execuție în care sunt procesate cadrele și se revine la
+meniul principal, cel inițial.
+În cazul în care utilizatorul dorește să închidă aplicația complet, acesta poate acționa pe butonul
+„Ieșire” din fereastra principală.
+55
+
+56
+
+4. Rezultate experimentale
+Pentru a mă asigura că soluția propusă funcționează într-un mod cât mai apropiat de cel ideal, am
+efectuat experimente legate atât de măsurători ale performanța rețelei neuronale alese și a antrenării
+acesteia, cât și de modul în care se comportă aplicația într-un scenariu normal de utilizare.
+4.1. Metrici de performanță ale modelului ales
+Am luat decizia de a utiliza modelul descris anterior în urma calculării unor metrici potrivite
+pentru sarcina de segmentare binară în timp real din care reies performanțele rețelei neuronale.
+4.1.1. Intersecție supra reuniune
+Unul dintre indicii de calitate pe care am ales să îi folosesc pentru a evalua antrenarea rețelei
+neuronale implementată este intersecție supra reuniune. În [33] aceasta este prezentată drept o metrică
+de bază care se folosește des în domeniul vederii computernizate, în special în sarcini de segmentare
+de imagini, aspect ce o califică pentru utilizarea în această lucrare.
+IoU măsoară gradul de suprapunere dintre obiectul segmentat din masca prezisă de model și
+obiectul real din masca adevărată, astfel oferind o metodă simplă, dar eficientă de cuantificare a
+performanței localizării spațiale. [33]
+Se calculează cu Formula 4.1, prin efectuarea raportului dintre aria intersecției măștii prezise cu
+cea adevărată și aria reuniunii acestora două. Rezultatul va fi întotdeauna subunitar, cu valori în
+intervalul [0, 1]. Un scor mare al IoU, cât mai apropiat de 1, semnifică faptul că predicția modelului
+este foarte apropiată de realitatea. [33]
+|𝑚𝑎𝑠𝑐𝑎 𝑝𝑟𝑒𝑧𝑖𝑠ă ∩ 𝑚𝑎𝑠𝑐𝑎 𝑎𝑑𝑒𝑣ă𝑟𝑎𝑡ă|
+|𝑚𝑎𝑠𝑐𝑎 𝑝𝑟𝑒𝑧𝑖𝑠ă ∪ 𝑚𝑎𝑠𝑐𝑎 𝑎𝑑𝑒𝑣ă𝑟𝑎𝑡ă|
+Formula 4.1: Intersecție supra reuniune
+
+𝐼𝑜𝑈 =
+
+Pentru a calcula această metrică am implementat o funcție denumită compute_iou, al cărei cod
+se regăsește în Figura 4.1, care folosește operatorii logici „și” și „sau” pentru a calcula intersecția și
+reuniunea dintre pixelii etichetați ca obiect în masca prezisă de model și masca ground-turth.
+
+Figura 4.1: Funcția compute_iou
+Am apelat această funcție în cadrul etapei de testare a modelului antrenat, după segmentarea
+fiecărei imagini din setul de testare, pentru a afla cât de calitativă a fost procesarea acestora de către
+57
+
+rețeaua neuronală aleasă, după care am calculat media scorurilor obținute. Am ales să realizez acest
+procedeu pentru baza de date proprie, creată manual, însă anterior, până la generarea acesteia, am
+testat rețeaua neuronală și pe alte seturi de date asemănătoare, pentru a verifica performanțele
+arhitecturii adaptate de tip U-Net în diverse situații.
+,,Retina Blood Vessel” [34], încărcată de Abdallah Wagih Ibrahi pe platforma Kaggle, este unul
+dintre seturile de date adiționale pe care le-am folosit. Acesta conține imagini cu vasele de sânge
+prezente pe globul ocular și măști adevărate ale acestora. Baza de date nu are o dimensiune mare,
+chiar din contră, ceea ce a fost relevant în a descoperi comportamentul modelului în situația în care
+setul de antrenare este redus.
+O altă baze de date pe care am utilizat-o este „Satellite Images for Road Segmentation” [35],
+încărcată de Sanad Alali tot pe plaftorma Kaggle, oferă imagini satelitare atât reale cât și generate în
+care se regăsesc străzi și clădiri din mediul urban. Bineînțeles, există și măștile binare adevărate ale
+acestora în care categoria de interes este reprezentată de străzi. Acest set de date are o dimensiune
+mai mare și aspect pentru care a fost și un punct de referință în testarea modelului folosit în lucrare.
+Imaginile din toate aceste baze de date au fost redimensionate la rezoluția 512x512 și au fost
+furnizate ca intrări rețelei neuronale care a fost antreantă timp de 20 de epoci pe loturi de dimensiune
+8, cu learning rate 10-3, utilizând optimizatorul Adam pentru a crea condiții similare pentru fiecare
+set de date. În acest mod m-am asigurat că rezultatele vor fi relevante și că pot fi luare în calcul în
+dezvoltarea ulterioară a proiectului.
+Baza de date
+Retina Blood Vessel
+Satellite Images for Road Segmentation
+Baza de date proprie ce conține imagini cu bețe de tobă
+Tabelul 4.1: IoU pentru diverse baze de date
+
+IoU
+0,6080
+0,9651
+0,8862
+
+În Tabelul 4.1 pot fi observate valorile IoU medii pe toate cele 3 seturi de date. Pe baza acestora
+pot fi trase anumite concluzii despre performanțele modelului în diferite situații.
+În primul rând, pe „Retina Blood Vessel” a obținut cel mai slab scor, cu mult sub celelalte două
+seturi de date. Ținând cont de faptul că vasele de sânge de pe globul ocular sunt elemente subțiri,
+după cum se poate vedea și în Figura 4.2, este posibil ca cele mai înguste dintre acestea să nu fi fost
+segmentate, modelul nereușind să învețe reprezentările foarte detaliate. Mai mult, un alt factor care a
+condus la acest rezultat poate fi dimensiunea redusă a bazei de date, aspect care nu a permis rețelei
+neuronale să se antreneze pe suficient de multe exemple variate.
+
+Figura 4.2: Exemplu de imagine segmentată din ,,Retina Blood Vessel"
+58
+
+De cealaltă parte, pe „Satellite Images for Road Segmentation” modelul a obțiunut un scor
+remarcabil, reușind să segmenteze aproape perfect străzile din imagini, așa cum s-a întâmplat și
+pentru exemplul din Figura 4.3. Performanța foarte bună poate să fie influențată de faptul că spre
+deosebire de celelalte două seturi de date, ponderile claselor prezente în imagini sunt mai echilibrate,
+străzile ocupând o proporție mare a acestora, deoarece sun elemente mai late. De asemenea, faptul că
+baza de date are o dimensiune semnificativă, oferind modelului exemple diverse, este un alt avantaj
+care explică performanța.
+
+Figura 4.3: Exemplu de imagine segmentată din ,,Satellite Images for Road Segmentation”
+Scorul IoU atins de modelul ales pe baza de date proprie, creată manual, este între cele ale
+celorlalte două seturi de date, mai aproape de „Satellite Images for Road Segmentation”. Setul de
+antrenare cu imagini în care sunt bețe de tobă a avut mai multe elemente, ≈ 957, față de cele ≈ 700
+ale celui care conține imagini din satelit. Însă, cu toare acestea, modelul nu a reușit să obțină o valoare
+medie mai bună a IoU, deoarece clasa bețelor de tobă este mai slab reprezentată decât fundalul,
+acestea fiind obiecte de o dimensiune relativ mică raportată la întreaga imagine, după cum se vede și
+în exemplul din Figura 4.4.
+
+Figura 4.4: Exemplu de imagine segmentată din baza de date proprie
+În urma acestor rezultate, poate fi trasă concluzia că modelul de rețea neuronală implementat în
+această lucrare are nevoie de un set de antreanre suficient de mare, care să conțină un număr de peste
+500 de imagini și măști ale acestora, pentru a putea învăța caracteristici diverse și variate ale
+obiectelor de interes surpinse în cât mai multe situații diferite. Mai mult, am observat că această
+59
+
+arhitectură nu se descurcă la extragerea reprezentărilor și detaliilor foarte fine, fiind recomandat ca
+cele două clase să fie cât mai echilibrate, iar obiectele să aibă dimensiuni mai mari, cu un număr de
+pixeli din componența acestora suficient de ridicat astfel încât să nu fie ignorate de model în timpul
+antrenării.
+4.1.2. Dice
+O altă metrică pe care am folosit-o în această lucrare este coeficientul Dice, denumit adesea și
+„coeficientul Sørensen–Dice” sau „F1 score”, care evaluează suprapunerea și similaritatea dintre
+două seturi de date și este utilizat adesea în măsurarea calității segmentării de imagini, după cum este
+precizat în [36].
+Acesta este obținut cu Formula 4.2, prin efectuarea împărțirii dublului cardinalului mulțimii de
+puncte comune ale obiectelor din masca prezisă și din masca adevărată la suma dintre numărul de
+puncte ale obiectului din masca prezisă și numărul de puncte ale obiectului din masca adevărată. [36]
+𝐷𝑖𝑐𝑒 =
+
+2 ∙ |𝑚𝑎𝑠𝑐𝑎 𝑝𝑟𝑒𝑧𝑖𝑠ă ∩ 𝑚𝑎𝑠𝑐𝑎 𝑎𝑑𝑒𝑣ă𝑟𝑎𝑡ă|
+|𝑚𝑎𝑠𝑐𝑎 𝑝𝑟𝑒𝑧𝑖𝑠ă| + |𝑚𝑎𝑠𝑐𝑎 𝑎𝑑𝑒𝑣ă𝑟𝑎𝑡ă|
+Formula 4.2: Coeficientul Dice
+
+Spre deosebire de IoU, Dice nu este atât de înfluenșat de dezechilibrul dintre clase, deoarece pune
+mai mult accent pe numărul de puncte comune, dar este în continuare relevant, punând în evidență
+sensibilitatea în ceea ce privește suprapunerea dintre masca prezisă și cea adevărată. Un punct comun
+dintre Dice și IoU sunt valorile numerice din intervalul [0, 1] și interpretarea acestora, un scor
+favorabil fiind cât mai aproapiat de 1. [36]
+Am decis să calculez și Dice alături de IoU pentru fiecare imagine segmentată din setul de testare,
+cu ajutorul funției compute_dice din Figura 4.5, iar apoi am efectuat media valorilor obținute
+pentru a afla cum s-a descurcat modelul antrenat per total.
+
+Figura 4.5: Funcția compute_dice
+Bineînțeles, am utilizat tot aceleași seturi de date pentru acest experiment pe care am antrenat
+modelul setând hiperparametri identici cu scopul de a realiza o comparație relevantă care să ia în
+calcul strict compoziția imaginilor și numărul acestora.
+Baza de date
+Retina Blood Vessel
+Satellite Images for Road Segmentation
+Baza de date proprie ce conține imagini cu bețe de tobă
+Tabelul 4.2: Dice pentru diverse baze de date
+60
+
+Dice
+0,7547
+0,9816
+0,9385
+
+Se poate oberva în Tabelul 4.2 faptul că, așa cum era de așteptat, clasamentul scorurilor pentru
+testarea pe fiecare baza de date este identic pentru cel pentru IoU. Deși a obținut un punctaj mai bun
+de data aceasta, „Retina Blood Vessel” este în continuare pe ultimul loc la o diferență semnificativă
+de celelalte seturi de date. Valoarea de 0,7547 pentru Dice față de 0,6080 pentru IoU poate fi explicată
+prin faptul că această metrică nu pedepsește atât de aspru dezechilibrul dintre reprezentările celor
+două clase. Acest aspect poate fi dedus și din scorul de 0,9385 obținut pe baza de date proprie, care a
+crescut, chiar dacă nu atât de simțitor, față de 0,8862 reprezentat de IoU.
+Chiar dacă și în imaginile din componența setului de date propriu clasa obiectului de interes se
+află într-un dezechilibru față de fundal, faptul că bețele de tobă au fost suficient de mari în raport cu
+restul cadrului, a ajutat modelul să le perceapă ca fiind relevante și să le poată învăța reprezentările.
+Pentru a întări acest argument, am antrenat și testat modelul de rețea neuronală ales și pe o altă
+bază de date realizată manual, în aceleași condiții, aceasta fiind formată din imagini în care se regăsesc
+de asemenea bețe de tobă, însă în care obiectele de interes ocupă o arie mai mică din cadru.
+
+Figura 4.6: : Exemplu de imagine segmentată dintr-o bază de date cu dezechilibru între clase
+În Figura 4.6 se poate observa faptul că masca prezisă este complet neagră și că scorurile IoU și
+Dice sunt 0.00. Prin urmare, este clar că arhitectura are dificultăți reale privind segmentarea obiectelor
+mici și subțiri, mai ales când numărul de pixeli adnotat ca fiind parte din clasa acestora este mult
+inferior celor care reprezintă fundalul. În schimb, rețeaua neuronală procesează excelent imagini din
+bazele de date în care obiecetele de interes ocupă suficient de multă arie astfel încât echilibrul dintre
+cele două clase să crească.
+4.1.3. Timp de inferență
+Am considerat că o măsurătoare suplimentară necesară a fost cea a timpului de inferență pentru
+segmentarea unei imagini din setul de testare, deoarece rețeaua neuronală a fost antrenată pentru a fi
+integrată în aplicația de tip set virtual de tobe care funcționează în timp real. Acest aspect implică o
+procesare rapidă și continuă a cadrelor extrase din fluxul video, pentru a nu apărea întârzieri sesizabile
+care să afecteze caracterul interactiv și experiența de utilizare.
+
+61
+
+Figura 4.7: Calcularea timpului de inferență
+După cum reiese și din codul prezent în Figura 4.7, am realizat această măsurătoare prin reținerea
+momentului de timp la care a început segmentarea fiecărei imagini și a momentului de final. Apoi,
+am calculat diferența celor două și am adăugat rezultatul într-o listă cu valorile obținute la fiecare
+cadru procesat. În final, am calculat media aritmetică a tuturor elementelor listei.
+Baza de date
+Timpul de inferență
+Retina Blood Vessel
+0,2072 s
+Satellite Images for Road Segmentation
+0,0141 s
+Baza de date proprie ce conține imagini cu bețe de tobă
+0,0239 s
+Tabelul 4.3: Timpul de inferență pentru diverse baze de date
+În Tabelul 4.3 am trecut timpii de inferență medii obținuți pentru fiecare dintre cele 3 baze de date
+prezentate anterior. Se evidențiază faptul că pentru „Retina Blood Vessel” modelul are nevoie de ≈10
+ori mai mult timp pentru a segmenta o imagine, deși calitatea măștii prezise pentru aceasta nu este la
+fel de bună ca în cazul celorlalte două seturi de date.
+Timpul de 0,0239 secunde obținut de modelul antreant pe baza de date proprie, care a și fost
+integrat în aplicația finală, este unul excelent, acesta realizând segmentarea aproape instantaneu, ceea
+ce îl face potrivit pentru a fi utilizat și la procesarea în timp real a cadrelor video furnizate de camera
+web.
+4.2. Evoluția funcției de pierdere pe parcursul antrenării
+În procesul de antrenare am utilizat funcția de pierdere BCEWithLogitsLoss oferită de
+biblioteca PyTorch în modulul torch.nn pentru a măsura penalizarea suferită pentru o decizie luată
+de model în privința clasificării unui pixel. Această valoare este mai apoi propagată înapoi în rețeaua
+neuronală pentru a efectua recalcularea gradienților.
+Funcția de pierdere BCEWithLogitsLoss combină intern un strat al funcției Sigmoid cu
+funcția clasică de tip Binary Cross-Entropy, oferind o stabilitate numerică mai ridicată decât varianta
+aplicării separată a acestora. Utilizarea BCEWithLogitsLoss este recomandată pentru seturi de
+date în care există un dezechilibru între reprezentarea claselor, deoarece ia in calcul distribuțiile
+datelor din fiecare dintre acestea. [37]
+Am calculat valoarea funcției de pierdere atât pe setul de antrenare, cât și pe cel de validare după
+fiecare epocă pentru a avea o perspectivă clară a calității procesului de antrenare. Figura 4.8 prezintă
+62
+
+graficul evoluției valorii funcției de pierdere calculată pe setul de validare după fiecare dintre cele 20
+de epoci.
+După cum se poate observa pe acesta, după prima epocă am obținut o valoare a acestei funcții de
+≈ 0,5, mai exact 0,4912, care a scăzut semnificativ până la valoarea minimă de 0,0084, atinsă la epoca
+cu numărul 19. Acest rezultat este unul foarte bun, deoarece scopul principal este acela de a ajunge
+la o valoare cât mai mică a funcției de pierdere. Spre finalul antrenării valoarea acestei funcții nu a
+prezentat variații bruște, iar pe parcursul intregului proces aceasta a scăzut constant în general,
+existând însă și unele epoci la care s-au înregistrat creșteri față de valorile precedente.
+În momentul în care la o epocă a fost atinsă o nouă valoare minimă a funcției de pierdere, am
+salvat parametrii modelului din acel punct pentru a mă asigura că în cazul unei creșteri a erorii care
+se propagă înapoi, care va afecta în mod negativ greutățile, voi putea în continuare să utilizez rețeaua
+neuronală antrenată optim.
+
+Valoarea funcției de pierdere în funcție de epocă
+0.5
+
+Valoarea funției de pierdere
+
+0.45
+0.4
+0.35
+0.3
+0.25
+0.2
+0.15
+0.1
+
+0.05
+0
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+14
+
+16
+
+18
+
+20
+
+Numărul de epoci
+Valoarea funcției de pierdere
+
+Figura 4.8: Graficul evoluției valorii funcției de pierdere cu numărul de epoci
+4.3. Fluiditatea, acuratețea și viteza algoritmului aplicației
+Algoritmul dezvoltat pentru aplicația de tip set virtual de tobe, care se ocupă de procesarea
+cadrelor extrase din fluxul video al camerei web are în componență câțiva parametrii ajustabili meniți
+să îl optimizeze din punct de vedere funcțional și al experienței de utilizare. Aceștia sunt prezentați
+în Tabelul 4.4, împreună cu impactul pe care îl are fiecare.
+Parametru
+Funcționalitate
+skip
+Intervalul de cadre la care unul să fie extras pentru procesare
+thresh_cos
+Pragul cosinusului ce indică schimbarea traiectoriei vârfului unui băț
+thresh_speed
+Pragul de viteză peste care se înregistrează o lovitură
+cooldown
+Intervalul de timp după care poate avea loc o nouă lovitură
+Tabelul 4.4: Funcționalitățile parametrilor ajustabili ai algoritmului
+63
+
+Parametrul skip are un impact direct asupra fluidității aplicației percepută de către utilizator,
+deoarece cu cât valoarea sa crește, cu atât vor fi selectate mai puține cadre pe secundă pentru a fi
+procesate și afișate în interfața grafică, ceea ce va face ca transmisiunea video să pară mai sacadată.
+Însă, și o valoare mai mică care să conducă la extragerea tuturor cadrelor poate avea un efect nedorit,
+pentru că numărul cadrelor care ar fi prelucrate în fiecare secundă ar crește, timpii de inferență pentru
+fiecare adunându-se, iar sunetele ar fi redate cu întârziere. De asemenea, influențează și acuratețea
+detecției loviturilor, aceasta bazeazându-se pe poziția vârfurilor bețelor din cadre consecutiv extrase
+și prelucrate. Astfel, alegerea parametrului skip trebuie să reprezinte un compromis care să aibă ca
+efect o precizie bună a înregistrării unor lovituri și menținerea unei experiențe plăcute, fără
+inconveniente în afișarea imaginilor sau redarea sunetelor pentru cel care folosește aplicația.
+Pragurile thresh_cos și thresh_speed sunt valorile pe care trebuie să le depășească
+calculule cosinusului dintre vectorii de mișcare, respectiv vitezei vârfului unui băț cu care se
+deplasează între două cadre consecutive. Aceste condiții există pentru a evita ca orice mișcare a
+punctelor de interes în zonele predefinite ca fiind tobe sau cinele să fie interpretată de algoritm ca o
+lovitură. Mecanica mișcării de lovire a unei tobe este caracterizată prin schimbarea bruscă a
+traiectoriei deplasării bățului și prin viteza mare cu care acesta ajunge dintr-un punct în altul al
+cadrului. Așadar, cu cât valoarea calculului cosinusului va fi mai apropiată de -1 și viteza va fi mai
+mare, cu atât lovitura va fi mai autentică.
+Variabila cooldown are un rol important în evitarea detecției unei singure mișcări ca fiind două
+lovituri separate. Valoarea sa nu trebuie să fie nici prea mică, pentru că în acest fel nu ar avea niciun
+efect, dar nici prea mare, pentru a nu risca ratarea unor mișcări ce pot face parte din interpretarea unor
+ritmuri alerte, algoritmul aflându-se în perioada în care nu poate înregistra lovturi.
+Ținând cont de cele prezentate mai sus și de diverse experimente realizate, am decis că cele mai
+potrivite valori pentru acești parametrii sunt:
+• skip: 2 (15 cadre procesate în fiecare secundă),
+• thresh_cos: -0,7,
+• thresh_speed: 30 (vitaza vârfului unui băț între două cadre succesive trebuie sa fie de
+cel puțin 30 de pixeli/cadru),
+• cooldown: 0,75 (dupa înregistrarea unei lovituri, este permisă detecția alteia dupa 0,75 s).
+Aceste alegeri asigură faptul că fluxul video format din cadre procesate va fi unul fluid, vor fi
+detectate doar mișcările care au caracteristicile unei lovituri, iar sunetele vor fi redate fără întârzieri,
+astfel fiind optimizată o funcționarea algoritmului.
+
+64
+
+5. Concluzii
+Toate eforturile depuse în cadrul acestei lucrări au avut ca scop dezvoltarea unei aplicații de tip
+set de tobe virtual cu ajutorul algoritmilor de inteligență artificială ce folosesc tehnici de învățare
+automată și rețele neuronale, care să reprezinte o alternativă viabilă la instrumentul clasic. Acest
+proiect a fost realizat cu succes, parcurgând toate obiectivele stabilite inițial.
+Pe baza soluțiilor existente în domeniul computer vision, am implementat un model de rețea
+neuronală potrivit sarcinii de segmentare binară, variantă de lucru aleasă datorită complexității și
+dimensiunii mai reduse a arhitecturii și a bazei de date față de alte posibile abordări. Un model adaptat
+cu un număr mai mic de parametrii și mai puține niveluri de procesare a fost necesar pentru ca
+antrenarea, care a avut loc exclusiv pe platforma hardware prezentată, să fie performantă și să aibă
+loc într-un timp rezonabil.
+După alegerea arhitecturii și testarea acesteia pe anumite seturi de date, am creat propria bază de
+date cu imagini care conțin bețe de tobă pentru care am generat măști binare ale obiectelor de interes.
+Am efectuat antrenarea, iar în urma rezultatelor suficient de bune, am luat decizia de a integra modelul
+mai departe în aplicația de tip set virtual de tobe.
+Pe rând, am creat algoritmii specializați pentru extragerea cadrelor din fluxul video provenit în
+timp real de la camera web, pentru redimensionarea și segementarea acestora, pentru detecția și
+urmărirea vârfurilor bețelor din măștile prezise de model, dar și pentru înregistrarea loviturilor unei
+tobe sau a unui cinel.
+Mai mult, am dorit să ofer utilizatorului o experiență cât mai autentică și apropiată de realitatea
+cântatului la tobe, așa că am înregistrat sunetele produse de instrumentul convențional, pe care le-am
+redat la fiecare lovitură detectată. În plus, am creat un layout virtual al modului de aranjare al tobelor,
+care să se suprapună cât mai exact peste regiunile de interes delimitate, pentru a spori caracterul
+intuitiv al simulării. În final, am gândit o interfață grafică pentru aplicație cu scopul de a face
+interacțiunea cu aceasta mai plăcută.
+Aplicația concepută are unele avantaje față de cântatul la un set de tobe clasic, cum ar fi: lipsa
+necesității achitării unui preț ridicat pentru achiziționarea instrumentului, spațiul mult mai mic ocupat
+de setup-ul propus de care este nevoie pentru funcționare, posibilitatea de a ajusta volumele sunetelor
+de tobă sau de cinele în funcție de situație, dar și faptul că este o alternativă portabilă de a exersa și
+practica în orice loc în care utilizatorul își poate folosi laptop-ul.
+Bineînțeles, există și limitări ale soluției propuse, printre care se numără: detecții eronate ale
+loviturilor, funcționarea afectată de condițiile variabile de iluminare ale cadrului video, mișcările ușor
+diferite față de cele naturale implicate în cântatul la tobe, dar și lipsa posibilității de a reda sunetul
+specific tobei mari cu ajutorul piciorului. Desigur, aceste aspecte pot constitui baza unor îmbunătățiri
+viitoare care să crescă gradul de similitudine dintre un set de tobe clasic și cel virtual.
+Aplicația realizată în cadrul acestui proiect reprezintă momentan doar un prototip, ci nu un produs
+final care să poată fi utilizat la scară largă. Însă prin dezvoltarea în continuare a funcționalităților
+existente, dar și prin adăugarea unora noi, această alternativă poate deveni mult mai solidă, stabilă,
+matură și se poate transforma într-o variantă care să fie aleasă de cât mai mulți entuziaști ai cântatului
+la tobe dacă ar fi prezentă în magazinele de aplicații pentru a putea fi descărcată.
+În concluzie, prin lucrarea „Aplicație de tip set de tobe virtual”, am demonstrat utilitatea,
+aplicabilitatea și beneficiile inteligenței artificiale, care este din ce în ce mai prezentă în lumea
+contemporană și în viața tuturor, într-un domeniul ce nu ține de tehnologie, cel al artei de a practica
+un instrument.
+65
+
+66
+
+6. Îmbunătățiri viitoare
+6.1. Optimizări suplimentare ale rețelei neuronale
+
+Deși modelul din familia arhitecturilor de tip U-Net prezentat în această lucrare este unul adaptat
+resurselor restrânse ale platformei hardware disponibilă, în continuare mai pot fi realizate anumite
+optimizări menite să crească performanța rețelei neuronale sau să reducă și mai mult complexitatea
+și numărul de parametrii ai acesteia.
+Una dintre îmbunătățiri poate fi reprezentată de utilizarea în encoder a unor convoluții depthwise
+separabile, asemenea celor folosite în arhitectura MobileNet [9], care au ca efect diminuarea
+dimensiunii modelului și a costului computațional, fără a afecta semnificativ acuratețea. Aceste
+convoluții se definesc ca o factorizare în două etape diferite ale operației standard: mai întâi, pentru
+a filtra caracteristicile, fiecărui canal de intrare îi este aplicat un filtru prin convoluțiile depthwise, iar
+apoi ieșirile rezultate sunt combinate pentru a forma noi trăsături cu convoluții pointwise 1x1.
+O idee pentru îmbunătățirea acurateții segmentării ar putea fi adăugarea unor module de atenție
+la nivelul blocurilor din modelul de tip U-Net implementat, așa cum este propus în [38], care să îl
+ajute să se focuseze automat doar pe regiunile relevante din cadrul procesat și să ignore fundalul care
+nu conține informație de interes. Mecanismele de atenție pot fi integrate în arhitectura aleasă pentru
+a elimina zgomotul și caracteristicile care nu sunt importante, transmise prin skip connections.
+Acestea filtrează activările neuronilor atât pe parcursul propagării înainte, cât și pe parcursul celei
+înapoi, permițând actualizarea parametrilor pe baza regiunilor relevante pentru sarcina de segmentare
+și reducând ponderea gradienților proveniți din fundal.
+Mai mult, poate fi testată și utilizarea pruning-ului urmat de alte procedee ce pot reduce dramatic
+dimensiunea modelului, explicate în [39]. Pruning-ul se bazează pe eliminarea iterativă a conexiunilor
+cu magnitudinea greutății sub un prag stabilit și pe reantrenarea ulterioară a reţelei pentru învățarea
+greutăților asociate conexiunilor rămase. Această procedură succesivă permite diminuarea numărului
+de conexiuni chiar și de 9-13 ori, menţinând performanţa iniţială a modelului. În etapa ulterioară, cea
+de cuantizare, greutăţile rezultate sunt grupate în clustere printr-un algoritm k-means, astfel încât
+fiecare dintre acestea să fie înlocuită de indicele centroidului său într-un cod de dimensiune redusă,
+iar apoi este efectuat un nou fine-tuning al parametrilor şi al centroizilor pentru a recupera orice
+degradare a acurateţii.
+6.2. Extinderea bazei de date
+Ținând cont de faptul că aplicația dezvoltată este bazată pe o abordare care implică utilizarea unei
+rețele neuronale antrenată complet în cadrul acestei lucrări, setul de date pe care este realizat procesul
+are un impact semnificativ asupra caracteristicilor pe care învață să le recunoască modelul și al
+gradului de generalizare al acestora.
+Astfel, o bază de date de dimensiune cât mai generoasă oferă oportunitatea rețelei neuronale de a
+se antrena pe cât mai multe exemple diverse ale modului în care poate fi reprezentat obiectul de
+interes, pentru ca apoi aceasta să aibă performanțe bune indiferent de situația întâlnită în practică.
+Setul de date generat manual în cadrul acestui proiect este suficient din punct de vedere al
+numărului și al varietății imaginilor pentru a antrena modelul ales astfel încât acesta să fie ulerior
+67
+
+integrat în aplicația de tip set de tobe virtual și să proceseze cadrele provenite în timp real cu succes.
+Cu toate acestea, pentru a putea profita la maxim de soluția propusă în această lucrare, este necesară
+o nouă antrenare folosind o bază de date extinsă care să conțină mai multe perechi formate din cadre
+cu bețe de tobă și măștile binare corespunzătoare în care obiectele de interes să apară în cât mai multe
+unghiuri diferite, să existe exemple în care să fie colorate cât mai variat, dar și în care luminozitatea
+imaginii să aibă intensități cât mai diverse. Datele adiționale pot fi realizate fie manual, fie prin
+apelarea la tehnici de augmentare care și-au demonstrat utilitatea.
+Prin această abordare, ar fi evitate momente neplăcute în care un posibil utilizator al aplicației ar
+dori să exerseze cântatul la tobe într-un anumit loc, la o anumită oră și cu anumite bețe și să fie
+împiedicat să folosească aplicația din cauza faptului că modelul are probleme în procesarea cadrelor
+provenite de la cameră.
+6.3. Implementarea unor funcționalități noi
+Aplicația propusă demonstrează faptul că este posibilă integrarea inteligenței artificiale și a
+tehnicilor ce aparțin de domeniul vederii computerizate în simularea cântatului la tobe folosind un set
+virtual. Însă, soluția dezvoltată este doar un prototip în care este pusă în practică ideea prezentată în
+cadrul acestei lucrări, ceea ce implică lipsa unor funcționalități fără de care este într-adevăr posibilă
+funcționarea, dar prin implementarea cărora experiența interacțiunii utilizatorului cu un posibil
+produs final ar fi îmbunătățită substanțial.
+O schimbare majoră ar fi reprezentată de găsirea unei modalități de a include și mișcările
+picioarelor în cântatul la setul de tobe virtual. Acest aspect este important, deoarece există anumite
+elemente într-un set clasic care sunt acțonate cu ajutorul acestor părți ale corpului, de exemplu, toba
+mare. Acest obiectiv poate fi atins prin plasarea anumitor marcaje pe fiecare genunchi care să fie
+incluse ca obiecte de interes în măștile realizate manual, astfel încât modelul să învețe să le detecteze
+și în cadrele pe care le procesează în timp real.
+O altă funcționalitate menită să ajute utilizatorul ar fi cea care permite definirea propriului mod
+de aranjare al tobelor. În cazul seturilor convenționale este posibilă rearanjarea tobelor și a cinelelor,
+întrucât fiecare toboșar are preferințele proprii în ceea ce privește amplasarea în spațiu a
+componentelor instrumentului. Introducerea unui meniu de tipul drag and drop ar facilita plasarea
+fiecărei tobe sau cinel peste regiunea din cadru dorită pentru acestea.
+De asemenea, introducerea posibilității de a înregistra fragmente de dimensiuni variabile din
+sesiunea activă de bătut la tobe ar fi o adiție de care utilizatorul ar beneficia pentru a asculta ritmurile
+sau piesele pe care le cântă, putând astfel să își dea seama de aspectele la care mai are de lucrat pentru
+a își perfecționa tehnica.
+
+68
+
+Bibliografie
+[1]
+
+S. R. F. Bering and S. M. W. Famador, "Virtual Drum Simulator Using Computer Vision," in
+The 4th IIAE International Conference on Intelligent Systems and Image Processing, 2016.
+[2] K. C. Fidan, İ. Kehribar, M. T. Şahin, S. Coşar and D. Ünay, "Air drums: A computer vision
+based drums simulator.," in 2010 IEEE 18th Signal Processing and Communications
+Applications Conference, 2010.
+[3] C. T. Tolentino, A. Uy and P. Naval, "Air drums: Playing drums using computer vision," in
+2019 International Symposium on Multimedia and Communication Technology (ISMAC),
+2019.
+[4] Y. Lecun, L. Bottou, Y. Bengio and P. Haffner, "Gradient-based learning applied to
+document recognition," in Proceedings of the IEEE 86, no. 11, 1998.
+[5] A. Krizhevsky, I. Sutskever and G. E. Hinton, "ImageNet classification with deep
+convolutional neural networks.," in Communications of the ACM 60, no. 6, 2017.
+[6] K. Simonyan and A. Zisserman, "Very deep convolutional networks for large-scale image
+recognition.," in 3rd International Conference on Learning Representations, 2015.
+[7] C. Szegedy, W. Liu, Y. Jia, P. Sermanet, S. Reed, D. Anguelov, D. Erhan, V. Vanhoucke and
+A. Rabinovich, "Going deeper with convolutions.," in Proceedings of the IEEE conference
+on computer vision and pattern recognition, 2015.
+[8] K. He, X. Zhang, S. Ren and J. Sun, "Proceedings of the IEEE conference on computer
+vision and pattern recognition," 2016.
+[9] A. G. Howard, M. Zhu, B. Chen, D. Kalenichenko, W. Wang, T. Weyand, M. Andreetto and
+H. Adam, "Mobilenets: Efficient convolutional neural networks for mobile vision
+applications.," 2017.
+[10] M. Sandler, A. Howard, M. Zhu, A. Zhmoginov and L. C. Chen, "MobileNetV2: Inverted
+Residuals and Linear Bottlenecks," in Proceedings of the IEEE conference on computer
+vision and pattern recognition, 2018.
+[11] A. Howard, M. Sandler, G. Chu, L. C. Chen, B. Chen, M. Tan and W. Wang, "Searching for
+MobileNetV3," in Proceedings of the IEEE/CVF international conference on computer
+vision, 2019.
+[12] X. Zhang, X. Zhou, M. Lin and J. Sun, "Shufflenet: An extremely efficient convolutional
+neural network for mobile devices.," in Proceedings of the IEEE conference on computer
+vision and pattern recognition, 2018.
+[13] J. Donahue, L. A. Hendricks, S. Guadarrama, M. Rohrbach, S. Venugopalan, K. Saenko and
+T. Darrell, "Long-term recurrent convolutional networks for visual recognition and
+description," in Proceedings of the IEEE conference on computer vision and pattern
+recognition, 2015.
+[14] O. Ronneberger, P. Fischer and T. Brox, "U-Net: Convolutional Networks for Biomedical
+Image Segmentation," in Medical image computing and computer-assisted intervention–
+MICCAI 2015: 18th international conference, Munich, Germany, October 5-9, 2015,
+proceedings, part III 18, 2015.
+[15] L. Falaschettia, S. Bruschi, M. Alessandrini, G. Biagetti, P. Crippa and C. Turchetti, " An UNet Semantic Segmentation Vision System on a Low-Power Embedded Microcontroller
+Platform," in Procedia Computer Science, 2023.
+[16] "Convolutional Neural Networks (CNNs/ConvNets)," [Online]. Available:
+https://cs231n.github.io/convolutional-networks/. [Accessed 31 05 2025].
+[17] "Convolutional Neural Networks (CNNs)," [Online]. Available:
+https://anhreynolds.com/blogs/cnn.html. [Accessed 01 06 2025].
+69
+
+[18] S. Ioffe and C. Szegedy, "Batch normalization: Accelerating deep network training by
+reducing internal covariate shift," 2015.
+[19] A. Odena, V. Dumoulin and C. Olah, "Deconvolution and checkerboard artifacts," in Distill,
+2016.
+[20] "The Python Tutorial," [Online]. Available: https://docs.python.org/3/tutorial/index.html.
+[Accessed 2 6 2025].
+[21] "PyTorch," [Online]. Available: https://www.nvidia.com/en-us/glossary/pytorch/. [Accessed
+2 6 2025].
+[22] "PyTorch Documentation," [Online]. Available:
+https://docs.pytorch.org/docs/stable/index.html. [Accessed 2025 6 2].
+[23] A. Paszke, "Pytorch: An imperative style, high-performance deep learning library," in 33rd
+Conference on Neural Information Processing Systems, 2019.
+[24] "Pytorch Foundation," [Online]. Available: https://pytorch.org/foundation/. [Accessed 2 6
+2025].
+[25] "OpenCV Documentation," [Online]. Available:
+https://docs.opencv.org/4.x/d1/dfb/intro.html. [Accessed 4 6 2025].
+[26] "Why You Need To Start Learning OpenCV in 2025!," [Online]. Available:
+https://opencv.org/blog/learning-opencv/. [Accessed 4 6 2025].
+[27] "Tkinter – Python interface to Tcl/Tk," [Online]. Available:
+https://docs.python.org/3/library/tkinter.html. [Accessed 4 6 2025].
+[28] "Roboflow Documentation," [Online]. Available: https://docs.roboflow.com/. [Accessed 4 6
+2025].
+[29] "Documentație MacBook Pro (13 inch, M1, 2020)," [Online]. Available:
+https://support.apple.com/ro-ro/111893. [Accessed 6 6 2025].
+[30] "When Should I Auto-Orient My Images?," [Online]. Available:
+https://blog.roboflow.com/exif-auto-orientation/. [Accessed 6 7 2025].
+[31] "Accelerated PyTorch training on Mac," [Online]. Available:
+https://developer.apple.com/metal/pytorch/. [Accessed 7 6 2025].
+[32] D. P. Kingma and J. L. Ba, "Adam: A Method For Stochastic Optimization," in International
+Conference on Learning Representations, 2015.
+[33] "Intersection over Union (IoU)," [Online]. Available:
+https://www.ultralytics.com/glossary/intersection-over-union-iou. [Accessed 10 6 2025].
+[34] "Retina Blood Vessel," [Online]. Available:
+https://www.kaggle.com/datasets/abdallahwagih/retina-blood-vessel. [Accessed 7 4 2025].
+[35] "Satellite Images for Road Segmentation," [Online]. Available:
+https://www.kaggle.com/datasets/sanadalali/satellite-images-for-road-segmentation.
+[Accessed 7 4 2025].
+[36] "Dice Coefficient! What is it?," [Online]. Available: https://lathashreeh.medium.com/dicecoefficient-what-is-it-ff090ec97bda. [Accessed 10 6 2025].
+[37] "BCEWithLogitsLoss," [Online]. Available:
+https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html#torch.nn.B
+CEWithLogitsLoss. [Accessed 11 6 2025].
+[38] O. Oktay, J. Schlemper, L. Le Folgoc, M. Lee, M. Heinrich, K. Misawa, K. Mori, S.
+McDonagh, N. Y. Hammerla, B. Kainz, B. Glocker and D. Rueckert, "Attention U-Net:
+Learning Where to Look for the Pancreas," in 1st Conference on Medical Imaging with Deep
+Learning, 2018.
+
+70
+
+[39] S. Han, H. Mao and W. J. Dally, "Deep compression: Compressing deep neural networks
+with pruning, trained quantization and huffman coding," in 4th International Conference on
+Learning Representations, 2016.
+
+71
+
+72
+
+Anexa 1: Codul sursă din fișierul AdaptedUNet.py
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+x1.size()[3]
+x1 = F.pad(x1, [diffX // 2, diffX
+- diffX // 2, diffY // 2, diffY - diffY
+// 2])
+x = torch.cat([x2, x1], dim=1)
+return self.conv(x)
+
+class DoubleConv(nn.Module):
+def __init__(self, in_channels,
+out_channels):
+super(DoubleConv,
+self).__init__()
+self.conv1 =
+nn.Conv2d(in_channels, out_channels,
+kernel_size=3, padding=1)
+self.bn1 =
+nn.BatchNorm2d(out_channels)
+self.conv2 =
+nn.Conv2d(out_channels, out_channels,
+kernel_size=3, padding=1)
+self.bn2 =
+nn.BatchNorm2d(out_channels)
+
+class OutConv(nn.Module):
+def __init__(self, in_channels,
+out_channels):
+super(OutConv, self).__init__()
+self.conv =
+nn.Conv2d(in_channels, out_channels,
+kernel_size=1)
+def forward(self, x):
+return self.conv(x)
+class AdaptedUNet(nn.Module):
+def __init__(self, n_channels=3,
+n_classes=1, bilinear=True):
+super(AdaptedUNet,
+self).__init__()
+self.filters = [16, 32, 64, 128]
+
+def forward(self, x):
+x = self.conv1(x)
+x = self.bn1(x)
+x = F.relu(x)
+x = self.conv2(x)
+x = self.bn2(x)
+x = F.relu(x)
+return x
+
+# Encoder
+self.inc = DoubleConv(n_channels,
+self.filters[0])
+self.down1 =
+Down(self.filters[0], self.filters[1])
+self.down2 =
+Down(self.filters[1], self.filters[2])
+self.down3 =
+Down(self.filters[2], self.filters[3])
+
+class Down(nn.Module):
+def __init__(self, in_channels,
+out_channels):
+super(Down, self).__init__()
+self.maxpool_conv =
+nn.Sequential(nn.MaxPool2d(2),
+DoubleConv(in_channels, out_channels))
+
+# Decoder
+self.up1 = Up(self.filters[3] +
+self.filters[2], self.filters[2],
+bilinear)
+self.up2 = Up(self.filters[2] +
+self.filters[1], self.filters[1],
+bilinear)
+self.up3 = Up(self.filters[1] +
+self.filters[0], self.filters[0],
+bilinear)
+
+def forward(self, x):
+return self.maxpool_conv(x)
+class Up(nn.Module):
+def __init__(self, in_channels,
+out_channels, bilinear=True):
+super(Up, self).__init__()
+if bilinear:
+self.up =
+nn.Upsample(scale_factor=2,
+mode='bilinear', align_corners=True)
+else:
+self.up =
+nn.ConvTranspose2d(in_channels // 2,
+in_channels // 2, kernel_size=2,
+stride=2)
+self.conv =
+DoubleConv(in_channels, out_channels)
+
+# Ieșire
+self.outc =
+OutConv(self.filters[0], n_classes)
+def forward(self, x):
+x1 = self.inc(x) # [16]
+x2 = self.down1(x1) # [32]
+x3 = self.down2(x2) # [64]
+x4 = self.down3(x3) # [128]
+x = self.up1(x4, x3) # [64]
+x = self.up2(x, x2) # [32]
+x = self.up3(x, x1) # [16]
+logits = self.outc(x)
+return logits
+
+def forward(self, x1, x2):
+x1 = self.up(x1)
+diffY = x2.size()[2] x1.size()[2]
+diffX = x2.size()[3] -
+
+73
+
+74
+
+Anexa 2: Codul sursă din fișierul functions.py
+import torch
+from torch.utils.data import Dataset
+from PIL import Image
+
+optimizer.zero_grad()
+outputs = model(imgs)
+loss = criterion(outputs, masks)
+loss.backward()
+optimizer.step()
+epoch_loss += loss.item()
+
+class SegmentationDataset(Dataset):
+def __init__(self, image_paths,
+mask_paths, image_transform=None,
+mask_transform=None):
+self.image_paths = image_paths
+self.mask_paths = mask_paths
+self.image_transform =
+image_transform
+self.mask_transform =
+mask_transform
+
+print()
+return epoch_loss / total_batches
+def evaluate(model, loader, criterion,
+device):
+model.eval()
+val_loss = 0.0
+with torch.no_grad():
+for imgs, masks in loader:
+imgs = imgs.to(device)
+masks = masks.to(device)
+outputs = model(imgs)
+loss = criterion(outputs,
+masks)
+val_loss += loss.item()
+return val_loss / len(loader)
+
+def __len__(self):
+return len(self.image_paths)
+def __getitem__(self, idx):
+img =
+Image.open(self.image_paths[idx]).convert
+('RGB')
+mask =
+Image.open(self.mask_paths[idx]).convert(
+'L')
+if self.image_transform: img =
+self.image_transform(img)
+if self.mask_transform: mask =
+self.mask_transform(mask)
+mask = (mask > 0.5).float()
+return img, mask
+
+def compute_iou(pred, target):
+pred =
+pred.squeeze().cpu().numpy().astype(bool)
+target =
+target.squeeze().cpu().numpy().astype(boo
+l)
+intersection = (pred & target).sum()
+union = (pred | target).sum()
+if union == 0:
+return 1.0
+return intersection / union
+
+def train_one_epoch(model, loader,
+optimizer, criterion, device):
+model.train()
+epoch_loss = 0.0
+total_batches = len(loader)
+
+def compute_dice(pred, target):
+pred =
+pred.squeeze().cpu().numpy().astype(bool)
+target =
+target.squeeze().cpu().numpy().astype(boo
+l)
+intersection = (pred & target).sum()
+eps = 1e-6
+return (2 * intersection) /
+(pred.sum() + target.sum() + eps)
+
+for batch_idx, (imgs, masks) in
+enumerate(loader):
+progress = (batch_idx + 1) /
+total_batches * 100
+print(f"Batch {batch_idx +
+1}/{total_batches} - {progress:.2f}%
+complet", end="\r")
+imgs = imgs.to(device)
+masks = masks.to(device)
+
+75
+
+76
+
+Anexa 3: Codul sursă din fișierul Train.ipynb
+import os
+import time
+import glob
+import random
+import numpy as np
+import matplotlib.pyplot as plt
+import torch
+from torch.utils.data import DataLoader
+from torchvision import transforms
+from PIL import Image
+
+zip(*val_data)
+test_image_paths, test_mask_paths =
+zip(*test_data)
+train_dataset = SegmentationDataset(
+train_image_paths,
+train_mask_paths,
+image_transform=train_transforms,
+mask_transform=mask_transforms
+)
+val_dataset = SegmentationDataset(
+val_image_paths,
+val_mask_paths,
+image_transform=train_transforms,
+mask_transform=mask_transforms
+)
+test_dataset = SegmentationDataset(
+test_image_paths,
+test_mask_paths,
+image_transform=train_transforms,
+mask_transform=mask_transforms
+)
+
+from AdaptedUNet import AdaptedUNet
+from functions import
+SegmentationDataset, train_one_epoch,
+evaluate, compute_iou, compute_dice
+device = torch.device("mps" if
+torch.backends.mps.is_available() else
+"cpu")
+print("Se va utiliza dispozitivul:",
+device)
+image_size = 512
+
+batch_size = 8
+train_loader = DataLoader(train_dataset,
+batch_size=batch_size, shuffle=True)
+val_loader = DataLoader(val_dataset,
+batch_size=batch_size, shuffle=False)
+test_loader = DataLoader(test_dataset,
+batch_size=batch_size, shuffle=False)
+
+train_transforms =
+transforms.Compose([transforms.Resize((im
+age_size, image_size)),
+transforms.ToTensor()])
+mask_transforms = transforms.Compose(
+[transforms.Resize((image_size,
+image_size),
+interpolation=Image.NEAREST),
+transforms.ToTensor()])
+
+print("Număr batch-uri (train):",
+len(train_loader))
+print("Număr batch-uri (val):",
+len(val_loader))
+print("Număr batch-uri (test):",
+len(test_loader))
+
+image_dir =
+'/Users/mateibotilca/Downloads/drums_data
+set_512/train/images'
+mask_dir =
+'/Users/mateibotilca/Downloads/drums_data
+set_512/train/new_masks'
+
+model = AdaptedUNet(n_channels=3,
+n_classes=1, bilinear=True).to(device)
+criterion = torch.nn.BCEWithLogitsLoss()
+# Folosit pentru segmentare binară
+optimizer =
+torch.optim.Adam(model.parameters(),
+lr=1e-3)
+
+image_paths_all =
+sorted(glob.glob(os.path.join(image_dir,
+'*.jpg')))
+mask_paths_all =
+sorted(glob.glob(os.path.join(mask_dir,
+'*.png')))
+
+num_epochs = 20
+train_losses = []
+val_losses = []
+
+assert len(image_paths_all) ==
+len(mask_paths_all), "Numărul imaginilor
+și măștilor nu corespunde!"
+
+best_val_loss = float('inf')
+best_model_path =
+"models/best_model_v6.pth"
+
+combined = list(zip(image_paths_all,
+mask_paths_all))
+random.shuffle(combined)
+n = len(combined)
+
+for epoch in range(num_epochs):
+print(f"Epoch [{epoch +
+1}/{num_epochs}]")
+train_loss = train_one_epoch(model,
+train_loader, optimizer, criterion,
+device)
+val_loss = evaluate(model,
+val_loader, criterion, device)
+
+train_end = int(0.70 * n)
+val_end = train_end + int(0.15 * n)
+train_data = combined[:train_end]
+val_data = combined[train_end:val_end]
+test_data = combined[val_end:]
+
+train_losses.append(train_loss)
+val_losses.append(val_loss)
+
+train_image_paths, train_mask_paths =
+zip(*train_data)
+val_image_paths, val_mask_paths =
+
+if val_loss < best_val_loss:
+
+77
+
+best_val_loss = val_loss
+torch.save(model.state_dict(),
+best_model_path)
+print(f"Model salvat la epoch
+{epoch + 1} cu Val Loss: {val_loss:.4f}")
+
+print(f"Mean IoU:
+print(f"Mean Dice:
+print(f"Mean Time:
+image")
+
+{mean_iou:.4f}")
+{mean_dice:.4f}")
+{mean_time:.4f} s per
+
+fig, axes = plt.subplots(n_display, 3,
+figsize=(12, 4 * n_display))
+for row, idx in
+enumerate(sample_indices):
+img, true_mask = test_dataset[idx]
+with torch.no_grad():
+out =
+model(img.unsqueeze(0).to(device))
+pred_mask = (torch.sigmoid(out) >
+0.5).float()
+
+print(f"Epoch [{epoch +
+1}/{num_epochs}] - Train Loss:
+{train_loss:.4f}, Val Loss:
+{val_loss:.4f}")
+print("Antrenare finalizată.")
+print("Cel mai bun model a fost salvat
+în:", best_model_path)
+model_path = "models/best_model_v6.pth"
+if os.path.exists(model_path):
+
+t0 = time.time()
+_ =
+model(img.unsqueeze(0).to(device))
+t_elapsed = time.time() - t0
+i = compute_iou(pred_mask, true_mask)
+d = compute_dice(pred_mask,
+true_mask)
+
+model.load_state_dict(torch.load(model_pa
+th, map_location=device))
+print("Pretrained model loaded from",
+model_path)
+else:
+raise FileNotFoundError(f"Model file
+not found: {model_path}")
+
+img_np = img.permute(1, 2,
+0).cpu().numpy()
+true_mask_np =
+true_mask.squeeze().cpu().numpy()
+pred_mask_np =
+pred_mask.squeeze().cpu().numpy()
+
+model.to(device)
+model.eval()
+ious, dices, times = [], [], []
+for idx in range(len(test_dataset)):
+img, true_mask = test_dataset[idx]
+
+ax = axes[row, 0]
+ax.imshow(img_np)
+ax.set_title("Imagine")
+ax.axis("off")
+
+start = time.time()
+with torch.no_grad():
+out =
+model(img.unsqueeze(0).to(device))
+pred_mask = torch.sigmoid(out) >
+0.5
+elapsed = time.time() - start
+
+ax = axes[row, 1]
+ax.imshow(true_mask_np, cmap="gray")
+ax.set_title("Masca Adevărată")
+ax.axis("off")
+ax = axes[row, 2]
+ax.imshow(pred_mask_np, cmap="gray")
+ax.set_title(
+f"Masca Prezisă\nIoU: {i:.2f},
+Dice: {d:.2f}\nTimp: {t_elapsed:.4f} s"
+)
+ax.axis("off")
+
+i = compute_iou(pred_mask, true_mask)
+d = compute_dice(pred_mask,
+true_mask)
+ious.append(i)
+dices.append(d)
+times.append(elapsed)
+
+plt.tight_layout()
+plt.show()
+
+mean_iou = sum(ious) / len(ious)
+mean_dice = sum(dices) / len(dices)
+mean_time = sum(times) / len(times)
+
+78
+
+Anexa 4: Codul sursă din fișierul processing.py
+import cv2
+import torch
+import numpy as np
+from AdaptedUNet import AdaptedUNet
+from collections import deque
+import pygame
+import time
+
+)
+if num_lbl <= 2:
+return None, None
+areas = stats[1:, cv2.CC_STAT_AREA]
+if len(areas) < 2:
+return None, None
+top2 = np.argsort(areas)[-2:] + 1
+
+pygame.mixer.init(frequency=44100, size=16, channels=2, buffer=512)
+
+tips = []
+for lbl in top2:
+ys, xs = np.where(labels == lbl)
+idx = np.argmin(ys)
+tips.append((int(xs[idx]),
+int(ys[idx])))
+
+sounds = [
+pygame.mixer.Sound("sounds/CrashCymbal.wa
+v"),
+pygame.mixer.Sound("sounds/RideCymbal.wav
+"),
+pygame.mixer.Sound("sounds/Floor.wav"),
+pygame.mixer.Sound("sounds/Bass.wav"),
+pygame.mixer.Sound("sounds/Snare.wav"),
+pygame.mixer.Sound("sounds/HiHat.wav"),
+]
+
+tips = [t for _,t in
+sorted(zip(areas[top2-1], tips),
+reverse=True)]
+return tips[0], tips[1]
+def preprocess_frame(frame):
+h, w = frame.shape[:2]
+rgb = cv2.cvtColor(frame,
+cv2.COLOR_BGR2RGB)
+scale = 512 / float(max(w, h))
+new_w, new_h = int(w * scale), int(h
+* scale)
+small = cv2.resize(rgb, (new_w,
+new_h), interpolation=cv2.INTER_LINEAR)
+
+device = torch.device("mps" if
+torch.backends.mps.is_available() else
+"cpu")
+model = AdaptedUNet(n_channels=3,
+n_classes=1, bilinear=True)
+model_path = "models/best_model_v6.pth"
+model.load_state_dict(torch.load(model_pa
+th, map_location=device))
+model.to(device).eval()
+
+top = (512 - new_h) // 2
+bottom = 512 - new_h - top
+left = (512 - new_w) // 2
+right = 512 - new_w - left
+padded = cv2.copyMakeBorder(small,
+top, bottom, left, right,
+cv2.BORDER_CONSTANT, value=[0, 0, 0])
+
+drum_img =
+cv2.imread("drums_overlay/drums.jpg")
+drum_mask =
+cv2.imread("drums_overlay/drums_mask.png"
+, 0)
+drum_img = cv2.resize(drum_img, (1920,
+1080), interpolation=cv2.INTER_LINEAR)
+drum_mask = cv2.resize(drum_mask, (1920,
+1080), interpolation=cv2.INTER_NEAREST)
+
+tensor = (padded.astype(np.float32) /
+255.0)
+tensor =
+torch.from_numpy(tensor).permute(2, 0,
+1).unsqueeze(0).to(device)
+return tensor, padded, (w, h, scale,
+left, top, new_w, new_h)
+
+dm_bool = drum_mask > 127
+roi_rects = [
+(150, 5, 620, 365),
+(1345, 40, 1845, 480),
+(1400, 570, 1840, 990),
+(825, 650, 1350, 1075),
+(400, 650, 780, 1050),
+(95, 380, 510, 645),
+]
+
+def postprocess_mask(mask512, meta):
+w, h, scale, left, top, new_w, new_h
+= meta
+crop = mask512[top:top + new_h,
+left:left + new_w]
+full = cv2.resize(crop, (w, h),
+interpolation=cv2.INTER_NEAREST)
+return full
+
+FRAME_W, FRAME_H = 1920, 1080
+history1 = deque(maxlen=3)
+history2 = deque(maxlen=3)
+next_allowed_hit = [0.0, 0.0]
+skip = 2
+
+def segment_and_unpad(frame):
+inp, padded, meta =
+preprocess_frame(frame)
+with torch.no_grad():
+out = model(inp)
+prob = torch.sigmoid(out)[0,
+0].cpu().numpy()
+out = (prob > 0.5).astype(np.uint8) *
+255
+
+def find_tip_endpoints(mask):
+num_lbl, labels, stats, _ =
+cv2.connectedComponentsWithStats(
+mask, connectivity=8
+
+79
+
+ep1, ep2 = find_tip_endpoints(out)
+full_mask = postprocess_mask(out,
+meta)
+return padded, out, full_mask, ep1,
+ep2, meta
+
+p0, p1, p2 = history[0],
+history[1], history[2]
+v_prev = np.array(p1) np.array(p0)
+v_cur = np.array(p2) np.array(p1)
+dot = float(v_prev.dot(v_cur))
+mag = np.linalg.norm(v_prev) *
+np.linalg.norm(v_cur) + 1e-6
+cos_t = dot / mag
+speed = np.linalg.norm(v_cur)
+if cos_t < thresh_cos and speed >
+thresh_speed:
+next_allowed_hit[stick_id] =
+now + cooldown
+return True
+return False
+
+def process_tip(history: deque, ep:
+tuple, stick_id: int,
+next_allowed_hit: list,
+thresh_cos: float = -0.7,
+thresh_speed: float = 30,
+cooldown: float = 0.75) > bool:
+now = time.time()
+history.append(ep)
+if len(history) == 3 and now >=
+next_allowed_hit[stick_id]:
+
+80
+
+Anexa 5: Codul sursă din fișierul GUI.py
+import tkinter as tk
+from tkinter import scrolledtext
+from PIL import Image, ImageTk
+from typing import cast
+import cv2, time, threading
+
+logo_lbl =
+tk.Label(self.frame_main,
+image=self.logo_img, bg="#303e4f")
+logo_lbl.pack(pady=40)
+tk.Button(self.frame_main,
+text="Cântă", command=self.show_video,
+**self.btn_style).pack(pady=10)
+tk.Button(self.frame_main,
+text="Instrucțiuni",
+command=self.show_instr,
+**self.btn_style).pack(pady=10)
+tk.Button(self.frame_main,
+text="Ieșire", command=self.on_close,
+**self.btn_style).pack(pady=10)
+
+from processing import (
+FRAME_W, FRAME_H,
+drum_img, dm_bool, roi_rects, sounds,
+segment_and_unpad, process_tip,
+history1, history2, next_allowed_hit,
+skip
+)
+img=Image.open("drums_overlay/logo.jpg").
+resize((607, 300))
+
+def _build_instr(self):
+lbl = tk.Label(self.frame_instr,
+text="Instrucțiuni", font=("Helvetica",
+24, "bold"), fg="#ecf0f1", bg="#303e4f")
+lbl.pack(pady=20)
+
+class DrumApp(tk.Tk):
+def __init__(self):
+super().__init__()
+self.title("TOBE VIRTUALE")
+self.geometry("1000x650")
+self.resizable(False, True)
+self.configure(bg="#303e4f")
+
+txt =
+scrolledtext.ScrolledText(self.frame_inst
+r, wrap=tk.WORD, font=("Arial", 15),
+bg="#303e4f",
+
+self.logo_img =
+ImageTk.PhotoImage(img)
+self.logo_img = cast("_Image",
+self.logo_img)
+
+fg="#ecf0f1", width=100, height=20, bd=0,
+relief=tk.FLAT)
+instructions = (
+"Cum canti?\n"
+"- apasă butonul 'Cântă'
+pentru a incepe sa bati la tobele
+virtuale\n"
+"- vezi feed-ul video peste
+care sunt suprapuse tobele\n"
+"- lovește în zonele marcate
+și sunetul corespunzător va fi redat\n"
+"\n"
+"\n"
+"Alte observatii:\n"
+"- apasă butonul 'Stop'
+pentru a opri și reveni in meniul
+principal\n"
+"- apasă butonul 'Ieșire'
+pentru a închide aplicația"
+)
+txt.insert(tk.END, instructions)
+txt.config(state=tk.DISABLED)
+txt.pack(padx=20, pady=10)
+
+self.btn_style = {
+"font": ("Helvetica", 16),
+"bg": "#1abc9c",
+"fg": "#2c3e50",
+"activebackground":
+"#16a085",
+"activeforeground":
+"#ecf0f1",
+"bd": 0,
+"width": 15,
+"relief": tk.FLAT
+}
+self.frame_main = tk.Frame(self,
+bg="#303e4f")
+self.frame_instr = tk.Frame(self,
+bg="#303e4f")
+self.frame_video = tk.Frame(self,
+bg="#303e4f")
+for f in (self.frame_main,
+self.frame_instr, self.frame_video):
+f.place(relwidth=1,
+relheight=1)
+
+btn_back = tk.Button(
+self.frame_instr,
+text="Înapoi",
+command=lambda:
+self.show_frame(self.frame_main),
+**self.btn_style
+)
+btn_back.pack(pady=20)
+
+self._build_main()
+self._build_instr()
+self._build_video()
+self.cap = None
+self.running = False
+self.last_overlay = None
+
+def _build_video(self):
+self.video_label =
+tk.Label(self.frame_video, bg="#2c3e50")
+self.video_label.pack(pady=10)
+
+self.show_frame(self.frame_main)
+def _build_main(self):
+
+btn_stop = tk.Button(
+
+81
+
+self.frame_video,
+text="Stop",
+command=self.stop_video,
+**self.btn_style
+
+enumerate((ep1, ep2)):
+if not ep:
+continue
+x512, y512 = ep
+if not (left <= x512
+< left+new_w and top <= y512 <
+top+new_h):
+continue
+xf = int((x512 left) / scale)
+yf = int((y512 - top)
+/ scale)
+
+)
+btn_stop.pack(pady=10)
+self.cap = None
+self.running = False
+self.show_main()
+self.last_overlay = None
+
+hit = process_tip(
+history1 if sid
+
+def show_frame(self, frame):
+frame.lift()
+
+== 0 else history2,
+(xf, yf), sid,
+next_allowed_hit
+
+def show_instr(self):
+self.show_frame(self.frame_instr)
+
+)
+if hit:
+for rid, (ax1,
+ay1, ax2, ay2) in enumerate(roi_rects):
+if ax1 <= xf
+< ax2 and ay1 <= yf < ay2:
+
+def show_main(self):
+self.show_frame(self.frame_main)
+def show_video(self):
+self.frame_video.tkraise()
+if not self.running:
+self.running = True
+self.cap =
+cv2.VideoCapture(0)
+
+sounds[rid].play()
+break
+color = (0,255,0) if
+hit else (0,0,255)
+cv2.circle(overlay,
+(xf, yf), 8, color, -1)
+self.last_overlay =
+overlay
+
+self.cap.set(cv2.CAP_PROP_FRAME_WIDTH,
+FRAME_W)
+self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT,
+FRAME_H)
+threading.Thread(target=self.video_loop,
+daemon=True).start()
+
+display = self.last_overlay
+if self.last_overlay is not None else
+frame
+
+def stop_video(self):
+self.running = False
+if self.cap:
+self.cap.release()
+self.show_main()
+
+GUI_W, GUI_H = 960, 540
+small = cv2.resize(display,
+(GUI_W, GUI_H),
+interpolation=cv2.INTER_LINEAR)
+rgb = cv2.cvtColor(small,
+cv2.COLOR_BGR2RGB)
+img_pil =
+Image.fromarray(rgb)
+imgtk =
+ImageTk.PhotoImage(image=img_pil)
+
+def video_loop(self):
+idx = 0
+while self.running:
+ret, frame = self.cap.read()
+if not ret:
+break
+idx += 1
+if idx % skip == 0:
+padded, mask512,
+full_mask, ep1, ep2, meta =
+segment_and_unpad(frame)
+sm_bool = full_mask > 127
+overlay = frame.copy()
+drum_only = dm_bool &
+(~sm_bool)
+overlay[drum_only] =
+drum_img[drum_only]
+for x1, y1, x2, y2 in
+roi_rects:
+
+self.video_label.config(image=imgtk)
+type: ignore
+self.video_label.imgtk =
+imgtk
+time.sleep(0.01)
+if self.cap:
+self.cap.release()
+def on_close(self):
+self.running = False
+if self.cap:
+self.cap.release()
+self.destroy()
+
+cv2.rectangle(overlay, (x1, y1), (x2,
+y2), (0,200,0), 2)
+w, h, scale, left, top,
+new_w, new_h = meta
+for sid, ep in
+
+82
+
+#
+
+Anexa 6: Codul sursă din main.py
+from GUI import DrumApp
+if __name__ == "__main__":
+app = DrumApp()
+app.mainloop()
+
+83
+
+

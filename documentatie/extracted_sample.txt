@@ -1,0 +1,360 @@
+Universitatea Nat, ională de S, tiint, ă s, i Tehnologie POLITEHNICA Bucures, ti
+Facultatea de Electronică, Telecomunicat, ii s, i Tehnologia Informat, iei
+
+Robot specializat ı̂n recunoas, terea de obiecte
+
+Proiect de diplomă
+Prezentată ca cerint, ă part, ială pentru obt, inerea
+titlului de Inginer
+ı̂n domeniul Calculatoare s, i Tehnologia Informat, iei
+programul de studii Ingineria Informat, iei
+
+Conducător s, tiint, ific
+
+Absolvent
+
+S, .L. Dr. Ing. Mihai DOGARIU
+Ing. David MARIN, Infineon
+Technologies Romania SCS
+
+Anul 2025
+
+Parmida Maher-Tabar
+
+Universitatea Națională de Știință și Tehnologie POLITEHNICA București
+Facultatea de Electronică, Telecomunicaţii şi Tehnologia Informaţiei
+Program de studiu INF
+
+Anexa 1
+
+TEMA PROIECTULUI DE DIPLOMĂ
+a studentului MAHER TABAR S. Parmida, 441A
+1. Titlul temei: Robot specializat în recunoașterea de obiecte
+2. Descrierea temei:
+Lucrarea va consta în dezvoltarea algoritmului de control al unui motor de curent continuu fără perii și
+în implementarea de algoritmi de inteligență artificială pentru înțelegerea mediului în care navighează.
+Aplicațiile vizate sunt realizarea unui robot controlat de la distanță prin comenzi, capabil să recunoască
+obiecte prin intermediul unei camere video. Pentru partea hardware, se va realiza un circuit imprimat cu
+componente în tehnologie de montare pe suprafață, în medii precum Altium, folosind un microcontroler
+Infineon pentru controlul motorului, iar pentru detecția de obiecte se va folosi o placă de dezvoltare
+Raspberry Pi 5. Comunicarea între cele două plăci se va realiza printr-un protocol serial de comunicare
+precum SPI. Controlul direcțiilor de viraj ale robotului se vor dezvolta cu ajutorul unui servomotor.
+Cercetarea aferentă va include: sinteză bibliografică a realizărilor actuale din domeniu, contribuții
+teoretice la nivel de algoritmi, simularea acestora și validarea experimentală în medii precum Pycharm
+– folosind biblioteci precum OpenCV pentru partea de detecție, respectiv Keil uVision pentru partea de
+control motor, concluzionarea rezultatelor obținute și a contribuției originale cât și enunțarea
+perspectivelor ulterioare de cercetare.
+3. Contribuția originală:
+1. Realizarea algoritmului de control al unui motor de curent continuu fără perii pentru tracțiune;
+2. Realizarea algoritmului de control al unui servomotor pentru direcția virajelor;
+3. Realizarea completă a circuitului imprimat cu componente în tehnologie de montare pe suprafață,
+utilizat pentru control motor;
+4. Realizarea algoritmului pentru protocolul de comunicare SPI între microcontrolerul Infineon și
+Raspberry Pi;
+5. Integrarea algoritmului de detecție de obiecte pe Raspberry Pi utilizând camera video.
+
+4. Resurse și bibliografie:
+
+5. Data înregistrării temei: 2024-12-04 08:46:51
+Conducător(i) lucrare,
+Ș.L. dr. ing. Mihai DOGARIU
+
+Student,
+MAHER TABAR S. Parmida
+
+Ing. David MARIN, Infineon Technologies Romania
+Director departament,
+Ș.L. dr. ing Bogdan FLOREA
+
+Cod Validare: 2bdc1a37da
+
+Decan,
+Prof. dr. ing. Mihnea UDREA
+
+Declaraţie de onestitate academică
+
+Prin prezenta declar că lucrarea cu titlul Robot specializat ı̂n recunoas, terea de obiecte, prezentată ı̂n cadrul Facultăţii de Electronică, Telecomunicaţii şi Tehnologia Informaţiei a Universităţii “Politehnica” din Bucureşti ca cerinţă parţială pentru obţinerea titlului de Inginer ı̂n
+domeniul Inginerie Electronică şi Telecomunicaţii/ Calculatoare şi Tehnologia Informaţiei, programul de studii Ingineria Informat, iei este scrisă de mine şi nu a mai fost prezentată niciodată
+la o facultate sau instituţie de ı̂nvăţământ superior din ţară sau străinătate. Declar că toate
+sursele utilizate, inclusiv cele de pe Internet, sunt indicate ı̂n lucrare, ca referinţe bibliografice.
+Fragmentele de text din alte surse, reproduse exact, chiar şi ı̂n traducere proprie din altă limbă,
+sunt scrise ı̂ntre ghilimele şi fac referinţă la sursă. Reformularea ı̂n cuvinte proprii a textelor
+scrise de către alţi autori face referinţă la sursă. Înţeleg că plagiatul constituie infracţiune şi se
+sancţionează conform legilor ı̂n vigoare. Declar că toate rezultatele simulărilor, experimentelor
+şi măsurătorilor pe care le prezint ca fiind făcute de mine, precum şi metodele prin care au fost
+obţinute, sunt reale şi provin din respectivele simulări, experimente şi măsurători. Înţeleg că
+falsificarea datelor şi rezultatelor constituie fraudă şi se sancţionează conform regulamentelor
+ı̂n vigoare.
+
+Bucureşti, Iunie 2025.
+Absolvent: Parmida Maher-Tabar
+
+...........................
+
+Cuprins
+
+Lista figurilor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+3
+
+Lista tabelelor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Lista acronimelor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+Introducere . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15
+1. Descrierea generală a prototipului . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+2. Controlul de motor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.1. Motoare de curent continuu . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.1.1. Motoare de curent continuu cu perii . . . . . . . . . . . . . . . . . . . . .
+2.1.2. Motoare de curent continuu fără perii . . . . . . . . . . . . . . . . . . . .
+2.2. Senzori Hall s, i tensiunea electromotoare inversă . . . . . . . . . . . . . . . . . .
+2.2.1. Controlul motorului folosind senzorii Hall . . . . . . . . . . . . . . . . . .
+2.2.2. Controlul motorului folosind tensiunea electromotoare inversă . . . . . .
+
+19
+19
+19
+20
+21
+21
+22
+
+3. Vederea computerizată ı̂n Internetul obiectelor . . . . . . . . . . . . . . . . .
+3.1. Ret, ele neuronale convolut, ionale . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.2. Analiza lucrărilor anterioare ı̂n contextul sistemelor IoT . . . . . . . . . . . . . .
+3.2.1. MobileNet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.2.2. SqueezeNet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.2.3. YOLO pentru sisteme IoT . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.3. Arhitectura YOLOv3-Tiny . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.4. Bibliotecile utilizate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.4.1. Biblioteca OpenCV . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.4.2. Biblioteca SpiDev . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+25
+26
+26
+26
+26
+27
+27
+28
+29
+30
+
+4. Implementare hardware . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.1. Componentele folosite . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.2. Circuitul integrat Infineon TLE9877QXW40 . . . . . . . . . . . . . . . . . . . .
+4.3. Motorul de curent continuu fără perii . . . . . . . . . . . . . . . . . . . . . . . .
+4.4. Servomotorul . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.5. Coborâtoarele de tensiune DC-DC . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.5.1. Coborâtorul de tensiune DC-DC folosit pentru servomotor . . . . . . . .
+4.5.2. Coborâtorul de tensiune DC-DC folosit pentru Raspberry Pi . . . . . . .
+4.6. Acumulatorul . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.7. Proiectarea cablajului imprimat . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.7.1. Programul de proiectare Altium Designer . . . . . . . . . . . . . . . . . .
+4.7.2. Realizarea schemei electrice . . . . . . . . . . . . . . . . . . . . . . . . .
+4.7.3. Amplasarea componentelor . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.8. Placa de dezvoltare Raspberry Pi 5 . . . . . . . . . . . . . . . . . . . . . . . . .
+
+31
+31
+31
+33
+33
+34
+35
+35
+36
+36
+37
+37
+42
+43
+
+4.8.1. Specificat, ii tehnice . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+5. Implementare software . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.1. Programarea plăcii de control motor . . . . . . . . . . . . . . . . . . . . . . . .
+5.1.1. Init, ializări ale producătorului . . . . . . . . . . . . . . . . . . . . . . . .
+5.1.2. Modulul BDRV . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.1.3. Modulul CCU6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.1.4. Modulul GPT12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.1.5. Configurarea ı̂ntreruperilor . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.1.6. Configurarea SPI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.1.7. Funct, ia principală . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2. Programarea plăcii de dezvoltare Raspberry Pi . . . . . . . . . . . . . . . . . . .
+5.2.1. Sistemul de operare . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2.2. Configurarea SPI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2.3. Testarea practică a diverse arhitecturi ı̂n comparat, ie cu YOLOv3-Tiny .
+5.2.4. Integrarea algoritmului de recunoas, tere a obiectelor . . . . . . . . . . . .
+5.2.5. Interfat, a grafică . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+47
+47
+48
+48
+49
+50
+52
+54
+55
+57
+59
+59
+59
+62
+64
+
+6. Rezultate experimentale . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.1. Asamblarea prototipului . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.1.1. Fixarea componentelor s, i testarea parametrilor . . . . . . . . . . . . . . .
+6.1.2. Asamblarea robotului . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Concluzii . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Îmbunătăt, iri viitoare . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Bibliografie . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+69
+69
+69
+70
+77
+79
+81
+
+Anexa 1. Schema electrică completă a cablajului imprimat . . . . . . . . . . . . 85
+Anexa 2. Amplasarea completă a componentelor cablajului imprimat . . . . . 87
+Anexa 3. Codul sursă Embedded C pentru microcontroler . . . . . . . . . . . . 91
+Anexa 4. Codul sursă Python pentru placa de dezvoltare . . . . . . . . . . . . . 97
+Anexa 5. Codul JavaScript pentru interfat, a grafică . . . . . . . . . . . . . . . . . 99
+
+Lista figurilor
+1.1.
+2.1.
+2.2.
+2.3.
+2.4.
+2.5.
+
+Diagrama bloc a prototipului. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Invertor monofazat cu punte H. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Structura motorului fără perii. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Invertor trifazat cu punte H. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Pozit, ionarea senzorilor Hall. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Reprezentarea grafică a comutării fazelor utilizând tensiunea electromotoare inversă. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.1. Etape ale funct, ionării Vederii Computerizate. . . . . . . . . . . . . . . . . . . .
+3.2. Structura Darknet19 a ret, elei YOLOv3-Tiny. . . . . . . . . . . . . . . . . . . . .
+3.3. Structura straturilor arhitecturii YOLOv3-Tiny. . . . . . . . . . . . . . . . . . .
+3.4. Comparat, ie a metricilor de performant, ă a diverse modele YOLO. . . . . . . . .
+4.1. Diagrama componentelor hardware folosite. . . . . . . . . . . . . . . . . . . . . .
+4.2. Infineon EvalKit TLE9879x. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.3. Capsula microcontrolerului Infineon TLE987x. . . . . . . . . . . . . . . . . . . .
+4.4. Diagrama bloc a principiului de funct, ionare al servomotorului cu rotat, ie ı̂ntre
+0°s, i 180°. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.5. Reprezentarea grafică a semnalului PWM pentru fiecare pozit, ie. . . . . . . . . .
+4.6. Servomotorul MG996R. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.7. Modulul coborâtor de tensiune DC-DC LM2596HV. . . . . . . . . . . . . . . . .
+4.8. Modulul coborâtor de tensiune DC-DC OKY3502. . . . . . . . . . . . . . . . . .
+4.9. Acumulatorul Gens Ace Soaring 1300mAh 11.1V 30C. . . . . . . . . . . . . . . .
+4.10. Interfat, a programului Altium Designer. . . . . . . . . . . . . . . . . . . . . . . .
+4.11. Schema electrică recomandată pentru alimentarea unui motor de curent continuu
+trifazat fără perii. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.12. Circuitul asociat alimentării. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.13. Circuitul asociat microcontrolerului. . . . . . . . . . . . . . . . . . . . . . . . . .
+4.14. Maparea funct, iilor alternative ale pinilor. . . . . . . . . . . . . . . . . . . . . . .
+4.15. Circuitul asociat invertorului. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.16. Structura straturilor. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.17. Cablajul imprimat ilustrat 2D. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.18. Pin Header GPIO Raspberry Pi 5. . . . . . . . . . . . . . . . . . . . . . . . . .
+5.1. Interfat, a mediului de dezvoltare Keil uVision s, i structura proiectului de control
+motor. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2. Configurare Bridge Driver. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.3. Comparatoarele canalului T12. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.4. Configurarea T12. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.5. Configurarea semnalor de comandă PWM . . . . . . . . . . . . . . . . . . . . .
+5.6. Calcularea factorului de umplere curent. . . . . . . . . . . . . . . . . . . . . . .
+5.7. Configurarea T13. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.8. Configurarea T5. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.9. Configurarea T2 s, i T3. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+17
+19
+20
+21
+21
+22
+25
+26
+28
+29
+32
+32
+33
+34
+34
+35
+35
+36
+37
+38
+39
+40
+40
+41
+42
+43
+44
+45
+47
+48
+49
+49
+50
+50
+50
+51
+51
+
+5.10. Structura pozit, iilor motorului. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+5.11. Circuitul de gestionare a pozit, iei motorului BLDC. . . . . . . . . . . . . . . . . 53
+5.12. Configurarea ı̂ntreruperii pentru eveniment corect. . . . . . . . . . . . . . . . . . 53
+5.13. Configurarea ı̂ntreruperii pentru eveniment gres, it. . . . . . . . . . . . . . . . . . 54
+5.14. Configurarea ı̂ntreruperii pentru T13. . . . . . . . . . . . . . . . . . . . . . . . . 54
+5.15. Configurarea ı̂ntreruperii pentru T5. . . . . . . . . . . . . . . . . . . . . . . . . 55
+5.16. Configurarea ı̂ntreruperii pentru T3. . . . . . . . . . . . . . . . . . . . . . . . . 56
+5.17. Configurarea SSC2. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+5.18. Apelarea funct, iilor de init, ializare. . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+5.19. Funct, ia int main(). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+5.20. Funct, iile de control Motor start(). . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+5.21. Funct, iile de control Motor continue(). . . . . . . . . . . . . . . . . . . . . . . . . 58
+5.22. Funct, ia Motor functions() s, i configurarea factorului de umplere. . . . . . . . . . 59
+5.23. Interfat, a mediului de dezvoltare Visual Studio Code. . . . . . . . . . . . . . . . 60
+5.24. Configurarea SPI a Raspberry Pi. . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+5.25. Rezultatul algoritmului folosind modelul MobileNet v1. . . . . . . . . . . . . . . 61
+5.26. Rezultatul algoritmului folosind modelul YOLOv8n. . . . . . . . . . . . . . . . . 61
+5.27. Captarea fluxului video s, i configurările de optimizare. . . . . . . . . . . . . . . . 63
+5.28. Diagrama algoritmului de procesare a fluxului video. . . . . . . . . . . . . . . . 64
+5.29. Verificarea transmiterii fluxului video. . . . . . . . . . . . . . . . . . . . . . . . . 64
+5.30. Etapa de preprocesare a cadrelor. . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+5.31. Decodarea si eliinarea detect, iilor duplicate. . . . . . . . . . . . . . . . . . . . . . 65
+5.32. Încadrarea detect, iilor pentru vizualizare. . . . . . . . . . . . . . . . . . . . . . . 65
+5.33. Maparea s, i verificarea comenzilor SPI. . . . . . . . . . . . . . . . . . . . . . . . 66
+5.34. Trimiterea comenzilor direct prin apăsarea tastelor. . . . . . . . . . . . . . . . . 66
+5.35. Transmisia fluxului video. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+5.36. Selectarea modului utilizat pentru detect, ie. . . . . . . . . . . . . . . . . . . . . . 67
+5.37. Oprirea programului. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+5.38. Interfat, a grafică pe dispozitive mobile. . . . . . . . . . . . . . . . . . . . . . . . 68
+6.1. Placa de control a motorului după montarea componente. . . . . . . . . . . . . . 69
+6.2. Cele 3 faze ale motorului de curent continuu fără perii. . . . . . . . . . . . . . . 70
+6.3. Cadre cu vedere de aproape ale mas, inii folosite. . . . . . . . . . . . . . . . . . . 70
+6.4. Montajul motorului fără perii. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+6.5. Dimensiunea motorului BLDC DB42S03 ı̂n comparat, ie cu disponibilitatea spat, iului
+de montare. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+6.6. Fazele incipiente ale asamblării. Rezultatul modificărilor componentelor init, iale. 72
+6.7. Modul de conectare a componentelor ı̂n fază init, ială de testare. . . . . . . . . . . 73
+6.8. Diagrama bloc a conexiunii hardware SPI. . . . . . . . . . . . . . . . . . . . . . 73
+6.9. Captura momentului de consum ridicat de curent pentru Raspberry Pi, respectiv
+servomotor. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+6.10. Asamblarea finală a prototipului. . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+6.11. Interfat, a Raspberry Pi ı̂n urma rulării programului, accesată de la distant, ă prin
+Raspberry Pi Connect. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+
+

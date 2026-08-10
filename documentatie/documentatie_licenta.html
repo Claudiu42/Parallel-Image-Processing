@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Capturi de Cod și Interfață</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            border-bottom: 1px solid #eaecef;
+            padding-bottom: 0.3em;
+        }
+
+        pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            overflow: auto;
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            font-size: 85%;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+
+        blockquote {
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 0.25em solid #dfe2e5;
+            margin: 0;
+        }
+
+        img {
+            max-width: 100%;
+            box-sizing: content-box;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .keyword {
+            color: #d73a49;
+            font-weight: bold;
+        }
+
+        .builtin {
+            color: #005cc5;
+        }
+
+        .string {
+            color: #032f62;
+        }
+
+        .comment {
+            color: #6a737d;
+            font-style: italic;
+        }
+
+        .number {
+            color: #005cc5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Capturi de Cod și Interfață - Aplicație Cloud pentru Procesarea Paralelă a Imaginilor</h1>
+    <hr>
+
+    <h2>1. Interfața Utilizator (Frontend)</h2>
+    <p>Mai jos se află captura de ecran a interfeței web dezvoltate cu React, unde avem funcționalitățile: încărcarea
+        fișierelor, selectarea filtrelor (inclusiv parametri dinamici precum intensitatea la Blur sau Brightness) și
+        afișarea rezultatelor comparative.</p>
+
+    <p><img src="./screenshot.png" alt="Interfata Web a Aplicatiei"></p>
+    <hr>
+
+    <h2>2. Arhitectura de Backend: Procesarea Paralelă a Imaginilor</h2>
+
+    <h3>Paralelizarea cu <code>multiprocessing</code> (Fișier: <code>backend/algorithms.py</code>)</h3>
+    <p>Această funcție demonstrează cum imaginea este împărțită și cum fiecare bucată este trimisă către un
+        <em>Pool</em> de procese:
+    </p>
+
+    <pre><code><span class="keyword">def</span> <span class="builtin">process_parallel</span>(image_array, algo_name, params=<span class="keyword">None</span>, num_processes=<span class="number">4</span>):
+    <span class="comment"># Impartim imaginea in sectiuni orizontale (linii)</span>
+    height = image_array.shape[0]
+    chunk_size = math.ceil(height / num_processes)
+    
+    chunks = []
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(num_processes):
+        start = i * chunk_size
+        end = <span class="builtin">min</span>((i + 1) * chunk_size, height)
+        <span class="keyword">if</span> start &lt; height:
+            chunks.append((image_array[start:end], algo_name, params))
+            
+    <span class="comment"># Executam in paralel folosind Pool</span>
+    <span class="keyword">with</span> mp.Pool(processes=num_processes) <span class="keyword">as</span> pool:
+        processed_chunks = pool.<span class="builtin">map</span>(process_chunk_wrapper, chunks)
+        
+    <span class="comment"># Reasamblam imaginea din fragmentele procesate independent</span>
+    <span class="keyword">return</span> np.vstack(processed_chunks)
+</code></pre>
+
+    <hr>
+
+    <h2>3. Implementarea Algoritmilor de Prelucrare a Semnalelor</h2>
+    <p>Mai jos sunt implementările pentru <code>Gaussian Blur</code> (Filtru Trece-Jos) și
+        <code>Sobel Edge Detection</code> (Filtru Trece-Sus).
+    </p>
+
+    <h3>Filtre prin Convoluție (Fișier: <code>backend/algorithms.py</code>)</h3>
+
+    <pre><code><span class="keyword">def</span> <span class="builtin">apply_kernel_3x3</span>(chunk, kernel):
+    padded = np.pad(chunk, ((<span class="number">1</span>,<span class="number">1</span>), (<span class="number">1</span>,<span class="number">1</span>), (<span class="number">0</span>,<span class="number">0</span>)), mode=<span class="string">'edge'</span>).astype(np.float32)
+    res = np.zeros_like(chunk, dtype=np.float32)
+    k = kernel[:, :, np.newaxis] <span class="comment"># Extindem kernelul pentru a se aplica pe canale RGB</span>
+    
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">3</span>):
+        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">3</span>):
+            res += padded[i:i+chunk.shape[0], j:j+chunk.shape[1]] * k[i, j]
+    <span class="keyword">return</span> res
+
+<span class="keyword">def</span> <span class="builtin">algo_gaussian_blur</span>(chunk, params=<span class="keyword">None</span>):
+    iterations = params.get(<span class="string">"iterations"</span>, <span class="number">10</span>) <span class="keyword">if</span> params <span class="keyword">else</span> <span class="number">10</span>
+    <span class="comment"># Kernel Gaussian Blur 3x3</span>
+    kernel = np.array([
+        [<span class="number">1</span>, <span class="number">2</span>, <span class="number">1</span>],
+        [<span class="number">2</span>, <span class="number">4</span>, <span class="number">2</span>],
+        [<span class="number">1</span>, <span class="number">2</span>, <span class="number">1</span>]
+    ]) / <span class="number">16.0</span>
+    
+    res = chunk.copy()
+    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="builtin">range</span>(iterations):
+        res = apply_kernel_3x3(res, kernel)
+    <span class="keyword">return</span> np.clip(res, <span class="number">0</span>, <span class="number">255</span>).astype(np.uint8)
+
+<span class="keyword">def</span> <span class="builtin">algo_sobel_edge</span>(chunk, params=<span class="keyword">None</span>):
+    <span class="comment"># Convertim la grayscale mai intai</span>
+    r, g, b = chunk[:, :, <span class="number">0</span>], chunk[:, :, <span class="number">1</span>], chunk[:, :, <span class="number">2</span>]
+    gray = <span class="number">0.299</span> * r + <span class="number">0.587</span> * g + <span class="number">0.114</span> * b
+    gray_3d = np.stack((gray, gray, gray), axis=<span class="number">2</span>)
+    
+    <span class="comment"># Matrici Sobel pentru detectia marginilor (Derivate pe X si Y)</span>
+    kernel_x = np.array([[-<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>], [-<span class="number">2</span>, <span class="number">0</span>, <span class="number">2</span>], [-<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>]])
+    kernel_y = np.array([[-<span class="number">1</span>, -<span class="number">2</span>, -<span class="number">1</span>], [<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>], [<span class="number">1</span>, <span class="number">2</span>, <span class="number">1</span>]])
+    
+    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="builtin">range</span>(<span class="number">3</span>): <span class="comment"># Load artificial</span>
+        gx = apply_kernel_3x3(gray_3d, kernel_x)
+        gy = apply_kernel_3x3(gray_3d, kernel_y)
+        mag = np.sqrt(gx**<span class="number">2</span> + gy**<span class="number">2</span>)
+        
+    <span class="keyword">return</span> np.clip(mag, <span class="number">0</span>, <span class="number">255</span>).astype(np.uint8)
+</code></pre>
+
+    <hr>
+
+    <h2>4. Workeri Asincroni cu Celery</h2>
+    <p>Arhitectura pe 3 nivele comunică prin mesaje, delegând procesarea imaginilor de la interfața web (API) către un
+        <em>Task Worker</em> în fundal. Aceasta este funcția care se ocupă de execuția secvențială sau paralelă pe baza
+        modului selectat din interfață.
+    </p>
+
+    <h3>Task-ul de Celery (Fișier: <code>backend/tasks.py</code>)</h3>
+
+    <pre><code><span class="keyword">@celery_app.task</span>(bind=<span class="keyword">True</span>)
+<span class="keyword">def</span> <span class="builtin">process_image_task</span>(self, file_path: <span class="builtin">str</span>, operations_json: <span class="builtin">str</span>, mode: <span class="builtin">str</span>):
+    <span class="keyword">import</span> json
+    ops = json.loads(operations_json)
+    
+    <span class="comment"># Deschidem imaginea ca array NumPy</span>
+    img = Image.<span class="builtin">open</span>(file_path).convert(<span class="string">'RGB'</span>)
+    img_arr = np.array(img)
+    
+    <span class="keyword">def</span> <span class="builtin">run_sequence</span>(img_arr, ops, is_parallel):
+        current_arr = img_arr.copy()
+        <span class="keyword">for</span> op <span class="keyword">in</span> ops:
+            algo_name = op.get(<span class="string">"name"</span>) <span class="keyword">if</span> <span class="builtin">isinstance</span>(op, <span class="builtin">dict</span>) <span class="keyword">else</span> op
+            params = op.get(<span class="string">"params"</span>, {}) <span class="keyword">if</span> <span class="builtin">isinstance</span>(op, <span class="builtin">dict</span>) <span class="keyword">else</span> <span class="keyword">None</span>
+            
+            <span class="keyword">if</span> is_parallel:
+                current_arr = process_parallel(current_arr, algo_name, params=params)
+            <span class="keyword">else</span>:
+                current_arr = process_sequential(current_arr, algo_name, params=params)
+        <span class="keyword">return</span> current_arr
+    
+    <span class="comment"># Rulam secvential</span>
+    seq_time, seq_result = <span class="number">0</span>, <span class="keyword">None</span>
+    <span class="keyword">if</span> mode <span class="keyword">in</span> [<span class="string">'sequential'</span>, <span class="string">'compare'</span>]:
+        seq_start = time.time()
+        seq_result = run_sequence(img_arr, ops, <span class="keyword">False</span>)
+        seq_time = time.time() - seq_start
+
+    <span class="comment"># Rulam paralel</span>
+    par_time, par_result = <span class="number">0</span>, <span class="keyword">None</span>
+    <span class="keyword">if</span> mode <span class="keyword">in</span> [<span class="string">'parallel'</span>, <span class="string">'compare'</span>]:
+        par_start = time.time()
+        par_result = run_sequence(img_arr, ops, <span class="keyword">True</span>)
+        par_time = time.time() - par_start
+
+    <span class="comment"># Salvam rezultatul final ...</span>
+</code></pre>
+
+
+</body>
+
+</html>

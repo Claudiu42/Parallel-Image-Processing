@@ -1,0 +1,194 @@
+\documentclass[12pt, a4paper, twoside, openright, romanian]{teza-upb}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[
+  bookmarks,
+  bookmarksopen=true,
+  pdftitle={Procesarea Paralela a Imaginilor in Cloud},
+  linktocpage]{hyperref}
+\usepackage{pdfpages} % Pentru a adauga paginile scanate (Anexa 1 si 5)
+
+\singlespacing
+
+\begin{document}
+
+% =========================================================
+% DATELE PENTRU PAGINA DE TITLU ȘI DECLARAȚII
+% =========================================================
+\author{CHIRU A. Claudiu-Marian}
+\title{Procesarea Paralelă a Imaginilor în Cloud utilizând Arhitecturi Bazate pe Microservicii}
+
+\facultatea{Facultatea de Electronică, Telecomunicații și Tehnologia Informației}
+\tiplucrare{licență}
+\domeniu{Calculatoare și Tehnologia Informației}
+\catedra{Calculatoare} 
+\campus{Leu} 
+\program{INF} 
+\titlulobtinut{Inginer}
+
+% Conducătorii științifici:
+\director{Ș.l. Dr. Ing. George Valentin STOICA \\ Ș.l. Dr. Ing. Elena Cristina STOICA} 
+
+\submissionmonth{Iunie} 
+\submissionyear{2026} 
+
+% =========================================================
+% GENERARE PREFAȚĂ (Coperți, Cuprins, Liste)
+% =========================================================
+\beforepreface
+
+% Decomentează liniile de mai jos când ai fișierele scanate
+% \includepdf[pages=-]{anexa_1_scanata.pdf}
+% \includepdf[pages=-]{anexa_5_scanata.pdf}
+
+\listoffigures
+\listoftables
+
+\abbreviations{ 
+  ACID = Atomicity, Consistency, Isolation, Durability\\
+  API = Application Programming Interface\\
+  ASGI = Asynchronous Server Gateway Interface\\
+  CPU = Central Processing Unit\\
+  DLP = Data-Level Parallelism\\
+  HPC = High-Performance Computing\\
+  HTTP = Hypertext Transfer Protocol\\
+  I/O = Input/Output\\
+  RAM = Random Access Memory\\
+  RDBMS = Relational Database Management System\\
+  REST = Representational State Transfer\\
+  SIMD = Single Instruction, Multiple Data\\
+  UI = User Interface
+}
+
+\afterpreface 
+
+% =========================================================
+% INTRODUCERE (Nenumerotată)
+% =========================================================
+\chapter*{Introducere}
+\addcontentsline{toc}{chapter}{Introducere}
+
+\section*{Contextul general}
+Volumul uriaș de date imagistice captate din diverse surse (rețele de senzori inteligenți, teledetecție geospațială, imagistică biomedicală) impune dezvoltarea unor tehnici de prelucrare rapide, eficiente și capabile de adaptare la cerințe de timp real. Execuția algoritmilor grafici pe sisteme monolitice sau secvențiale tradiționale suferă de latențe ridicate, deoarece operarea la nivel de pixel asupra unor imagini cu zeci sau sute de megapixeli solicită unitatea de procesare într-un regim blocant. În acest context, ingineria software actuală vizează direct utilizarea resurselor distribuite din platformele cloud (High-Performance Computing), permițând implementarea conceptelor de Data-Level Parallelism (DLP) prin segmentarea datelor și procesarea simultană a sub-blocului de imagini pe noduri concurente \cite{choi_diplip_2020, zhang_multicloud_2023}.
+
+\section*{Motivarea temei}
+Un factor esențial în dezvoltarea infrastructurilor web moderne este capabilitatea de a rula operațiuni intensive (I/O și calcul matematic) fără a afecta fluiditatea răspunsului sistemului către ceilalți clienți \cite{rana_celery_2025}. Sistemele în care logica de business și sarcinile de calcul coabitează sincron pot intra rapid în stare de inoperabilitate la o suprasolicitare a rețelei \cite{shaik_scalable_2024}. Lucrarea de față este motivată de nevoia conceptualizării, evaluării și testării unei arhitecturi software contemporane asincrone bazată pe microservicii decuplate complet \cite{pitsun_highload_2023}. Stiva tehnologică selectată pentru implementare - incluzând elemente precum framework-ul FastAPI, mediatorul de mesaje Redis și sistemul de distribuție Celery - oferă mediul perfect pentru orchestrări robuste fără a recurge la o complexitate tehnologică abuzivă generată de soluții masive precum infrastructurile Kubernetes sau de monitorizare via Prometheus și Grafana.
+
+\section*{Obiectivele lucrării}
+Prezenta lucrare își propune evaluarea și implementarea unei aplicații web complete capabile de procesare asincronă în paralel a seturilor de date vizuale. Obiectivele specifice urmărite pe parcursul lucrării sunt:
+\begin{itemize}
+    \item Studierea suportului teoretic pentru paralelismul algoritmilor, focusându-se pe limitările fundamentale relevate prin Legea lui Amdahl cu privire la îmbunătățirea teoretică a accelerației sistemelor (speedup).
+    \item Studiul teoretic și aplicarea algoritmilor de convoluție tipici în viziunea artificială (estompare Gaussiană și detecția marginilor prin matricea Sobel).
+    \item Proiectarea și asamblarea completă a unei stive asincrone bazate exclusiv pe pachete decuplate prin tehnologia Docker: interfață client-side în React, back-end API în FastAPI, stocare prin PostgreSQL, precum și implementarea cozii distribuite via stiva Celery - Redis.
+    \item Evidențierea avantajelor majore obținute de scalabilitatea dinamică a microserviciilor dedicate exclusiv calculelor intensive.
+\end{itemize}
+
+% =========================================================
+% CAPITOLUL 1
+% =========================================================
+\chapter{Stadiul actual al cercetării (State of the Art)}
+
+Acest capitol abordează evaluarea analitică a literaturii de specialitate referitoare la arhitecturile paralele destinate prelucrării imaginilor, prezentând aspecte limitative teoretice și detaliile fundamentale ale algoritmilor explorați.
+
+\section{Paradigme computaționale și procesarea distribuită a imaginilor}
+Paralelizarea executabilă a metodelor imagistice profită de natura strict locală a dependințelor de calcul pentru generarea matricilor de convoluție \cite{ahmad_multilevel_2018}. Tehnica fundamentală dezvoltată poartă numele de \textit{tiling} – procedeu ce permite decuparea unei matrici uriașe (imaginea) într-o rețea logică de dale \cite{bergh_parallel_2022}. Granulația este însă o proprietate critică ce generează un puternic overhead: un număr gigantic de dale de pixeli va forța procesorul și nodurile de mesagerie să petreacă excesiv mai mult timp pentru expedierea, rutarea și reasamblarea porțiunilor prin stratul de transport de rețea (ex. Redis), anulând complet avantajul puterii brute de calcul multi-core \cite{bergh_parallel_2022, cafaro_speedup_2015}.
+
+\section{Metrici de Evaluare și Restricții de Scalare}
+Pentru a defini nivelul calitativ al unui algoritm implementat în mediul cloud, literatura propune doi indicatori metrici esențiali: accelerația (S) și eficiența generală (E) a mașinilor virtuale exploatate \cite{cafaro_speedup_2015}. 
+
+Aceste modele ideale se lovesc totuși de fundamentul teoretic matematic consacrat prin Legea lui Amdahl în anii '60 \cite{amdahl_validity_1967}. Legea stipulează în mod direct faptul că o accelerare excepțională a porțiunii pur procesabile (aplicarea paralelă a efectelor pe pixel) nu poate garanta o viteză totală nelimitată, ea fiind guvernată rigid de factorul timpului rezervat componentei secvențiale $(1-P)$, constând din inițializarea bazei de date, generarea metadatelor și asamblarea \cite{brown_amdahl_2000, shobitha_estimation_2024}. Într-un mediu infinit ($N \rightarrow \infty$), formula dovedește că accelerația globală $S$ asimptotează spre limita teoretică fixă reprezentată de numitorul secvențial:
+\begin{equation}
+    S(N) \leq \frac{1}{(1 - P) + \frac{P}{N}}
+\end{equation}
+Această constrângere confirmă arhitectural obligativitatea optimizării straturilor premergătoare și posterioare sistemului de calcul (cum este adoptarea stocărilor în memorie cache precum Redis), care altfel devin elemente majore de blocare ce dictează degradarea scalării la nivel masiv \cite{brown_amdahl_2000, rana_celery_2025}.
+
+\section{Structura Analitică a Algoritmilor Imagistici}
+Prototipurile selectate ca sarcină intensă (workload) sunt definite prin operațiuni de filtrare spațială. Estomparea de tip Gaussian (Gaussian Blur) realizează o mediere a intensităților învecinate funcție de o distribuție statistică având rolul suprimării defectelor specifice de captură (zgomot digital de înaltă frecvență) \cite{el_farag_gaussian_2021}. Matricea derivată bidimensional izolează rapid punctele alterate.
+
+Complementar, algoritmul propus de detecție a contururilor (Sobel Edge Detection) folosește operatori matriciali simplificați pe bază de convoluție ($3 \times 3$) cu rolul identificării magnitudinilor derivate \cite{alsadi_sobel_2025}. Având specificul operării prin mărimi cu caracter absolut „citire” pe matricea de date originală fără interdependențe secvențiale ulterioare, prelucrarea cu nuclee tip Sobel a fost demonstrată ca oferind cel mai înalt nivel de aplicabilitate eficientă pentru platforme paralele izolate și thread-uri asincrone \cite{atweh_parallelizing_2015, alsadi_sobel_2025}. 
+
+% =========================================================
+% CAPITOLUL 2
+% =========================================================
+\chapter{Metoda propusă: Arhitectura de Microservicii Cloud}
+
+Această lucrare definește și instrumentează crearea unui ecosistem arhitectural capabil de absorbția unor date media extrem de complexe, pe baza decuplării sistemului prin orchestrarea separată a proceselor de I/O de cele dedicate analizei grafice pe structuri tip CPU \cite{pitsun_highload_2023, dhandala_docker_2026}. Proiectarea decuplată evită fenomenele critice în care o aplicație consumă excesiv memoria bloccând un \textit{Event-Loop} activ. 
+
+\section{Definirea Stivei Tehnologice a Sistemului}
+Pentru implementare a fost adoptată o stivă de servicii cu aplicabilitate clară în industria software contemporană:
+\begin{itemize}
+    \item \textbf{Interfața Grafică de Utilizare (React):} Abordare modulară Client-Side capabilă să gestioneze direct evenimentele de transfer asincron (prin API-uri REST). Frontend-ul este instruit de către utilizator să plaseze imagini grele dar să poată accesa constant, interactiv, rezultatele printr-o preluare de status de tip "polling" \cite{suganthi_fastapi_react_2024}.
+    \item \textbf{Cadrul Web Server (FastAPI):} Interacționează pe standardul eficient de concurență (ASGI). Când cererea cu fișierul imagine ajunge pe server, FastAPI prelucrează în mod instant metadatele premergătoare, validează accesul clientului și expediază payload-ul printr-un broker \cite{dhandala_docker_2026}. Răspunsul este returnat instantaneu cu status HTTP 202 salvând performanța conexiunilor la server fără a realiza intern logica imagistică convolutivă \cite{shaik_scalable_2024, rana_celery_2025}.
+    \item \textbf{Bază de Date Permanentă (PostgreSQL):} Înregistrează și garantează caracteristicile ACID ale metadatelor structurate pentru fișiere - timpi, denumiri și rute fizice rezultate \cite{dhandala_docker_2026}. 
+    \item \textbf{Distribuitor de Sarcini (Celery și Redis):} Sistemul implementat impune ca motorul Celery (Workers) să folosească instrumentul \textit{Redis In-Memory Data Store} pe post de componentă dublă - "Message Broker" (transferă indicațiile precise ce conțin comenzile prin operațiuni LPUSH) și "Result Backend" (stochează rapid statusul reușitei task-ului) \cite{rana_celery_2025}. Microserviciile de tip Celery-Worker ascultă în mod izolat mediul creat pe instanțele Redis preluând comenzile pentru prelucrarea intensivă (Gaussian, Sobel) ce urmează a fi disipată paralel \cite{shaik_scalable_2024}. 
+    \item \textbf{Platforma de Orchestrare (Docker Compose):} Arhitectura se eliberează de necesitatea setărilor costisitoare inter-sistem specifice stivelor greoaie Kubernetes ori implementărilor metrice complicate de tipul Grafana. Această decizie garantează izolarea strictă și reproductibilitatea de o singură comandă prin generarea directă a rețelelor virtuale securizate pentru fiecare microserviciu \cite{singh_container_2017, pitsun_highload_2023}.
+\end{itemize}
+
+\section{Dinamica Fluxului de Operare a Datelor}
+Arhitectura implementează logica unui mediu "event-driven". Funcționalitatea practică preia o încărcare de fișier asincronizată, delegând detaliile tehnice serverului FastAPI. Acesta, utilizând viteza instrumentului Redis, introduce direct indicația sub formă de eveniment și eliberează complet interfața. Din coadă, containerele Celery active își extrag progresiv elementele de procesat. Aplicarea algoritmilor intensivi asupra rețelelor de pixeli reține integral capabilitatea și performanța rezervată exclusiv a resurselor containerului, după care încheie acțiunea prin trimiterea semnalului final asincron ("SUCCESS") \cite{rana_celery_2025}. Acest protocol rezolvă definitiv paradigma secvențială tradițională, extinzând exponențial debitul (throughput) de lucru într-un mediu scalabil \cite{choi_diplip_2020}.
+
+% =========================================================
+% BIBLIOGRAFIE
+% =========================================================
+\newpage
+\renewcommand{\bibname}{Bibliografie}
+\begin{thebibliography}{99}
+
+\bibitem{amdahl_validity_1967}
+Gene M. Amdahl. Validity of the single processor approach to achieving large scale computing capabilities. Proceedings of the April 18-20, 1967, spring joint computer conference, AFIPS '67 (Spring), 483--485, 1967.
+
+\bibitem{brown_amdahl_2000}
+R. G. Brown. Amdahl's Law \& Parallel Speedup. Duke Trinity College of Arts and Sciences, Durham, 2000.
+
+\bibitem{cafaro_speedup_2015}
+M. Cafaro. Parallel speedup and efficiency: A review on computational bounds. Stack Overflow discussions \& computational limits models, 2015.
+
+\bibitem{choi_diplip_2020}
+M. K. Choi și H. Y. Kim. DiPLIP: Distributed Parallel Large-Scale Image Processing System based on Deep Learning. Electronics, 9(10):1664, 2020.
+
+\bibitem{bergh_parallel_2022}
+E. V. den Bergh, V. R. N. M. N. V. D. Velde, și colab. Parallel Processing Strategies for Geospatial Data in a Cloud Computing Infrastructure. Remote Sensing, 14(2):398, 2022.
+
+\bibitem{dhandala_docker_2026}
+Nawaz Dhandala. How to Set Up a FastAPI + PostgreSQL + Celery Stack with Docker Compose. OneUptime, Feb 2026.
+
+\bibitem{el_farag_gaussian_2021}
+Ibrahim ElFarag. Gaussian Blur through Parallel Computing. Semantic Scholar Repository, 2021.
+
+\bibitem{shobitha_estimation_2024}
+Shobitha Shetty, Philipp Schneider, Kerstin Stebel, Paul David Hamer, și Arve Kylling. Estimating surface $NO_2$ concentrations over Europe using Sentinel-5P TROPOMI observations and machine learning. Remote Sensing of Environment, 311:114290, 2024.
+
+\bibitem{rana_celery_2025}
+Dewasheesh Rana. Celery + Redis + FastAPI: The Ultimate 2025 Production Guide. Broker vs Backend Explained. Medium, 2025.
+
+\bibitem{shaik_scalable_2024}
+Asif Shaik. Building Scalable Background Jobs with FastAPI, Celery, \& Redis. Medium, 2024.
+
+\bibitem{singh_container_2017}
+V. Singh și S. K. Peddoju. Container-based microservice architecture for cloud applications. 2017 International Conference on Computing, Communication and Automation (ICCCA), 847--852, 2017.
+
+\bibitem{pitsun_highload_2023}
+O. Pitsun și M. Shymchuk. A high-load architecture for image processing based on microservices. West Ukrainian National University, CEUR Workshop Proceedings, Vol-3892, 2023.
+
+\bibitem{suganthi_fastapi_react_2024}
+S. Suganthi. Full-stack development with FastAPI and React: A CRUD Operations Walkthrough. Medium, 2024.
+
+\bibitem{zhang_multicloud_2023}
+Y. Zhang și colab. A Multi-Cloud Architecture for Distributed Task Processing Using Celery, Docker, and Cloud Services. International Journal of Artificial Intelligence, Big Data and Cloud Computing Systems, 2023.
+
+\bibitem{atweh_parallelizing_2015}
+H. Atweh și A. Zekri. Parallelizing Sobel Edge Detection Algorithm on a Multi-core processor. ResearchGate, 2015.
+
+\bibitem{alsadi_sobel_2025}
+D. M. T. Al-Sadi, S. N. A. M. Ali, și colab. Hardware Implementation of Improved Sobel Edge Detection for Real-Time Image Processing Applications. Sensors, 25(12):3649, 2025.
+
+\bibitem{ahmad_multilevel_2018}
+A. Ahmad, A. Paul, S. Din, și colab. Multilevel data processing using parallel algorithms for analyzing big data in high-performance computing. International Journal of Parallel Programming, 46:508--527, 2018.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,36 @@
+# Virtual Environments & Caches
+__pycache__/
+*.pyc
+venv/
+.venv/
+venv_grafice/
+node_modules/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+.env
+
+# Large Media / Archives
+*.zip
+*.webm
+*.mp4
+*.pptx
+*.exe
+
+# PDFs (usually generated from tex or irrelevant downloads)
+*.pdf
+
+# Root level logs and temp files
+/*.txt
+/*.json
+!package.json
+!package-lock.json
+
+# Irrelevant Directories
+html2pdf/
+documentatie/temp_pascu/

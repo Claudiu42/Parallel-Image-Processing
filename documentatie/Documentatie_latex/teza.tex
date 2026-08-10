@@ -1,0 +1,2149 @@
+\documentclass[12pt, a4paper, twoside, openright, romanian]{teza-upb}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{babel}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[
+  bookmarks,
+  bookmarksopen=true,
+  pdftitle={Aplicație Cloud pentru Procesarea Paralelă a Imaginilor},
+  linktocpage]{hyperref}
+\usepackage{pdfpages}
+\usepackage{emptypage}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit, matrix, calc}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.97}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray}\itshape,
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+\lstset{style=mystyle}
+
+\singlespacing
+
+\begin{document}
+
+% =========================================================
+% PAGINA DE TITLU
+% =========================================================
+\begin{titlepage}
+\vbox to \textheight{%
+    \vskip 12mm
+    \centering\large{Universitatea Națională de Știință și Tehnologie POLITEHNICA București\\
+Facultatea de Electronică, Telecomunicații și Tehnologia Informației} \par\nobreak 
+    \vskip 40mm
+        \parskip0pt 
+        \parindent0pt
+        \null\nobreak\vskip 10bp 
+        {\def\baselinestretch{1}\normalsize
+          \centering\Large\bfseries Aplicație Cloud pentru Procesarea Paralelă a Imaginilor\par\nobreak
+         }
+
+        \vskip 20mm
+        {\centering\bfseries{\Huge Proiect de diplomă}
+          \nobreak
+          \vskip 4ex plus 2ex minus 2ex 
+            Prezentat ca cerință parțială pentru obținerea\\ 
+            titlului de {\it Inginer}\\ 
+            în domeniul {\it Electronică, Telecomunicații și Tehnologia Informației}\\
+            programul de studii {\it INF}
+
+        \vfil
+
+             \begin{tabular}
+               {>{\raggedright}p{0.55\textwidth}r}
+               \Large{Conducători științifici} & \Large{Absolvent}\\
+               Ș.l. dr. ing. George Valentin STOICA & CHIRU A. Claudiu-Marian\\
+               Ș.l. dr. ing. Elena Cristina STOICA & \\
+             \end{tabular}
+ \vfil
+       
+        {\centering Anul 2026\\}
+   }
+}
+\end{titlepage}
+
+% =========================================================
+% TEMA PROIECTULUI DE DIPLOMA (Anexa 1)
+% =========================================================
+\cleardoublepage
+\includepdf[pages=-]{../vizualizeaza_.php.pdf}
+
+% =========================================================
+% DECLARAȚIE DE ONESTITATE
+% =========================================================
+\cleardoublepage
+\includepdf[pages=-,pagecommand={\thispagestyle{empty}\phantomsection\addcontentsline{toc}{chapter}{Declarație de onestitate academică}}]{../declaratie_semnata.pdf}
+
+% =========================================================
+% GENERARE CUPRINS ȘI LISTE
+% =========================================================
+\pagestyle{empty}
+\makeatletter
+\let\origps@plain\ps@plain
+\def\ps@plain{\ps@empty}
+\makeatother
+
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\listoftables
+\cleardoublepage
+
+\chapter*{Lista acronimelor}
+\addcontentsline{toc}{chapter}{Lista acronimelor}
+\begin{description}
+  \item[API] Application Programming Interface
+  \item[ASGI] Asynchronous Server Gateway Interface
+  \item[BLAS] Basic Linear Algebra Subprograms
+  \item[CCIR] Consultative Committee for International Radio
+  \item[CLI] Command Line Interface
+  \item[CORS] Cross-Origin Resource Sharing
+  \item[CPU] Central Processing Unit
+  \item[DOM] Document Object Model
+  \item[GCP] Google Cloud Platform
+  \item[GIL] Global Interpreter Lock
+  \item[HTTP] Hypertext Transfer Protocol
+  \item[I/O] Input/Output
+  \item[IPC] Inter-Process Communication
+  \item[ITU] International Telecommunication Union
+  \item[JSON] JavaScript Object Notation
+  \item[LAPACK] Linear Algebra Package
+  \item[MIME] Multipurpose Internet Mail Extensions
+  \item[OS] Operating System
+  \item[RAM] Random Access Memory
+  \item[REST] Representational State Transfer
+  \item[RGB] Red, Green, Blue
+  \item[SIMD] Single Instruction, Multiple Data
+  \item[SPA] Single Page Application
+  \item[TCP] Transmission Control Protocol
+  \item[UI] User Interface
+  \item[URL] Uniform Resource Locator
+  \item[USM] Unsharp Masking
+  \item[UUID] Universally Unique Identifier
+  \item[UX] User Experience
+  \item[WSGI] Web Server Gateway Interface
+\end{description}
+
+\newpage
+\makeatletter
+\let\ps@plain\origps@plain
+\makeatother
+\pagestyle{plain}
+
+% =========================================================
+% INTRODUCERE
+% =========================================================
+\chapter*{Introducere}
+\addcontentsline{toc}{chapter}{Introducere}
+\markboth{Introducere}{Introducere}
+
+\section*{Contextul general al prelucrării datelor vizuale}
+În prezent, volumul de date vizuale generate și stocate la nivel global a atins proporții imense. De la platformele de socializare care procesează milioane de fotografii pe secundă, până la sistemele complexe de imagistică medicală, rețelele de sateliți pentru observarea Pământului și sistemele industriale de control al calității, imaginile digitale au devenit un vector principal de informație. Această explozie informațională nu se rezumă doar la numărul de fișiere, ci și la rezoluția și calitatea acestora \cite{voulodimos_2018}. O singură imagine brută provenită de la un senzor modern poate depăși cu ușurință zeci de megapixeli, echivalând cu un volum masiv de date brute ce necesită analiză, filtrare și interpretare.
+
+Prelucrarea digitală a imaginilor a evoluat dintr-un domeniu de nișă al analizei matematice într-o necesitate fundamentală a științei calculatoarelor. La baza oricărui sistem de \textit{Computer Vision} (Vedere Artificială) sau de recunoaștere a modelelor stau algoritmi de pre-procesare care aplică transformări asupra pixelilor: ajustări de contrast, conversii ale spațiilor de culoare, netezirea zgomotului de fond sau detectarea muchiilor și contururilor. Deși formulele matematice care guvernează aceste filtre (precum operatorul Gauss pentru netezire sau operatorul Sobel pentru detectarea gradienților) sunt bine fundamentate teoretic și optimizate la nivel algebric, aplicarea lor practică asupra matricilor uriașe de date reprezintă o provocare computațională majoră. Fiecare filtru aplicat necesită un număr considerabil de operații în virgulă mobilă (multiplicări și acumulări) per pixel, efort care crește proporțional cu dimensiunea ferestrei de convoluție și cu rezoluția imaginii.
+
+\section*{Limitările abordărilor tradiționale și blocajul secvențial}
+În mod tradițional, aplicațiile software destinate procesării grafice au fost construite pe baza unei arhitecturi monolitice și a unei execuții pur secvențiale. Într-un astfel de model, interpretorul sau procesorul preia o imagine, parcurge iterativ fiecare linie și coloană a matricii de pixeli, aplică transformarea matematică și generează imaginea de ieșire, reluând apoi procesul pentru următoarea imagine din coadă \cite{gonzalez_woods}.
+
+Deși acest model este ușor de implementat și depanat, el devine un blocaj catastrofal (\textit{bottleneck}) în mediile de producție care deservesc simultan mai mulți utilizatori sau care necesită analiza în timp real a unor arhive vizuale masive. Pe o arhitectură secvențială, timpul total de așteptare reprezintă suma timpilor individuali de procesare a fiecărei imagini. În cazul în care un utilizator încarcă un pachet (\textit{batch}) de o sută de imagini de înaltă rezoluție, procesorul va opera la capacitate maximă pe un singur fir de execuție, lăsând restul nucleelor neutilizate, în timp ce utilizatorul se confruntă cu o latență inacceptabilă. De asemenea, în aplicațiile web moderne, o rutină de procesare secvențială greoaie blochează adesea bucla principală de evenimente (\textit{event-loop}) a serverului, ducând la refuzul temporar al serviciului pentru alți clienți concurenți \cite{microservices_vs_monolith}.
+
+Din cauza limitărilor fizice privind frecvența maximă a unui singur nucleu de procesor, industria software a fost forțată să își schimbe abordarea \cite{hennessy_patterson_2019}. Creșterea performanței nu se mai poate baza exclusiv pe viteza hardware-ului individual (scalare verticală), ci impune adoptarea unor tehnici de procesare paralelă și distribuție a sarcinii (scalare orizontală).
+
+\section*{Motivația alegerii temei}
+Tema prezentului proiect, \textit{Aplicație Cloud pentru Procesarea Paralelă a Imaginilor}, a fost aleasă tocmai din necesitatea stringentă de a rezolva problemele de performanță descrise anterior. Deși mediul academic abundă în implementări de algoritmi complecși de analiză a imaginilor, o mare parte dintre aceștia rămân la stadiul de prototip de laborator, incapabili să susțină volume de trafic reale specifice aplicațiilor Cloud moderne.
+
+Prezenta lucrare își propune să demonstreze că performanța unui sistem de \textit{Computer Vision} nu depinde exclusiv de rafinamentul ecuațiilor matematice, ci în egală măsură de arhitectura software care orchestrează execuția acestora. Alegerea limbajului Python ca bază pentru dezvoltarea algoritmilor grafici este justificată de ecosistemul său inegalabil de biblioteci științifice. Cu toate acestea, Python este renumit pentru constrângerile sale majore în ceea ce privește concurența, în principal din cauza \textit{Global Interpreter Lock} (GIL). Acest mecanism de siguranță al memoriei previne executarea simultană a mai multor fire de execuție (\textit{threads}) în același proces, anulând practic beneficiile procesoarelor multi-core în sarcinile intensiv-computaționale (\textit{CPU-bound}) \cite{ramalho_fluent_python}.
+
+Motivația profundă a acestei teze este de a proiecta și implementa o soluție arhitecturală care să spargă barierele impuse de GIL. Prin mutarea procesării dincolo de un simplu script local și încapsularea algoritmilor într-o rețea de microservicii bazate pe agenți de execuție (\textit{workers}) asincroni, sistemul poate distribui dinamic seturile de imagini pe multiple procese independente \cite{celery_docs}. Abordarea presupune utilizarea unor tehnologii de ultimă generație din ecosistemul Cloud, precum sistemele de mesagerie (\textit{Message Brokers}) pentru ordonanțarea cozilor și rețele distribuite în containere izolate. Prin această metodă, timpul total de răspuns pentru prelucrarea unor arhive masive este divizat proporțional cu numărul de executanți disponibili, oferind o scalabilitate orizontală nativă. Adițional, lucrarea își propune să expună și să rezolve probleme de inginerie a sistemelor de operare, cum ar fi fenomenul de cost suplimentar (\textit{overhead}) la inițializarea proceselor sau blocajele critice (\textit{deadlocks}) survenite în urma operațiunilor de gestiune a memoriei.
+
+\section*{Obiectivele generale și specifice ale lucrării}
+Obiectivul principal al acestui proiect de diplomă este proiectarea, implementarea, optimizarea și analiza aprofundată a unei platforme Cloud complete (arhitectură interfață-server-lucrător, cunoscută ca \textit{Frontend-Backend-Worker}) capabile să proceseze simultan loturi masive de imagini, depășind limitările execuției secvențiale prin intermediul tehnicilor avansate de paralelizare. Pentru a atinge acest deziderat, lucrarea urmărește o serie de obiective specifice, tehnice și de cercetare, după cum urmează:
+
+\begin{enumerate}
+    \item \textbf{Implementarea algoritmilor de prelucrare grafică și a filtrelor matematice}. Primul obiectiv constă în dezvoltarea și adaptarea la nivel de cod a unor filtre clasice de Computer Vision (conversia către spațiul Grayscale, estomparea prin Gaussian Blur, extragerea contururilor cu operatorul Sobel și ajustarea luminozității). Algoritmii vor fi implementați punând accent pe corectitudinea matematică a convoluțiilor matriciale, urmând apoi să fie structurați pentru a suporta execuția paralelă prin partiționarea datelor.
+    
+    \item \textbf{Proiectarea și orchestrarea arhitecturii asincrone bazate pe microservicii}. Un obiectiv fundamental este abandonarea arhitecturii monolitice în favoarea unui design asincron decuplat. Se va utiliza tehnologia \textit{FastAPI} \cite{fastapi_docs} pentru a expune puncte terminale de rețea (\textit{endpoints}) neblocante. Sarcina grea a procesării grafice va fi complet externalizată către un sistem de gestiune a cozilor de sarcini distribuit, folosind \textit{Celery} \cite{celery_docs}, alături de \textit{Redis} \cite{celery_redis_arch} ce va îndeplini rolul dublu de broker de mesaje (\textit{Message Broker}) (pentru rutarea pachetelor de imagini) și mediu de stocare a rezultatelor (\textit{Result Backend}) (pentru stocarea stărilor operaționale).
+    
+    \item \textbf{Dezvoltarea interfeței web interactive cu utilizatorul (\textit{Frontend})}. Pentru a permite demonstrarea viabilității platformei în condiții reale, proiectul presupune dezvoltarea unei interfețe grafice de tip \textit{Single Page Application} (SPA) folosind biblioteca \textit{React} \cite{react_docs}. Interfața va fi capabilă să gestioneze încărcarea simultană a zeci de imagini (\textit{batch upload}), să interogheze constant (prin tehnici de \textit{long-polling}) backend-ul asincron pentru actualizări de stare și să prezinte utilizatorului un panou centralizat cu statisticile de execuție, timpii cronometrați și imaginile rezultate.
+    
+    \item \textbf{Optimizarea resurselor computaționale și gestionarea capcanelor de sistem}. Un obiectiv critic de cercetare al lucrării este identificarea și eliminarea blocajelor tehnice apărute la paralelizarea masivă în mediul bazat pe platforme POSIX. Aceasta presupune analizarea metodelor de creare a proceselor (\textit{fork} vs \textit{spawn}) pentru evitarea fenomenului fatal de \textit{deadlock} la interacțiunea cu librăriile externe. De asemenea, se va implementa un mecanism de \textit{Pool Reuse} (reutilizarea bazinelor de procese) pentru a tăia drastic costul suplimentar de calcul (\textit{overhead}-ul) generat de inițializarea și distrugerea repetată a contextelor de memorie la aplicarea fiecărui filtru.
+    
+    \item \textbf{Validarea performanței prin măsurători metrice și monitorizare distribuită}. Nu este suficient ca sistemul să funcționeze; eficiența sa trebuie dovedită științific. Se va integra un serviciu dedicat de monitorizare în timp real a executanților (\textit{Flower}), care va expune analitice detaliate privind rata de procesare. Performanța agregată a sistemului va fi evaluată comparând timpii de execuție secvențiali (\textit{Wall-Clock Time}) cu cei paraleli, calculând factorul de accelerare (\textit{Speedup}) și discutând rezultatele prin prisma limitărilor teoretice impuse de Legea lui Amdahl \cite{amdahl_1967}.
+\end{enumerate}
+
+\section*{Contribuția personală}
+Contribuția personală în cadrul acestui proiect de licență acoperă întregul ciclu de dezvoltare a produsului software, de la studiul matematic al filtrelor până la lansarea în mediul de producție. În mod specific, efortul s-a concentrat pe următoarele direcții practice:
+\begin{itemize}
+    \item \textbf{Implementarea algoritmilor:} Au fost programați de la zero cinci algoritmi diferiți de procesare a imaginilor (filtre secvențiale pentru tonuri de gri, inversare culori, estompare gaussiană, detecție de muchii Sobel și ajustare luminozitate).
+    \item \textbf{Paralelizarea procesării:} S-a realizat transpunerea algoritmului secvențial într-un model multi-fir și multi-proces, divizând matricea imaginii în sub-blocuri (\textit{data chunking}) pentru a fi procesate simultan.
+    \item \textbf{Arhitectura Cloud pe trei niveluri:} A fost proiectată și dezvoltată o aplicație web completă destinată mai multor utilizatori simultan (\textit{multiuser}), având o interfață grafică interactivă (\textit{frontend} cu React), o logică de orchestrare (\textit{backend} cu FastAPI) și un nivel de execuție distribuită a datelor (bază de date Redis și mesagerie Celery).
+    \item \textbf{Evaluarea performanței:} S-au măsurat și documentat riguros timpii de execuție, s-a calculat factorul de accelerare (\textit{speedup}) și s-a demonstrat matematic și grafic eficiența implementării paralele prin comparație directă cu varianta liniară.
+\end{itemize}
+
+\section*{Structura tezei}
+Pentru a reflecta progresia logică de la fundamentarea teoretică până la arhitectura de sistem și analiza rezultatelor, documentul a fost structurat în capitole succesive, abordând fiecare etapă a procesului de dezvoltare:
+
+\textbf{Capitolul 1 - Introducere} expune contextul general al procesării digitale a imaginilor, limitele execuției secvențiale, motivația tranziției către arhitecturile de Cloud distribuite și detaliază obiectivele urmărite în cadrul proiectului.
+
+\textbf{Capitolul 2 - Stadiul Actual și Lucrări Anterioare} prezintă un studiu al literaturii de specialitate, analizând evoluția arhitecturilor software de la monoliți la microservicii. De asemenea, sunt trecute în revistă soluțiile existente pe piață pentru paralelizarea sarcinilor intensiv-computaționale și se discută legile care guvernează limitele matematice ale accelerării prin sisteme distribuite.
+
+\textbf{Capitolul 3 - Fundamente Teoretice și Matematice} asigură baza conceptuală necesară înțelegerii algoritmilor grafici. Sunt prezentate formulele matematice ce definesc spațiul cromatic digital, se detaliază pe larg teoria convoluției matriciale bidimensionale și se analizează matematic funcțiile filtrelor de estompare (Gaussian Blur) și ale operatorilor de derivare spațială pentru detecția marginilor (Sobel).
+
+\textbf{Capitolul 4 - Arhitectura Sistemului și Implementarea Software} constituie partea aplicativă a lucrării. Acest capitol dezvăluie design-ul de ansamblu al platformei Cloud, interacțiunea dintre FastAPI, Celery și Redis, precum și structurarea mediului containerizat prin Docker. Sunt explicate în detaliu provocările legate de izolarea contextelor Python (GIL), evitarea deadlocks-urilor și codul sursă responsabil pentru optimizarea prin \textit{Pool Reuse}. În paralel, se prezintă fluxul de date din perspectiva aplicației React de pe client.
+
+\textbf{Capitolul 5 - Analiza Performanței și Rezultate Experimentale} este dedicat măsurătorilor metrice. Prin intermediul panourilor de monitorizare integrate, se vor expune teste de stres (\textit{stress testing}) rulate pe seturi mari de imagini. Se va realiza o comparație analitică detaliată între abordarea liniară și cea paralelă, evaluând vizual viteza obținută și costul suplimentar (\textit{overhead}-ul) introdus de gestionarea cozilor de mesaje.
+
+Partea de \textbf{Concluzii} sintetizează contribuțiile originale ale autorului, validează îndeplinirea obiectivelor propuse și reflectează asupra perspectivelor de extindere și optimizare viitoare ale platformei.
+
+% =========================================================
+% CAPITOLUL 2: STADIUL ACTUAL ȘI FUNDAMENTE TEORETICE
+% =========================================================
+\chapter{Stadiul Actual și Fundamente Teoretice}
+Procesarea digitală a imaginilor reprezintă un domeniu fundamental al științei calculatoarelor, aflându-se la intersecția dintre analiza matematică, teoria semnalelor și calculul de înaltă performanță. Din cauza creșterii volumului de date vizuale generate în aplicațiile moderne, procesarea secvențială a devenit insuficientă, impunând tranziția către arhitecturi distribuite bazate pe \textit{cloud computing} și microservicii. Acest capitol analizează în profunzime fundamentele teoretice necesare dezvoltării unui sistem scalabil de procesare a imaginilor, pornind de la formulările matematice ale filtrelor spațiale la nivel de pixel, până la mitigarea limitărilor la nivel de sistem de operare.
+
+\section{Fundamente Matematice în Computer Vision}
+O imagine digitală este definită formal ca o funcție matematică bidimensională discretă, notată $f(x, y)$, unde coordonatele spațiale $x$ și $y$ indică poziția unui pixel în cadrul unei rețele matriciale. Amplitudinea funcției $f$ în acel punct specific cuantifică intensitatea luminoasă sau culoarea pixelului respectiv \cite{gonzalez_woods}. În contextul sistemelor de calcul, această funcție continuă din lumea reală este supusă proceselor de eșantionare spațială (\textit{sampling}) și cuantizare a amplitudinii (\textit{quantization}), rezultând un tablou bidimensional de valori numerice discrete ce pot fi prelucrate algoritmic.
+
+Prelucrarea imaginilor se bazează pe aplicarea unor operatori matematici asupra acestei matrici. Intervențiile pot fi clasificate în două mari categorii: operații la nivel de pixel (\textit{point processing}), unde transformarea depinde exclusiv de valoarea curentă a pixelului, și operații de vecinătate (\textit{spatial filtering}), unde noua valoare este o funcție a unui grup de pixeli adiacenți.
+
+\subsection{Operații la Nivel de Pixel și Transformări de Culoare}
+Transformările la nivel de pixel constituie cel mai elementar și rapid tip de procesare vizuală, având o complexitate temporală liniară $O(M \times N)$ pentru o imagine de rezoluție $M \times N$. Acestea sunt utilizate cu predilecție pentru ajustări de contrast, corecții fotometrice și conversii ale spațiilor de culoare.
+
+\textbf{Transformarea Grayscale (Standardul ITU-R BT.601)}\\
+Conversia unei imagini color din spațiul de culoare tri-dimensional RGB (\textit{Red, Green, Blue}) într-o imagine monocromatică (\textit{Grayscale}) reprezintă un pas de pre-procesare esențial, reducând dimensionalitatea datelor de la trei canale la un singur canal de luminanță. Deși o abordare naivă ar sugera calcularea mediei aritmetice a celor trei canale cromatice, această metodă ignoră caracteristicile fiziologice ale sistemului vizual uman.
+
+Ochiul uman nu percepe toate lungimile de undă ale spectrului vizibil cu aceeași intensitate. Datorită densității specifice ale celulelor cu conuri din retină, ochiul este predominant sensibil la lumina verde, urmată de roșu, prezentând o sensibilitate minimă la culoarea albastră. Pentru a asigura o reprezentare fidelă a luminanței percepute, conversia trebuie să utilizeze o sumă ponderată a canalelor. Standardul industrial care definește aceste ponderi matematice este ITU-R Recommendation BT.601 \cite{itu_bt601}. Formula matematică asociază coeficienți specifici fiecărui canal RGB, definind componenta de luminanță ($Y$) astfel:
+
+\begin{equation}
+Y = 0.299 \cdot R + 0.587 \cdot G + 0.114 \cdot B
+\end{equation}
+
+Ponderile însumează valoarea $1.0$, garantând conservarea energiei luminoase totale; o imagine de un alb pur în format RGB ($255, 255, 255$) va genera o intensitate maximă a pixelului monocromatic ($255$).
+
+\textbf{Inversia Culorilor (Negativele Digitale)}\\
+Generarea unui negativ digital implică inversarea polarității tonale a unei imagini. Din punct de vedere matematic, aceasta este o transformare liniară simplă ce reflectă valoarea curentă a pixelului față de valoarea maximă permisă în spațiul de stocare alocat. Pentru o imagine digitală stocată pe $k$ biți, numărul maxim de niveluri de intensitate discrete este $L = 2^k$. Intensitatea maximă reprezentabilă devine astfel $L - 1$. Pentru o imagine standard pe 8 biți per canal ($L=256$), ecuația funcției de transformare pentru calcularea intensității inversate $s$ a unui pixel de intensitate originală $r$ se exprimă ca \cite{gonzalez_woods}:
+
+\begin{equation}
+s = 255 - r
+\end{equation}
+
+\textbf{Ajustarea Luminozității și Managementul Depășirilor (Clamping)}\\
+Controlul luminozității globale reprezintă translatarea funcției imaginii pe axa intensității, realizată prin adăugarea sau scăderea unei constante scalare $C$ din valoarea fiecărui pixel. Dacă parametrul $C > 0$, întreaga imagine suferă un proces de iluminare; invers, pentru valori negative, imaginea se întunecă.
+
+O provocare inerentă în implementarea algoritmică o constituie fenomenul de \textit{overflow} sau \textit{underflow}. Reprezentarea binară a tipurilor de date nesemnate pe 8 biți (\texttt{uint8}) va provoca trunchieri ciclice (de exemplu, adunarea $250 + 10$ ar putea refula la valoarea $4$). Pentru a garanta validitatea datelor vizuale, ecuația de modificare a luminozității trebuie să includă o funcție de saturare, denumită \textit{clamping}:
+
+\begin{equation}
+s = \max(0, \min(255, r + C))
+\end{equation}
+
+Această formulare garantează limitarea strictă a intensității finale în domeniul valid $[0, 255]$, păstrând integritatea structurilor din imagine.
+
+\subsection{Teoria Convoluției 2D pentru Imagini}
+Convoluția bidimensională (2D) este fundamentul absolut al prelucrării spațiale a imaginilor, stând la baza tehnicilor avansate de filtrare, estompare și detectare a muchiilor. Spre deosebire de prelucrarea la nivel de pixel, filtrarea spațială asociază o nouă valoare pixelului curent prin analizarea valorilor pixelilor din vecinătatea sa imediată. Acest proces este orchestrat de o matrice ponderată de dimensiuni reduse, numită nucleu, kernel sau filtru (notată $w$). Dimensiunea nucleului este de regulă impară (e.g., $3 \times 3$, $5 \times 5$), asigurând existența unui singur pixel central bine definit.
+
+Operația matematică de convoluție a unei imagini de intrare $f(x,y)$ de dimensiune $M \times N$ cu un nucleu $w(s,t)$ de dimensiune $m \times n$ se bazează pe deplasarea sistematică a nucleului peste imagine. Ecuația matematică formală este definită astfel \cite{gonzalez_woods}:
+
+\begin{equation}
+g(x,y) = \sum_{s=-a}^{a} \sum_{t=-b}^{b} w(s,t) f(x-s, y-t)
+\end{equation}
+
+Unde $a = (m-1)/2$ și $b = (n-1)/2$. Semnele negative din expresia funcției $f$ reflectă inversiunea spațială (pivotarea la 180 de grade a nucleului), caracteristică fundamentală care distinge convoluția de simpla corelație încrucișată.
+
+Convoluția se bucură de proprietăți matematice esențiale, precum \textbf{asociativitatea}, care permite pre-convoluarea a două filtre diferite (ex: o estompare și o detecție de margini) într-un singur filtru combinat, reducând exponențial numărul de cicluri de procesor necesare la execuție. 
+
+\subsubsection{Gestionarea Spațială în Convoluții: Teoria Padding-ului}
+Convoluția bidimensională prezintă o deficiență inerentă la extremitățile matricii semnalului. Pentru un nucleu de dimensiune $k \times k$, o bandă perimetrală de pixeli nu poate fi calculată fără a interoga adrese de memorie inexistente. Corectarea acestei asimetrii impune utilizarea tehnicilor de umplere (\textit{padding}), ale căror implicații depășesc simpla conservare a dimensionalității, alterând fundamental spectrul de frecvență al imaginii \cite{gonzalez2018digital}.
+
+\textbf{Limitarea Metodelor Zero-Padding:}\\
+În mod tradițional, ecosistemele de prelucrare au adoptat „Zero-Padding” (adăugarea unei borduri de pixeli cu intensitate nulă) ca metodă implicită datorită costului computațional infim. Totuși, din perspectivă analitică, această inserție forțată generează o discontinuitate artificială de tip treaptă. La intersecția cu un filtru derivativ sau trece-sus, acest salt de intensitate introduce artefacte de înaltă frecvență, cunoscute sub numele de efecte de graniță (\textit{ringing effects}) \cite{islam2020how}. Cercetările recente au relevat un fenomen structural insidios indus de zero-padding. Într-un studiu fundamental, s-a demonstrat că adăugarea bordurilor negre acționează ca un sistem de ancorare spațială, distrugând invarianța la translație și ducând la formarea unor "puncte oarbe" în procesare \cite{alsallakh2020mind}.
+
+\textbf{Metode Avansate: Reflect Padding și Symmetric Padding:}\\
+Pentru a atenua pierderea invarianței și artefactele de frontieră, abordarea modernă folosește tehnici de extensie a conținutului, în special „Reflect Padding” (oglindirea pixelilor fără a dubla pixelul de margine) și „Symmetric Padding”. Eficiența matematică a padding-ului simetric a fost cuantificată precis de Shuang Wu \textit{et al.} (2019), care au formulat „ipoteza eroziunii informaționale”, demonstrând că aplicarea padding-ului simetric pe marginile matricii neutralizează eroziunea, deblocând o performanță net superioară fără a consuma memorie suplimentară \cite{wu2019convolution}. În domeniul prelucrării generative moderne, arhitecturile interzic complet utilizarea zero-padding-ului, folosind exclusiv \textit{Reflect Padding} pentru a obține o tranziție fluidă a texturilor complexe la marginile ferestrei de analiză \cite{zhu2017unpaired}.
+
+% =========================================================
+% GRAFICE: Convolutie
+% =========================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\sffamily,
+        mat/.style={matrix of nodes, nodes in empty cells, nodes={draw, minimum size=8mm, anchor=center, align=center}},
+        kernel/.style={fill=blue!20, draw=blue, thick},
+        target/.style={fill=red!20, draw=red, thick}
+    ]
+        % Matricea Originala (Imaginea)
+        \matrix[mat, label=above:\textbf{Imagine Originală}] (I) {
+            1 & 2 & 1 & 0 & 2 \\
+            0 & |[kernel]| 2 & |[kernel]| 0 & |[kernel]| 0 & 1 \\
+            1 & |[kernel]| 1 & |[kernel]| 1 & |[kernel]| 0 & 2 \\
+            2 & |[kernel]| 1 & |[kernel]| 0 & |[kernel]| 1 & 0 \\
+            0 & 1 & 2 & 1 & 1 \\
+        };
+
+        % Matricea Nucleu (Kernel)
+        \matrix[mat, right=2cm of I, label=above:\textbf{Nucleu (Kernel $3 \times 3$)}] (K) {
+            -1 & 0 & 1 \\
+            -2 & 0 & 2 \\
+            -1 & 0 & 1 \\
+        };
+
+        % Matricea Rezultat
+        \matrix[mat, right=2cm of K, label=above:\textbf{Imagine Filtrată}] (R) {
+            & & & & \\
+            & & |[target]| -4 & & \\
+            & & & & \\
+            & & & & \\
+            & & & & \\
+        };
+
+        % Săgeți și legături
+        \draw[->, thick, dashed, blue] (I-3-3) -- (K-2-1.west);
+        \draw[->, thick, dashed, red] (K-2-3.east) -- (R-2-3.west) node[midway, above] {\footnotesize $\sum (I \otimes K)$};
+
+    \end{tikzpicture}
+    \caption{Reprezentarea vizuală a operatorului de convoluție 2D: Nucleul se suprapune peste imagine, elementele se înmulțesc, iar suma lor devine noul pixel în imaginea rezultat.}
+    \label{fig:convolutie_2d}
+\end{figure}
+
+\section{Filtre Spațiale și Procesarea Frecvențelor}
+În analiza semnalelor vizuale, filtrele acționează asupra frecvențelor spațiale ale imaginii. Frecvențele joase corespund zonelor cu variații lente de culoare (fundaluri, suprafețe uniforme), în timp ce frecvențele înalte reprezintă schimbările bruște de intensitate (margini, texturi fine, zgomot).
+
+\subsection{Filtrul Trece-Jos: Netezirea Spațială și Funcția Gaussiană}
+Netezirea imaginilor (\textit{smoothing}) are ca scop primar reducerea zgomotului de fond de înaltă frecvență (precum zgomotul termic sau granulația digitală) și suprimarea detaliilor mărunte irelevante. Din perspectiva teoriei semnalelor, un filtru de netezire acționează ca un filtru „trece-jos” (\textit{low-pass filter}).
+
+Modelul standard absolut pentru filtrarea trece-jos izotropă este \textit{Gaussian Blur}. Funcțional, acesta folosește ca nucleu de convoluție eșantioane extrase dintr-o distribuție normală bidimensională. Avantajul major al filtrului Gaussian, în comparație cu un simplu filtru mediu (\textit{Box filter}), constă în forma clopotului său: pixelul central are ponderea maximă în decizia noii valori, influența vecinilor scăzând monoton pe măsură ce distanța radială față de centru crește. Astfel, imaginea este estompată natural, fără a introduce un efect artificial de „blocuri” (\textit{aliasing}).
+
+Ecuația matematică a funcției Gaussiene bidimensionale izotrope, având deviația standard $\sigma$ și valoarea medie plasată în originea $(0,0)$, este descrisă astfel \cite{gonzalez_woods}:
+
+\begin{equation}
+G(x, y) = \frac{1}{2\pi\sigma^2} e^{-\frac{x^2 + y^2}{2\sigma^2}}
+\end{equation}
+
+Termenul fracționar asigură normalizarea volumului sub clopotul Gaussian la valoarea exactă de $1.0$, o condiție \textit{sine-qua-non} pentru conservarea nivelului global de curent continuu (DC) al semnalului, evitând iluminarea sau întunecarea artificială a imaginii post-convoluție.
+
+Pentru a determina mărimea matricii $k \times k$ capabile să capteze o aproximare reprezentativă a clopotului Gaussian discret, se apelează la regula empirică a celor „3-sigma” din statistică. Deoarece $99.7\%$ din energia curbei este distribuită în intervalul $[-3\sigma, 3\sigma]$, dimensiunea ideală a nucleului se calculează utilizând formula:
+
+\begin{equation}
+k = 2 \cdot \lceil 3\sigma \rceil + 1
+\end{equation}
+
+% =========================================================
+% GRAFICE: Clopotul Gauss
+% =========================================================
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:gaussian_bell}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{imagini/gaussian_bell.png}
+    \caption{Reprezentarea grafică 3D a clopotului Gaussian utilizat pentru netezirea izotropă a imaginilor.}
+    \label{fig:gaussian_bell}
+\end{figure}
+
+\subsection{Filtrul Trece-Sus: Detecția Marginilor prin Operatorul Sobel}
+Dacă netezirea diminuează fluctuațiile de frecvență înaltă, obiectivul filtrelor „trece-sus” (\textit{high-pass filters}) este de a evidenția exact aceste caracteristici: marginile, colțurile și micro-detaliile structurale. O margine este definită drept o locație de discontinuitate profundă a suprafeței, în care intensitatea prezintă un salt subit.
+
+Instrumentul matematic canonic pentru evaluarea ratelor de schimbare este derivata. În domeniul continuu, vectorul gradient al imaginii $f(x, y)$ este constituit din derivatele parțiale de ordinul întâi pe cele două axe spațiale \cite{gonzalez_woods}:
+
+\begin{equation}
+\nabla f = \begin{bmatrix} g_x \\ g_y \end{bmatrix} = \begin{bmatrix} \frac{\partial f}{\partial x} \\ \frac{\partial f}{\partial y} \end{bmatrix}
+\end{equation}
+
+Cum imaginea este un grid discret, derivatele continue trebuie aproximate prin intermediul metodei diferențelor finite. Deoarece derivarea simplă amplifică zgomotul exponențial, operatorul Sobel aplică două nuclee de convoluție ortogonale de dimensiune $3 \times 3$, care combină derivarea 1D cu netezirea Gaussiană 1D pe axa perpendiculară. Cele două matrice canonice Sobel sunt:
+
+\begin{equation}
+S_x = \begin{bmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{bmatrix}, \quad
+S_y = \begin{bmatrix} -1 & -2 & -1 \\ 0 & 0 & 0 \\ 1 & 2 & 1 \end{bmatrix}
+\end{equation}
+
+Originile detecției izotrope de margini pot fi urmărite până la Stanford Artificial Intelligence Laboratory (SAIL) în anul 1968, unde Irwin Sobel și Gary Feldman au propus aceste nuclee canonice \cite{sobel1968isotropic}. Impactul lor a fost cimentat prin includerea ca referință majoră în tratatul \textit{Pattern Classification and Scene Analysis} \cite{duda1973pattern}. Nucleul $S_x$ izolează diferențele de intensitate de-a lungul axei orizontale, relevând marginile verticale. Simetric, $S_y$ procesează schimbările axiale verticale, captând discontinuitățile aflate în plan orizontal. Ponderea centrală de valoare 2 a fost aleasă tocmai pentru a conferi o izotropie mai bună decât simplele diferențe, ponderând mai greu pixelii aflați strict pe axa de analiză \cite{sobel1968isotropic}.
+
+\textbf{Alternative Clasice și Optimizări: Prewitt și Scharr}\\
+La scurt timp după descoperirile de la Stanford, cercetătoarea Judith M.S. Prewitt a formalizat un model alternativ (1970), care elimină ponderea preferențială centrală a ecuației Sobel, utilizând un factor constant unitar pentru toți pixelii implicați, transformând funcția într-o medie aritmetică simplă a gradientului \cite{prewitt1970object}. Nucleele Prewitt se prezintă sub forma:
+
+\begin{equation}
+P_x = \begin{bmatrix} -1 & 0 & 1 \\ -1 & 0 & 1 \\ -1 & 0 & 1 \end{bmatrix}, \quad
+P_y = \begin{bmatrix} -1 & -1 & -1 \\ 0 & 0 & 0 \\ 1 & 1 & 1 \end{bmatrix}
+\end{equation}
+
+Evaluările comparative arată că operatorul Prewitt generează imagini cu un grad ușor superior de conectivitate a marginilor în anumite condiții de iluminare \cite{baareh2018performance}.
+
+Totuși, limitarea inerentă a nucleului Sobel (și Prewitt) rezidă în faptul că izotropia lor este doar o aproximare brută, provocând artefacte rotaționale. Pentru a rezolva această problemă, Hanno Scharr, în teza sa de doctorat (2000), a propus formularea designului ca pe o problemă de optimizare numerică neliniară. Rezultatul a fost \textit{Operatorul Scharr}, care folosește ponderi mult mai ascuțite pentru a diminua eroarea unghiulară maximă la un nivel asimptotic:
+
+\begin{equation}
+Scharr_x = \begin{bmatrix} -3 & 0 & 3 \\ -10 & 0 & 10 \\ -3 & 0 & 3 \end{bmatrix}, \quad
+Scharr_y = \begin{bmatrix} -3 & -10 & -3 \\ 0 & 0 & 0 \\ 3 & 10 & 3 \end{bmatrix}
+\end{equation}
+
+Acest operator este recomandat pentru aplicații care necesită precizie matematică extremă asupra tensorului de structură \cite{scharr2000optimal}. Alegerea operatorului Sobel în arhitectura curentă reprezintă un compromis optim între viteză de execuție, atenuarea zgomotului și acuratețea detectării.
+
+În urma convoluției independente, se calculează magnitudinea gradientului (notată $|\nabla f|$), cantitate absolută ce exprimă forța intrinsecă a marginii, recurgând la teorema fundamentală a lui Pitagora:
+
+\begin{equation}
+M(x, y) = \sqrt{g_x^2 + g_y^2}
+\end{equation}
+
+Pentru optimizarea timpului de procesare, aproximarea metrică $L_1$ ($|g_x| + |g_y|$) oferă o reprezentare computațional mai ieftină. Faza vectorului, care dictează direcția gradientului (perpendiculară pe margine), se calculează folosind funcția tangentă inversă:
+
+\begin{equation}
+\theta(x, y) = \arctan\left(\frac{g_y}{g_x}\right)
+\end{equation}
+
+
+Pentru a transpune aceste concepte matematice pur teoretice în instrucțiuni de procesor cu eficiență maximă, aplicarea algoritmului evită iterarea directă cu bucle \texttt{for} în limbajul Python (datorită execuției lente interpretate). În schimb, ne bazăm pe vectorizarea operațiilor oferită de biblioteca \texttt{NumPy} \cite{vanderwalt2011numpy} și pe mecanismele avansate de Cache Blocking și vectorizare SIMD implementate nativ în C/C++ din ecosistemul \texttt{SciPy}, astfel cum a fost documentat pe larg de Virtanen et al. \cite{virtanen2020scipy} și Nunez-Iglesias et al. \cite{nunez2017elegant}. Fragmentul de cod de mai jos demonstrează sintaxa extrem de elegantă și de rapidă prin care se implementează o convoluție 2D pe axa X, utilizând librăria \texttt{scipy.ndimage} peste un tensor multidimensional (array numpy). De asemenea, conform documentației oficiale SciPy \cite{virtanen2020scipy}, utilizarea extensiei prin reflexie (parametrul \texttt{mode='reflect'}) previne introducerea de gradienți falși la extremitățile imaginii, reprezentând o cerință matematică absolută în procesarea de precizie:
+
+Implementarea programatică a acestui concept este ilustrată în fragmentul de cod \ref{lst:data_chunking}.
+
+\begin{lstlisting}[language=Python, caption={Exemplu de implementare a Convoluției Sobel folosind NumPy și SciPy.}, label={lst:sobel_numpy}]
+import numpy as np
+from scipy import ndimage
+
+def apply_sobel_x(image_matrix: np.ndarray) -> np.ndarray:
+    """Aplica nucleul Sobel pe axa orizontala."""
+    sobel_kernel_x = np.array([
+        [-1,  0,  1],
+        [-2,  0,  2],
+        [-1,  0,  1]
+    ], dtype=np.float32)
+    
+    # utilizam implementarea nativa din scipy pentru eficienta
+    filtered_image = ndimage.convolve(image_matrix, sobel_kernel_x, mode='reflect')
+    
+    return filtered_image
+\end{lstlisting}
+
+
+\subsection{Operatorii Neliniari și Prezervarea Discontinuităților}
+În prelucrarea digitală a imaginilor, abordările tradiționale bazate strict pe convoluții gaussiene și operatori de derivare (precum Sobel) prezintă o deficiență inerentă: caracterul lor izotrop provoacă degradarea structurilor de înaltă frecvență spațială. Pentru aplicațiile pretențioase de Computer Vision, necesitatea prezervării discontinuităților semnalului (muchiilor) a condus la dezvoltarea operatorilor avansați.
+
+\textbf{Filtrul Bilateral (Netezirea Neliniară Edge-Preserving):} Filtrul Bilateral este o tehnică de netezire neliniară ce reprezintă o evoluție masivă față de filtrul Gaussian convențional \cite{tomasi1998bilateral}. În loc să calculeze o medie ponderată dependentă exclusiv de distanța geometrică dintre pixeli (nucleul spațial), filtrul bilateral introduce un termen suplimentar de ponderare care măsoară similaritatea fotometrică (nucleul de domeniu sau "range kernel"). 
+
+Matematic, evaluarea intensității pixelului filtrat, $I^{\text{filtered}}(x)$, într-o poziție $x$, considerând o vecinătate locală $\Omega$, se exprimă prin produsul a două funcții Gaussiene \cite{paris2007gentle}:
+\begin{equation}
+I^{\text{filtered}}(x) = \frac{1}{W_p} \sum_{x_i \in \Omega} I(x_i) \cdot G_{\sigma_s}(\|x_i - x\|) \cdot G_{\sigma_r}(|I(x_i) - I(x)|)
+\end{equation}
+
+Unde factorul de normalizare $W_p$ asigură conservarea energiei semnalului (suma ponderilor este unitară):
+\begin{equation}
+W_p = \sum_{x_i \in \Omega} G_{\sigma_s}(\|x_i - x\|) \cdot G_{\sigma_r}(|I(x_i) - I(x)|)
+\end{equation}
+
+În aceste ecuații, $G_{\sigma_s}$ reprezintă kernelul spațial standard, ponderând sever pixelii îndepărtați geometric, iar $G_{\sigma_r}$ este kernelul de domeniu care asignează o pondere infimă pixelilor ce prezintă o diferență majoră de intensitate tonală față de pixelul central $x$. Această formulare matematică garantează că, la intersecția unei muchii ascuțite, pixelii din planul opus al discontinuității nu vor contamina rezultatul, evitându-se fenomenul de "blurring" la granița obiectelor. Dacă parametrul dispersiei de domeniu $\sigma_r$ se apropie de infinit, influența nucleului de intensitate devine o constantă plată, iar filtrul bilateral decade înapoi într-un simplu filtru Gaussian spațial.
+
+\textbf{Filtrele de Ascuțire (Unsharp Masking):} În direcția opusă netezirii acționează operatorii de ascuțire (sharpening), esențiali pentru evidențierea texturilor microscopice mascate de difracția lentilelor. Fundamentul matematic al ascuțirii este "Unsharp Masking" (USM), un proces prin care se sustrage din imaginea originală o variantă "neclară" (unsharp/lowpass) a ei, pentru a izola conținutul de frecvență înaltă, care mai apoi este reintrodus în semnalul original cu o scalare proporțională \cite{polesel2000image}.
+
+Ecuația generală a transformării USM este:
+\begin{equation}
+s(x,y) = i(x,y) + \beta \big( i(x,y) - (i * b)(x,y) \big)
+\end{equation}
+
+unde $i(x,y)$ este matricea imaginii originale, $b(x,y)$ este masca filtrului trece-jos (uzual Gaussian), iar $\beta$ este factorul de amplificare (\textit{gain factor}). Expresia $i(x,y) - (i * b)(x,y)$ constituie strict informația de tip highpass. Complexitatea ascuțirii rezidă în faptul că derivata amplifică masiv zgomotul aleator intrinsec senzorului camerei, ducând la necesitatea dezvoltării metodelor Adaptive Unsharp Masking, unde amplificarea de contrast se desfășoară selectiv.
+
+
+\section{Arhitectura Cloud și Design-ul Sistemelor Distribuite}
+Evoluția capacităților de calcul paralele a demonstrat că izolarea constrângerilor de performanță nu provine strict din ecuațiile matematice, ci din limitele resurselor fizice și ale orchestrării tehnologice. Pentru o aplicație care prelucrează mii de matrici de zeci de megapixeli, aplicând derivate de grad înalt și interpolări spațiale complexe, modelul clasic de implementare nu mai poate garanta servirea solicitărilor în timp real sub sarcină. 
+
+\subsection{Analiza Comparativă: Arhitectură Monolitică vs. Microservicii}
+Istoria ingineriei software s-a consolidat pe tiparul arhitecturilor Monolitice, definite drept ansambluri unificate în care interfața cu utilizatorul, logica de prelucrare, rutarea și stratul de persistență a datelor rezidă în mod inseparabil în același spațiu logic de stocare, fiind împachetate într-un singur executabil de proces. Abordarea industriei s-a reorientat treptat spre Microservicii, o arhitectură distribuită orientată pe servicii care promovează scindarea funcționalității monolitului într-o multitudine de procese granulare, complet decuplate și autonome, ce expun o interfață API curată pentru comunicarea inter-procese.
+
+Într-un scenariu controlat – pe un singur server hardware nesaturat – aplicația monolitică depășește invariabil în eficiență versiunea fragmentată în microservicii \cite{microservices_vs_monolith}. Această superioritate se datorează absenței fenomenului de cost suplimentar de rețea (\textit{network overhead}). Comunicația dintre sub-module se execută atomic prin rutine și funcții încărcate în aceeași memorie locală (\textit{in-memory invocation}). În schimb, un microserviciu plătește costul penalizator de timp rezultat din conversia datelor în protocoale JSON sau Protobuf, pachetizarea pe stack-ul TCP/IP intern și de-serializarea pachetului la destinație.
+
+\textbf{Avantajul Principal: Scalarea Personalizată (\textit{Tailored Scaling})}\\
+Deși penalizată punctual de latența din rețea pe noduri slabe, abordarea prin microservicii devine singurul mecanism pragmatic odată ce sarcinile depășesc capacitatea unui procesor unic. Principala capabilitate ce avantajează mediul Cloud este \textit{Tailored Scaling}. Dacă fluxul unei platforme vizuale recepționează zeci de mii de solicitări pentru aplicarea unor filtre de convoluție, într-un monolit, supra-utilizarea procesorului forțează duplicarea întregii aplicații. Într-un sistem microservicii corect proiectat, echipa de inginerie va scala doar instanțele cu rol de computație vizuală, denumite noduri de lucru (\textit{Worker Nodes}), păstrând neatins restul infrastructurii de navigare.
+
+% =========================================================
+% GRAFICE: Arhitecturi (Monolit vs Microservicii)
+% =========================================================
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.5cm,
+        box/.style={rectangle, draw, rounded corners, minimum width=3cm, minimum height=0.8cm, align=center},
+        monolith/.style={rectangle, draw, thick, fill=blue!5, minimum width=3.8cm, minimum height=4.5cm, align=center},
+        micro/.style={rectangle, draw, thick, fill=green!5, minimum width=2.5cm, minimum height=1cm, align=center},
+        db/.style={cylinder, draw, shape border rotate=90, aspect=0.25, minimum height=1.5cm, minimum width=1.5cm, align=center, fill=gray!10},
+        arrow/.style={->, thick, >=stealth}
+    ]
+    
+    % Panel 1: Monolithic
+    \node[monolith] (mono_app) {};
+    \node[box, fill=white, yshift=1.4cm] at (mono_app.center) {Interfață (UI)};
+    \node[box, fill=white, yshift=0cm] at (mono_app.center) {Logică de Afaceri};
+    \node[box, fill=white, yshift=-1.4cm] at (mono_app.center) {Acces Date};
+    
+    \node[db, below=1cm of mono_app] (mono_db) {Bază de \\ Date};
+    \draw[arrow] (mono_app) -- (mono_db);
+    
+    \node[above=0.2cm of mono_app, font=\bfseries] {Arhitectură Monolitică};
+    
+    % Panel 2: Microservices
+    \node[box, fill=orange!10, right=5cm of mono_app, yshift=1.4cm] (api) {API Gateway};
+    
+    \node[micro, below left=1.2cm and -0.8cm of api] (ms1) {Serviciu \\ A};
+    \node[micro, below=1.2cm of api] (ms2) {Serviciu \\ B};
+    \node[micro, below right=1.2cm and -0.8cm of api] (ms3) {Serviciu \\ C};
+    
+    \draw[arrow] (api) -- (ms1);
+    \draw[arrow] (api) -- (ms2);
+    \draw[arrow] (api) -- (ms3);
+    
+    \node[db, below=0.8cm of ms1, scale=0.8, minimum width=1.5cm, minimum height=1.5cm] (db1) {DB};
+    \node[db, below=0.8cm of ms2, scale=0.8, minimum width=1.5cm, minimum height=1.5cm] (db2) {DB};
+    \node[db, below=0.8cm of ms3, scale=0.8, minimum width=1.5cm, minimum height=1.5cm] (db3) {DB};
+    
+    \draw[arrow] (ms1) -- (db1);
+    \draw[arrow] (ms2) -- (db2);
+    \draw[arrow] (ms3) -- (db3);
+    
+    \node[above=0.2cm of api, yshift=0.4cm, font=\bfseries] {Arhitectură Microservicii};
+    
+    \end{tikzpicture}
+    \caption{Comparație schematică între o aplicație monolitică (stânga) și o rețea distribuită de microservicii (dreapta).}
+    \label{fig:arch_compare}
+\end{figure}
+
+\section{Calcul Paralel și Metricile de Performanță}
+Migrarea algoritmilor pretențioși la scară largă se supune fundamentelor riguroase ale teoriei sistemelor paralele. Pentru a evalua progresia arhitecturilor multi-core distribuite cu sarcini mari în comparație cu limitările evidente, știința de calcul paralel formalizează un număr de indici metrici preciși.
+
+\subsection{Accelerația (Speedup) și Eficiența (Efficiency)}
+Parametrii fundamentali universali consacrați pentru evaluarea rezultatului empiric asupra vitezei paralele sunt \textit{Speedup} și \textit{Efficiency} \cite{amdahl1967validity}.
+
+\textbf{Accelerația Sistemului ($S$):} Măsoară capacitatea reală a unui sistem paralel de a livra performanțe exponențiale odată cu introducerea resurselor adiționale. Formula derivă dintr-un simplu raport statistic dintre intervalul temporal total folosit la procesarea secvențială nativă pe o mașină unică ($T_1$) față de același volum de date executat simultan cu $N$ nuclee paralele ($T_N$):
+\begin{equation}
+S = \frac{T_1}{T_N}
+\end{equation}
+
+\textbf{Eficiența Algoritmică ($E$):} Măsoară randamentul de operare tehnică a puterii adiționale conectate. Prin definiție logică, se prezintă ca procent al forței \textit{Speedup} împărțită la numărul de instanțe folosite în rețea:
+\begin{equation}
+E = \frac{S}{N} = \frac{T_1}{N \cdot T_N}
+\end{equation}
+
+O eficiență a sistemului evaluată teoretic cu pragul maxim $E = 1$ indică atingerea idealului matematic perfect (scalare liniară pură). În realitate, pe măsură ce resursa brută de nuclee $N$ crește exponențial, coeficientul global $E$ decade inevitabil vertiginos.
+
+\subsection{Legea lui Amdahl și Latența Comunicațiilor}
+Stabilită teoretic în 1967 de Gene Amdahl, legea eponimă expune granițele supreme ale eficienței paralele \cite{amdahl1967validity}. Matematic argumentat, modelul statuează că accelerarea finală agregată a prelucrării distribuite nu este limitată structural de potențialul zonei de cod asincrone (care absoarbe scalarea), ci de porțiunea minoritară, indivizibilă a bazei de program, care rulează exclusiv secvențial.
+
+Dacă notăm cu parametrul proporțional $P$ porțiunea din algoritm perfect paralelizabilă și cu $1-P$ porțiunea strict secvențială (de ex: alocarea memoriei, blocaje globale), timpul $T_N$ se poate scrie în funcție de $T_1$:
+\begin{equation}
+T_N = T_1 \left( (1-P) + \frac{P}{N} \right)
+\end{equation}
+
+Substituind în ecuația \textit{Speedup}-ului, obținem formularea clasică a Legii lui Amdahl:
+\begin{equation}
+S(N) = \frac{1}{(1-P) + \frac{P}{N}}
+\end{equation}
+
+Deducția fundamentală care derivă ca o corolară asimptotică din matematică avertizează asupra realității economice Cloud. Presupunând achiziția de hardware virtual asimptotic infinit pentru execuție paralelizată ($\lim_{N \to \infty}$), termenul $\frac{P}{N}$ devine neglijabil, plafonând accelerația teoretică maximă absolută:
+\begin{equation}
+S_{\text{max}} = \lim_{N \to \infty} S(N) = \frac{1}{1-P}
+\end{equation}
+
+În practică, legea teoretică trebuie actualizată obligatoriu cu termenul suplimentar ce adună cumulativ toate costurile specifice transmisiilor (costul suplimentar al comunicației inter-proces, \textit{Inter-Process Communication Overhead}) pe rețeaua internă (TCP/IP) \cite{kleinrock1992parallel}. Această componentă $O(N)$ reduce masiv performanța sistemelor distribuite neoptimizate, scăzând adesea eficiența sistemului distribuit sub pragul unui procesor singular clasic dacă pachetele de mesaje sunt ineficiente.
+
+\subsection{Legea lui Gustafson (Scaled Speedup)}
+Legea lui Gustafson a corectat pesimismul structural al modelului Amdahl reevaluând modul real în care sunt implementate supercomputerele moderne: pe măsură ce dispunem de mai multă capacitate de calcul, nu accelerăm executarea unui grid mic, ci menținem constrângerile de timp, mărind vast dimensiunea problemei (conceptul de \textit{Scaled Speedup} sau \textit{Weak Scaling}) \cite{gustafson1988reevaluating}.
+
+Prin acest model, menținând $s$ ca fracțiunea serială de timp și $p$ ca fracțiunea paralelă pentru dimensiunea scalată a noilor date introduse, ecuația de accelerație este reformulată astfel:
+\begin{equation}
+S_{\text{scaled}}(N) = s + p \cdot N
+\end{equation}
+
+Spre deosebire de Legea lui Amdahl, ecuația lui Gustafson demonstrează că accelerația poate crește liniar spre infinit fără o asimptotă teoretică plafonată \cite{woo2008extending}. Această reevaluare conceptuală transformă eficiența scalării distribuite dintr-o problemă presupus irealizabilă într-una perfect adaptată mediilor \textit{Cloud Native}, care orchestrează volume imense de date în platforme precum Kubernetes sau containere Docker, justificând investițiile hardware la nivel de cluster.
+
+% =========================================================
+% GRAFICE: Legea lui Amdahl
+% =========================================================
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:amdahl_law}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagini/amdahl_law.png}
+    \caption{Reprezentarea grafică a Legii lui Amdahl: limita teoretică a accelerației ($Speedup$) în funcție de porțiunea paralelizabilă $P$ a sistemului.}
+    \label{fig:amdahl_law}
+\end{figure}
+
+\subsection{Constatarea Asimptotei Fizicii Pure: The Memory Wall}
+Deși teorematic Legea lui Gustafson demonstrează un potențial de extindere optim pe distribuția Cloud, ingineria hardware de la bază impune un obstacol absolut, denumit teoretic \textit{The Memory Wall}. Formulat analitic de William A. Wulf și Sally A. McKee în 1995 în jurnalul ACM SIGARCH, conceptul detaliază prăpastia exponențială crescândă dintre arhitecturi \cite{wulf1995hitting}. În timp ce procesoarele câștigau istoric procente majore de performanță asimptotică de aproximativ 75\% anual (conform legii lui Moore), lățimea de bandă a controlerelor memoriei DRAM avansa static sub cota de 7\% anual \cite{mckinney2011pandas}. 
+
+Proiecția directă a demonstrat implacabil că mașinăriile gigantice Cloud vor sfârși stând inerte, pierdute iremediabil într-o stare pasivă, așteptând rezolvarea transferului datelor prin latența I/O. Această prăpastie transformă toți algoritmii computaționali masivi (inclusiv procesarea paralelă de imagini) din \textit{CPU-Bound} în algoritmi exclusiv saturați de lățimea de bandă, cunoscuți ca \textit{Memory-Bound Algorithms} \cite{wulf1995hitting}. Acesta este motivul arhitectural fundamental pentru care lucrarea de față externalizează convoluția spre vectorizări \textit{C-Contiguous} cu manipulare la nivel intim \textit{Cache L1} (\texttt{NumPy}), iar comunicațiile de cluster pe \textit{POSIX Shared Memory}, ocolind plafonarea de transfer a memoriei principale.
+
+\section{Limitări Arhitecturale în Ecosistemul Python}
+Ecosistemul tehnic sub care modulele de asistență ale platformei (API, Worker, Broker) rulează se bazează nativ pe implementarea standard CPython. Deși limbajul oferă un ecosistem științific inegalabil, acesta adoptă convenții interne stricte de gestiune a memoriei, care impactează sever proiectarea fluxului asincron pe multiple nuclee \cite{python_gil_multiprocessing}.
+
+\subsection{Conceptul Global Interpreter Lock (GIL)}
+Diferența de bază care distinge motorul clasic CPython de majoritatea limbajelor compilate tradițional constă în prezența mecanismului denumit \textit{Global Interpreter Lock} (abreviat GIL). Matematic și logic, GIL-ul reprezintă un blocator general (\textit{Global Mutex}) care reglementează execuția instrucțiunilor \textit{bytecode}, permițând unui singur fir de execuție din sistemul de operare (\textit{OS Thread}) să ruleze instrucțiuni Python la un moment dat.
+
+Motivul integrării de bază a acestui concept restrictiv izvorăște direct din filozofia managementului memoriei: \textit{Reference Counting}. În eventualitatea excluderii unui lacăt universal izolat, scenariul periculos declanșat atunci când două fire diferite ar încerca simultan modificarea unui contor de referință pentru aceeași variabilă în memorie ar provoca un dezastru arhitectural (\textit{Race Condition}), corupând ireversibil memoria alocată dinamic.
+
+\subsection{Paradoxul OS-GIL și Saturation Cliffs}
+Impactul practic indus de arhitectura asimetrică poartă un cost teoretic și operațional sever. În momentul inițierii zecilor de fire asincrone (\textit{Threads}) cu misiunea de a prelucra algoritmi \textit{CPU-bound} (precum filtrele vizuale matriceale), aplicația atinge un plafon degradant cunoscut sub formularea teoretică de \textit{GIL Contention} (competiția generalizată pe deținerea monopolului blocului intern GIL).
+
+Fenomenul teoretic degenerativ se profilează sub un model formal denumit Paradoxul Sistemului de Operare (\textit{OS-GIL Paradox}). Conectând o instanță hardware pe 16 fire de execuție, \textit{kernel-ul} intern al sistemului de operare trezește temporal firele (\textit{wake up}) pe baza disponibilității CPU. Cu toate acestea, în momentul demarajului operațiunilor de procesare paralelă, firele descoperă instantaneu blocajul impus de GIL, fiind nevoite să reintre în așteptare (\textit{sleep}).
+
+Efectuând acest act de \textit{"wake-fail-sleep"} de sute de mii de ori pe secundă (costul suplimentar al schimbării de context, \textit{Context Switching Overhead}), performanța totală se prăbușește drastic. Conform studiilor recente din domeniul evaluării sistemelor distribuite la scară largă, supra-saturarea cu fire de execuție cauzată de GIL duce la un fenomen letal de performanță denumit \textit{Saturation Cliffs} \cite{gil_saturation_cliffs}. Cercetările confirmă că depășirea pragului de echilibru duce la o prăbușire logaritmică a accelerației, în loc de o plafonare asimptotică. 
+
+Acest fundament demonstrează irefutabil de ce delegarea operațiunilor intensive vizuale necesită migrarea completă dincolo de \textit{multithreading}-ul clasic și justifică arhitectura adoptată în această teză: distribuirea sarcinilor prin sisteme externe de gestiune a cozilor (\textit{Message Brokers} precum Redis) către procese complet izolate din memorie (containere de execuție tip Celery) \cite{celery_redis_arch}.
+\chapter{Arhitectura de Ansamblu a Sistemului}
+Pentru o platformă vastă de prelucrare a imaginilor, limitările fizice și matematice detaliate anterior justifică direct necesitatea dezmembrării aplicației într-un ecosistem autonom de componente distribuite prin microservicii orientate pe evenimente. Acest capitol analizează pilonii arhitecturali care permit decuplarea calculelor masive și asigură scalabilitatea elastică a sistemului. Implementarea efectivă și codul sursă esențial al acestor microservicii sunt prezentate detaliat în \textbf{Anexa 1}.
+
+O decuplare eficientă a sistemelor a impus adoptarea unei suite de tehnologii dedicate, ale căror roluri arhitecturale majore sunt evidențiate în Tabelul \ref{tab:tech_stack}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|p{3.5cm}|p{6.5cm}|}
+\hline
+\textbf{Componentă} & \textbf{Tehnologie / Versiune} & \textbf{Rol Arhitectural} \\
+\hline
+Interfață Web & React 18 / Vite & SPA ultra-rapid cu reactivitate de \textit{dashboard} pentru vizualizarea operațiunilor complexe asincrone în timp real. \\
+\hline
+Server Central & FastAPI 0.110 & API Gateway asincron bazat pe \textit{Starlette}. Tratează nativ concurența I/O web (WebSocket-uri și Request-uri masive). \\
+\hline
+Mesagerie IPC & Redis 7.2.4 & \textit{In-Memory Message Broker} extrem de performant, asigură tunelarea instantanee a pachetelor de memorie volatilă între FastAPI și nodurile de lucru. \\
+\hline
+Motor Procesare & Celery 5.3 & Manager distribuit maturat, responsabil cu delegarea cozilor de lucru (Task Queues) spre clusterul de execuție, monitorizând sănătatea worker-ilor. \\
+\hline
+Procesare Date & NumPy / SciPy & Nucleu matematic implementat fundamental în C/C++, expus în Python, care eliberează paralelizarea vectorială a matricelor de imagini. \\
+\hline
+\end{tabular}
+\caption{Stiva Tehnologică (\textit{Tech Stack}) utilizată pentru dezvoltarea ecosistemului asincron de înaltă performanță.}
+\label{tab:tech_stack}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={font=\sffamily\small},
+    service/.style={rectangle, draw, rounded corners, fill=blue!10, text width=3.5cm, align=center, minimum height=1.5cm, thick},
+    db/.style={cylinder, draw, shape border rotate=90, aspect=0.25, fill=orange!10, text width=2.8cm, align=center, minimum height=1.5cm, thick},
+    client/.style={rectangle, draw, rounded corners, fill=green!10, text width=2.8cm, align=center, minimum height=1.5cm, thick},
+    arrow/.style={->, thick, >=stealth}
+]
+
+% Nodes
+\node[service] (fastapi) {FastAPI \\ (API Gateway)};
+\node[client, left=2.5cm of fastapi] (react) {React SPA \\ (Frontend Client)};
+\node[service, right=2.5cm of fastapi] (celery) {Celery Workers \\ (Image Processing)};
+
+\node[db, above=1cm of $(fastapi)!0.5!(celery)$] (redis_broker) {Redis \\ (Message Broker)};
+\node[db, below=1cm of $(fastapi)!0.5!(celery)$] (redis_backend) {Redis \\ (Result Backend)};
+
+% Connections
+\draw[<->, thick, >=stealth] (react) -- node[above] {HTTP/WS} node[below] {JSON} (fastapi);
+
+\draw[arrow] (fastapi.north) |- node[above left] {Publish Task} (redis_broker.west);
+\draw[arrow] (redis_broker.east) -| node[above right] {Consume Task} (celery.north);
+
+\draw[arrow] (celery.south) |- node[below right] {Store Result} (redis_backend.east);
+\draw[arrow] (redis_backend.west) -| node[below left] {Poll / Await} (fastapi.south);
+
+% Boundaries
+\node[draw=gray, dashed, thick, inner sep=0.5cm, fit=(fastapi) (redis_broker) (redis_backend) (celery)] (boundary) {};
+\node[above=0.1cm, text=gray!80!black] at (boundary.north) {\textbf{Docker Swarm / Container Network}};
+
+\end{tikzpicture}
+\caption{Schema Bloc a Arhitecturii Distribuite: Fluxul sarcinilor asincrone de la client spre cluster-ul de procesare.}
+\label{fig:cloud_architecture}
+\end{figure}
+
+\section{Trecerea de la Monolit la Microservicii}
+Arhitectura Monolitică, definită prin combinarea logicii clientului, rutinelor de bază de date și procesării vizuale grele într-un singur container, atinge rapid un blocaj absolut de scalare verticală. Analizele de specialitate validează avantajul teoretic al aplicației monolitice clasice în privința timpului de execuție la o sarcină singulară, superioritatea fiind obținută tocmai datorită inexistenței penalizărilor provenite din costurile suplimentare (\textit{overhead}-urile) transferurilor de protocol inter-servicii \cite{microservices_vs_monolith}.
+
+Cu toate acestea, când concurența web (\textit{High-Load}) expune platforma la cereri masive asincrone care consumă memorie uriașă și resurse I/O secvențiale, trecerea la Microservicii devine obligatorie. Arhitectura microserviciilor excelează prin conceptul de \textit{Scalare Agilă Personalizată (Tailored Scaling)}. O componentă responsabilă strict pe decodarea pachetelor HTTP (\textit{Frontend/Gateway}) poate fi multiplicată orizontal cu doar $X$ factori pentru a absorbi traficul web global, în timp ce instanțele care implementează convoluții vizuale extrem de greoaie pot fi replicate de 10 ori mai mult, dirijând investițiile hardware doar pe stratul afectat. 
+
+\section{Ecosistemul ASGI / FastAPI comparativ cu WSGI}
+Dezvoltarea interfeței API moderne necesită o renunțare drastică la framework-urile sincronizate pe conceptul \textit{Web Server Gateway Interface (WSGI)} precum Django sau versiunile clasice Flask. Arhitecturile vechi dedicau exclusiv un fir de execuție (\textit{thread}) global per fiecare cerere (\textit{request}) HTTP sosit de la client. Astfel, atunci când un client solicita o prelucrare vizuală de durată, firul respectiv bloca iremediabil resursele de memorie, rămânând complet inactiv pe o operațiune de tip I/O blocantă.
+
+Inovația ecosistemului curent folosește capabilitățile \textit{Asynchronous Server Gateway Interface (ASGI)}, implementate prin framework-ul FastAPI, o tranziție esențială documentată de Tragura (2022) \cite{tragura2022building} pentru construirea microserviciilor de înaltă performanță. Așa cum descriu și Gorelick et al. \cite{gorelick2025high}, FastAPI utilizează direct librăria sa fundamentală \textit{Starlette}, propulsată nativ de bucla globală asincronă (\textit{Event Loop} din pachetul \textit{asyncio}), capabilă să rezolve intermitențe prin comanda I/O non-blocking \textit{await}. 
+
+În mod esențial, FastAPI preia o cerere de prelucrare (\textit{request}), lansează sarcina pe o coadă de mesaje, iar în ciclul ei inert I/O, eliberează temporar firul către bucla de evenimente (\textit{event loop}), având potențialul de a deservi sute de solicitări paralele prin multiplexare cu același nucleu fizic CPU unic. De asemenea, intersecția profundă cu ecosistemul \textit{Pydantic} oferă validarea structurală automată a obiectelor de date din corpurile cererilor HTTP la viteze masive \cite{pydantic_docs}.
+
+\section{Gestionarea Sarcinilor Asincrone: Celery și Redis}
+Pentru decuplarea operațiilor complet lente care consumă strict CPU și penalizează funcția HTTP FastAPI, logica aplicației folosește modelul \textit{Distributed Task Queue} dirijat prin suita matură Celery \cite{celery_docs}. Aici intervine sistemul de tip \textit{Pub/Sub} susținut de un Message Broker ultra-performant în memoria RAM, precum Redis, a cărui latență insesizabilă în operațiunile de citire-scriere reprezintă baza scalării orizontale, concept detaliat riguros de Carlson în \textit{Redis in Action} \cite{carlson2013redis}.
+
+Broker-ul are rol de conductă de mesaje transportoare (\textit{transport layer}): preia sarcina serializată JSON cu metadate de la FastAPI, și utilizează liste pentru o gestiune a cozilor perfect ordonată. Același cluster Redis este extrem de abil în valența duală tehnică, rulând simultan și sub rolul logic distinct de \textit{Result Backend}. El stochează sub formă de dicționare asincrone (\textit{KV Store}) starea procesului greu (e.g., \texttt{PENDING}, \texttt{SUCCESS}), pe baza parametrului Time-To-Live (TTL).
+
+% =========================================================
+% GRAFICE: UI FLOWER (Brokerage Dashboard)
+% =========================================================
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:ui_flower}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagini/ui_flower.png}
+    \caption{Panoul de monitorizare a rețelei de noduri (Flower Dashboard). Se observă logarea sarcinilor concurente de filtrare vizuală (\texttt{tasks.process\_image\_task}), expunând detaliat ciclul de viață asincron (stările \texttt{STARTED} și \texttt{SUCCESS}), procesul executant (\textit{worker}) și timpul net de procesare.}
+    \label{fig:ui_flower}
+\end{figure}
+
+\subsection{Izolarea Proceselor și Bypass-ul GIL (Fork vs. Spawn)}
+Pentru a asigura paralelismul real și eludarea limitărilor catastrofale impuse de GIL detaliate anterior, motorul Celery produce un pool de "workers". Aceștia reprezintă procese noi complet delimitate OS, ocolind blocajul firelor de execuție, însă introduc un nou blocaj major: comunicația inter-procesuală (IPC). 
+
+\textbf{Costul Suplimentar al Serializării (\textit{Pickling Overhead}):}\\
+Distribuirea matricelor vizuale de la procesul principal (FastAPI) la procesele secundare (Celery Workers) impune transferuri masive de memorie. Tradițional, transferul unui obiect printr-o coadă (Queue) necesită trecerea matricei printr-un motor de deconstrucție și serializare denumit \textit{pickle}. Fenomenul de cost suplimentar la serializare (\textit{Pickling Overhead}) este adesea paralizant pentru imaginile \texttt{NumPy}: un vector uriaș este copiat fizic în memorie ca un set complex de \textit{byte-arrays}, iar la recepție, procesul \textit{unpickle} forțează o reconstruire de la zero, dublând scrierile RAM și distrugând lățimea de bandă a memoriei sistemului \cite{pep0574}.
+
+\textbf{Memoria Partajată și Zero-Copy (PEP 574):}\\
+Pentru a soluționa această paralizie arhitecturală, ecosistemul Python a integrat standardul PEP 574 (\textit{Pickle Protocol 5 with out-of-band data}) și modulul \texttt{multiprocessing.shared\_memory} \cite{pep0574}. Construit pe infrastructura nucleului de operare Linux cu segmentarea \texttt{mmap()} (\textit{POSIX shared memory}), acest mecanism asignează o zonă comună de bloc RAM absolut neutră procesual. Procesul principal (\textit{master}) incrustează matricea \texttt{uint8} o singură dată acolo, iar agentul de execuție (\textit{worker-ul Celery}) instanțiază un pointer logic direct spre acea locație universală. Astfel, costul duplicării este pulverizat, atingând asimptotica \textit{Zero-Copy}, un principiu arhitectural fundamental demonstrat de platformele uriașe de prelucrare a datelor asincrone din Cloud, precum ecosistemul \textit{Apache Arrow} \cite{moritz2018ray}.
+
+O comparație structurată a tehnicilor de serializare clasică (Pickle) versus memoria partajată (POSIX mmap) este prezentată în Tabelul \ref{tab:memory_posix_pickle}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|>{\bfseries}p{4cm}|p{5cm}|p{5cm}|}
+\hline
+\rowcolor{gray!20}
+\textbf{Metrică Performanță} & \textbf{Serializare Clasică (Pickle)} & \textbf{Memorie Partajată (POSIX mmap)} \\
+\hline
+\textbf{Consum RAM (100MB)} & $\sim$200MB (Duplicare fizică între procesul principal și cel de lucru, \textit{Master + Worker}) & $\sim$100MB (Zero-Copy, Referință comună) \\
+\hline
+\textbf{Timp Transfer} & $\mathcal{O}(N)$ Liniar cu dimensiunea imaginii & $\mathcal{O}(1)$ Instantaneu (doar pointer) \\
+\hline
+\textbf{Stabilitate L1 Cache} & Poluare severă a cache-ului CPU & Menținere curată a cache-ului \\
+\hline
+\end{tabular}
+\caption{Analiza comparativă a transferului de memorie în execuția asincronă.}
+\label{tab:memory_posix_pickle}
+\end{table}
+Un detaliu arhitectural adesea fatal la crearea microserviciilor de execuție (\textit{workers}) pe distribuții Linux nativ o reprezintă tehnologia din spatele metodei de clonare procesuală a Python. Apelul generic istoric pe platforme POSIX este funcția \texttt{fork()} \cite{polars_fork}. Eroarea fatală rezidă în faptul că un proces copil preia lacătele de sincronizare (\textit{locks}) copiate blocant din memoria părintelui, dar nu reproduce și firele de asistență capabile să le elibereze, condamnând logic fluxul de execuție la prăbușire pasivă permanentă (\textit{Deadlock general}). 
+
+Soluția arhitecturală critică implementată în prezenta lucrare a impus instanțierea de worker printr-o tranziție exclusivă către metoda \texttt{spawn()} \cite{python_spawn}. Conform cercetărilor realizate de Baumann et al. \cite{baumann2019fork}, apelul tradițional \texttt{fork()} reprezintă o vulnerabilitate structurală periculoasă ce generează fenomene de \textit{deadlock} prin copierea asimetrică a lacătelor (locks) blocate în memoria virtuală. Abordarea \texttt{spawn} forțează inițierea instanței de cod curată global (\textit{mediu de execuție inițial}), izolând complet memoria instabilă a procesului părinte și evitând paralizarea clusterelor. Configurația se aplică direct la nivelul punctului de intrare al aplicației:
+
+\begin{lstlisting}[language=Python, caption={Configurarea modului asincron de startare a proceselor OS (Multiprocessing) pentru scalabilitate extremă.}, label={lst:spawn_config}]
+import multiprocessing as mp
+
+if __name__ == "__main__":
+    # fortam metoda spawn pentru a evita blocajele de memorie
+    try:
+        mp.set_start_method('spawn', force=True)
+    except RuntimeError:
+        pass # trecem mai departe daca a fost deja setata
+\end{lstlisting}
+
+\section{Containerizarea cu Docker: Izolare și Orchestrare}
+O arhitectură descentralizată necesită invariabil soluționarea conflictelor masive a dependențelor de mediu. Standardul industrial pentru implementarea modernă presupune containerizarea platformei complet prin Docker, tehnologie care partajează nucleul direct din Host OS cu restul containelor izolate logic.
+
+Performanța și succesul orchestrării se bazează pe funcții asimilate profund direct din interiorul kernel-ului Linux:
+\begin{itemize}
+    \item \textbf{Cgroups (Control Groups):} Funcție dedicată monitorizării, limitării și izolării hardware granulare, asigurând platformei garanția abstractă că instanța de Redis sau microserviciul Worker va folosi doar plafonul exact RAM alocat, imposibilitând acapararea totală a sistemului.
+    \item \textbf{Namespaces:} Mecanism esențial care izolează structurile globale (procesele PID, rutele rețelelor interne virtuale de TCP NET). Fiecare mediu logic din sistem preia impresia total izolat-exclusivă de pseudo-mașină dedicată fără costul suplimentar (\textit{overhead}-ul) uriaș necesar Hypervizorului VM standardizat clasic.
+\end{itemize}
+
+\section{Integrarea Frontend-ului: Gestiunea Stării Asincrone (React)}
+Cuprinderea unei platforme cu performanțe remarcabile bazate pe cozi distribuite solicită o reproiectare drastică a modului nativ fundamental în care stratul de prezentare SPA (\textit{Single-Page Application} construit sub React) comunică asincron spre server (\textit{backend}) \cite{react_docs}.
+
+Spre deosebire de monoliturile tradiționale sincrone de cerere-răspuns, aplicația distribuită pe Celery API răspunde instant doar cu un deținător (identifier GUID) denumit abstract \texttt{task\_id}. Astfel, clientul de interfață (\textit{frontend}) React preia acel ID izolat salvând starea primitivă într-un hook general tip \texttt{useState} de așteptare, implementând decizii critice asincrone:
+
+\textbf{Metodologia de Polling (Long / Short Polling via HTTP):} Reprezintă o abordare standardizată în care efectul din UI al lui React creează un proces repetitiv temporal (de ex. via \texttt{setInterval}) care inițiază o nouă cerere (\textit{request}) constant direct la instanța backend FastAPI pentru a verifica statusul sarcinii. Deși este extrem de ușor și sigur de codificat curat pe arhitecturi \textit{state-less}, risipa de lățime de bandă din deschiderea exponențială repetată pe costul suplimentar de inițializare (\textit{TCP handshake overhead}) penalizează grav capacitatea de extindere a rețelei.
+
+\textbf{Declinul HTTP/1.1 și Modelul de Transfer:}\\
+Arhitectura clasică HTTP/1.1 folosește un set unidirecțional de tip \textit{request-response}. Datorită naturii secvențiale, aceasta introduce prăbușirea conexiunilor la trafic intens (fenomenul de \textit{Head-of-Line Blocking}). Monitorizarea proceselor asincrone din \textit{Celery} prin \textit{Short Polling} forțează o reconstrucție exponențială ineficientă a handshake-urilor TCP, epuizând scalabilitatea rețelei \cite{rfc9113}. O tranziție superioară este utilizarea HTTP/2 (RFC 7540) care a introdus multiplexarea binară peste un singur canal TCP global \cite{rfc7540}, dar nici acesta nu excelează la fluxuri asimetrice bidirecționale continue.
+
+\textbf{Arhitectura Full-Duplex prin WebSockets (RFC 6455):}\\
+Instrumentul de decuplaj suprem pe care un arhitect backend îl implementează rămâne standardul IETF RFC 6455 (WebSocket) \cite{rfc6455}. Inițiat printr-o solicitare specială de \textit{Upgrade} a pachetului HTTP primar, standardul convertește canalul și îl menține ca un tunel binar persistent, capabil de rutare asincronă \textit{Full-Duplex}. Ambele părți pot emite mesaje de control fără a atașa antete masive (reducând costul suplimentar (\textit{overhead}-ul) per mesaj la sub 2-10 octeți suplimentari). Modelul asincron din Python ASGI (Starlette) absoarbe acest trafic, mutând responsabilitatea de notificare către \textit{event-loop}-ul serverului. Imediat ce lucrătorul (\textit{worker}-ul) notifică succesul în mediul de stocare (\textit{Result Backend}), serverul emite nativ instantaneu mesajul grafic, asigurând o reactivitate impecabilă în interfața grafică utilizatorului \cite{rfc6455}. Modelul curent poate fi chiar extins conform RFC 8441 (\textit{Bootstrapping WebSockets with HTTP/2}) pentru a îngloba tunelul direct în canalul multiplexat \cite{rfc8441}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=2cm,
+    actor/.style={rectangle, draw, rounded corners, fill=green!10, minimum height=1cm, minimum width=2.5cm, align=center, thick},
+    gateway/.style={rectangle, draw, fill=blue!10, minimum height=1cm, minimum width=2.5cm, align=center, thick},
+    worker/.style={rectangle, draw, fill=orange!10, minimum height=1cm, minimum width=2.5cm, align=center, thick},
+    message/.style={->, thick, >=stealth}
+]
+
+% Actors
+\node[actor] (client) {Client (React)};
+\node[gateway, right=3.5cm of client] (api) {FastAPI};
+\node[worker, right=3.5cm of api] (celery) {Celery Worker};
+
+% Lifelines
+\draw[dashed, thick] (client.south) -- +(0,-5.5) coordinate (client_end);
+\draw[dashed, thick] (api.south) -- +(0,-5.5) coordinate (api_end);
+\draw[dashed, thick] (celery.south) -- +(0,-5.5) coordinate (celery_end);
+
+% Messages
+\draw[message] ([yshift=-1cm]client.south) -- node[above, font=\footnotesize] {1. HTTP POST (Image)} ([yshift=-1cm]api.south);
+\draw[message] ([yshift=-1.5cm]api.south) -- node[above, font=\footnotesize] {2. Publish Task} ([yshift=-1.5cm]celery.south);
+\draw[message, <-] ([yshift=-2cm]client.south) -- node[above, font=\footnotesize] {3. HTTP 202 (Task ID)} ([yshift=-2cm]api.south);
+
+\draw[message] ([yshift=-2.8cm]client.south) -- node[above, font=\footnotesize] {4. Upgrade to WebSocket} ([yshift=-2.8cm]api.south);
+\draw[<->, thick, dashed] ([yshift=-3.3cm]client.south) -- node[above, font=\footnotesize] {WSS Connection Established} ([yshift=-3.3cm]api.south);
+
+\draw[message] ([yshift=-4.5cm]celery.south) -- node[above, font=\footnotesize] {5. Task Success (Redis)} ([yshift=-4.5cm]api.south);
+\draw[message] ([yshift=-5cm]api.south) -- node[above, font=\footnotesize] {6. WSS Push Notification} ([yshift=-5cm]client.south);
+
+\end{tikzpicture}
+\caption{Diagrama de Secvență ilustrând coregrafia asincronă între Client, API și Coada de prelucrare, finalizată printr-o notificare push de tip WebSocket.}
+\label{fig:sequence_diagram}
+\end{figure}
+
+O comparație structurată a impactului generat de abordările asincrone (Short-Polling vs WebSockets) este prezentată în Tabelul \ref{tab:polling_vs_wss}.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|>{\bfseries}p{4cm}|p{5.5cm}|p{5.5cm}|}
+\hline
+\rowcolor{gray!20}
+\textbf{Caracteristică Arhitecturală} & \textbf{Metodologia Polling (HTTP)} & \textbf{Arhitectura WebSockets (WSS)} \\
+\hline
+\textbf{Cost Suplimentar Protocol (\textit{Overhead})} & Masiv (handshake TCP complet per fiecare cerere periodică) & Infim (un singur handshake inițial) \\
+\hline
+\textbf{Latență Răspuns} & Limitată de frecvența interogărilor (ex: 1 secundă latență fixă) & Instantanee (Event-Driven de către Starlette) \\
+\hline
+\textbf{Consum Lățime Bandă} & Uriaș (sute de cereri inutile de status \texttt{PENDING}) & Foarte redus (doar mesajul de \texttt{SUCCESS}) \\
+\hline
+\textbf{Complexitate Scalare} & Redusă (stateless, suportat nativ de orice Load Balancer) & Ridicată (necesită sincronizare de channel Pub/Sub între noduri) \\
+\hline
+\end{tabular}
+\caption{Analiza comparativă a gestiunii stării asincrone în aplicații Single-Page.}
+\label{tab:polling_vs_wss}
+\end{table}
+
+\section{Interfața Grafică și Fluxul Utilizatorului}
+Deși performanța brută este calculată și procesată la nivelul serverelor Cloud (FastAPI / Celery / Redis), interacțiunea directă cu platforma este mediată de o interfață grafică (\textit{frontend}) reactivă construită ca o aplicație Single-Page (SPA) folosind React. Funcția primară a interfeței este expunerea parametrilor matematici de convoluție într-un mod accesibil și decodificarea vizuală a răspunsurilor asincrone primite prin tunelul WebSocket.
+
+Arhitectura de prezentare oferă un panou de control (\textit{dashboard}) lateral pentru injectarea parametrilor de configurare (\textit{Task Parameters}). Utilizatorul are control complet asupra selecției numărului de instanțe de execuție (\textit{workers}) (fire de execuție), a tipului de filtru și a metodelor de completare a marginilor (\textit{Padding}). După inițierea sarcinii, starea aplicației trece într-un context de așteptare pasivă (\textit{listening state}), așteptând confirmarea asincronă. În momentul recepției semnalului de succes, starea virtuală a componentelor React declanșează randarea matricei filtrate. Decuplajul clar între client și ecosistemul matematic (\textit{pipeline}) asigură că browserul web nu se va bloca niciodată executând codul greu, lăsând procesorul mașinii locale complet liber.
+
+Pentru a vizualiza concret impactul vizual pe care fiecare algoritm matematic îl are în interfață, următoarele secțiuni vor detalia, pe rând, nucleul teoretic și demonstrația practică a fiecărui filtru implementat.
+
+\section{Implementarea Algoritmilor de Procesare Vizuală}
+Operațiunile la nivel de pixel și convoluțiile spațiale constituie baza oricărui sistem de transformare grafică. Implementarea ecuațiilor matriciale într-un limbaj interpretat (cu tipizare dinamică și \textit{Garbage Collection} precum Python) prezintă blocaje severe: iterarea secvențială printr-o matrice masivă de imagini folosind bucle \texttt{for} generează un cost suplimentar (\textit{overhead}) uriaș din cauza numărătorului de referințe (\textit{Reference Counting}).
+
+Pentru a sparge această limitare, nucleul matematic al sistemului a fost implementat utilizând biblioteca de calcul științific \texttt{NumPy} \cite{vanderwalt2011numpy}. Structura \texttt{ndarray} nu este un tip de date clasic Python, ci un header C ce mapează un indicator de memorie deasupra unui bloc fizic continuu (\textit{C-contiguous buffers}) \cite{harris2020array}. Prin definirea precisă a dimensiunilor (\textit{shape}) și a salturilor de memorie (\textit{strides}), unitatea logic-aritmetică (ALU) anticipă perfect secvențialitatea memoriei, preîncărcând liniile în memoria Cache L1 a procesorului. Acest mecanism reduce fenomenul de \textit{Cache Misses} la o proporție infinitezimală.
+
+Adițional, \texttt{NumPy} transferă greutatea algebrică spre biblioteci extrem de optimizate precum BLAS (\textit{Basic Linear Algebra Subprograms}) și LAPACK \cite{anderson1990lapack}. Aceste librării divizează calculele convoluționale prin partiționare geometrică (\textit{Cache Blocking}) și aplică seturi de instrucțiuni hardware SIMD (\textit{Single Instruction, Multiple Data}). Astfel, convoluția este executată simultan peste un vector continuu de date printr-o singură pulsație de ceas a procesorului, oferind un randament temporal imposibil de atins în execuția pură Python \cite{blackford2002updated}.
+
+Evoluția complexității algoritmice a filtrelor spațiale implementate, precum și impactul asupra lățimii de bandă, pot fi urmărite detaliat în Tabelul \ref{tab:big_o_complexity}.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|l|c|c|p{6cm}|}
+        \hline
+        \rowcolor{gray!20}
+        \textbf{Filtru Implementat} & \textbf{Timp (Big $\mathcal{O}$)} & \textbf{Spațiu (Big $\mathcal{O}$)} & \textbf{Factori Dominanți} \\
+        \hline
+        Inversie Cromatică & $\mathcal{O}(N \cdot M \cdot C)$ & $\mathcal{O}(N \cdot M \cdot C)$ & Operație liniară strict paralelă; $C$ este numărul de canale (ex. 3 pt. RGB). \\
+        \hline
+        Conversie Luminanță & $\mathcal{O}(N \cdot M \cdot C)$ & $\mathcal{O}(N \cdot M)$ & Amprentă redusă în memorie datorită colapsării de la 3 canale la un singur canal. \\
+        \hline
+        Gaussian Blur (2D) & $\mathcal{O}(N \cdot M \cdot K^2)$ & $\mathcal{O}(N \cdot M \cdot C)$ & $K$ este dimensiunea laturii matricei de filtru; crește exponențial timpul de execuție. \\
+        \hline
+        Operatorul Sobel & $\mathcal{O}(N \cdot M \cdot 9)$ & $\mathcal{O}(N \cdot M)$ & Nucleul este o constantă matematică fixată la o fereastră fixă de $3 \times 3$ pixeli. \\
+        \hline
+    \end{tabular}
+    \vspace{0.2cm}
+    \caption{Sinteza complexității analitice și computaționale a transformărilor matriceale. Parametrii $N$ și $M$ definesc lățimea, respectiv înălțimea blocului de memorie alocat unui proces izolat (\textit{worker}), justificând necesitatea paralelizării.}
+    \label{tab:big_o_complexity}
+\end{table}
+
+\subsection{Conversia Monocromatică și Standardul CCIR 601}
+Conversia unei imagini color din spațiul de culoare tri-dimensional RGB (Red, Green, Blue) într-o imagine monocromatică (Grayscale) reprezintă un pas de pre-procesare esențial. Pentru a asigura o reprezentare fidelă a luminanței percepute de ochiul uman (predominant sensibil la undele electromagnetice corespunzătoare culorii verzi), conversia utilizează standardul industrial CCIR 601 (cunoscut ca ITU-R BT.601) \cite{itu_bt601}.
+Ecuația implementată calculează componenta de luminanță ($Y'$) folosind o sumă ponderată a canalelor:
+\begin{equation}
+Y' = 0.299 \cdot R' + 0.587 \cdot G' + 0.114 \cdot B'
+\end{equation}
+
+Această logică matematică a fost mapată direct în fișierul \texttt{algorithms.py}, asigurând vectorizarea operației simultan pe toate axele matricii de imagine:
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:algo_grayscale}.
+
+\begin{figure}[H]
+\centering
+\begin{lstlisting}[language=Python]
+def algo_grayscale(chunk, params=None):
+    if len(chunk.shape) == 3 and chunk.shape[2] >= 3:
+        r, g, b = chunk[:, :, 0], chunk[:, :, 1], chunk[:, :, 2]
+        gray = 0.299 * r + 0.587 * g + 0.114 * b
+        for _ in range(5): # introducem o sarcina repetitiva pentru a testa procesorul
+            gray = np.sqrt(np.power(gray, 2))
+        res = np.stack((gray, gray, gray), axis=2)
+        return np.clip(res, 0, 255).astype(np.uint8)
+    return chunk
+\end{lstlisting}
+\caption{Fragment de cod: Implementarea vectorizată a standardului CCIR 601 pentru conversia Grayscale.}
+\label{fig:algo_grayscale}
+\end{figure}
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:showcase_greyscale}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagini/showcase_greyscale.png}
+    \caption{Aplicația web rulând filtrul \textit{Grayscale}. Peisajul demonstrează suprimarea cromatică și păstrarea exclusivă a canalului de luminanță.}
+    \label{fig:showcase_greyscale}
+\end{figure}
+
+\subsection{Inversia Cromatică (Invert)}
+Filtrul de inversie cromatică este o operațiune punctuală simplă care produce un negativ al imaginii originale. Din punct de vedere matematic, pentru o imagine pe 8 biți (valori posibile între 0 și 255), noua valoare a fiecărui pixel este obținută scăzând valoarea sa curentă din maximul teoretic al canalului. 
+
+Pentru fiecare pixel $P$ având canalele de culoare $(R, G, B)$:
+\begin{equation}
+P'_{c} = 255 - P_{c}, \quad c \in \{R, G, B\}
+\end{equation}
+
+Această transformare a fost paralelizată optimizând la nivel de compilator C prin facilitatea NumPy de \textit{Broadcasting}, scăzând întreaga matrice a blocului de memorie ($N \times M \times 3$) dintr-un scalar, o operațiune excepțional de eficientă în memoria Cache.
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:algo_invert}.
+
+\begin{figure}[H]
+\centering
+\begin{lstlisting}[language=Python]
+def algo_invert(chunk, params=None):
+    # inversam culorile si solicitam procesorul suplimentar
+    res = 255 - chunk
+    for _ in range(5):
+        res = 255 - (255 - res)
+    return res.astype(np.uint8)
+\end{lstlisting}
+\caption{Fragment de cod: Implementarea rapidă a Inversiei Cromatice utilizând scăderea matricială scalară.}
+\label{fig:algo_invert}
+\end{figure}
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:showcase_invert}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagini/showcase_invert.png}
+    \caption{Interfața afișând negativul imaginii (Filtrul Invert). Culorile calde devin reci și invers, confirmând scăderea pe toți cei 24 de biți per pixel.}
+    \label{fig:showcase_invert}
+\end{figure}
+
+\subsection{Netezirea Spațială prin Convoluție (Gaussian Blur)}
+Atenuarea zgomotului de înaltă frecvență din imagine se realizează prin algoritmul \textit{Gaussian Blur}. Spre deosebire de filtrele punctuale (Grayscale, Invert, Brightness), Blur-ul este un filtru spațial: valoarea noului pixel depinde de toți vecinii săi direcți. 
+
+Aplicația folosește un \textit{Kernel} (matrice de convoluție) de $3 \times 3$ ce aproximează o distribuție clopot (Gaussiană). Kernelul glisează peste imaginea originală $I(x,y)$, iar rezultatul $I'(x,y)$ este suma ponderată a ferestrei de convoluție:
+
+\begin{equation}
+K_{blur} = \frac{1}{16} 
+\begin{bmatrix} 
+1 & 2 & 1 \\ 
+2 & 4 & 2 \\ 
+1 & 2 & 1 
+\end{bmatrix}
+\end{equation}
+
+Ponderile respectă regula normalizării (suma lor trebuie să fie 1, sau în cazul aritmeticii pe întregi, se împarte la 16) pentru a preveni supraexpunerea sau întunecarea imaginii în urma transformării. 
+
+\subsubsection{Parametrizarea Iterațiilor (Slider Control)}
+Pentru a oferi un grad fin de control asupra intensității efectului și pentru a simula o sarcină de procesare scalabilă pe serverele de Celery, acest kernel este aplicat iterativ. Interfața web expune un control de tip \textit{Slider} care permite setarea numărului de iterații între valorile $1$ și $50$. Astfel, algoritmul extrage valoarea definită de utilizator și rulează convoluția succesiv pe imaginea rezultată.
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:algo_gaussian}.
+
+\begin{figure}[H]
+\centering
+\begin{lstlisting}[language=Python]
+def algo_gaussian_blur(chunk, params=None):
+    if params is None:
+        params = {}
+    iterations = params.get("iterations", 10)
+    
+    # definim matricea de convolutie pentru netezire
+    kernel = np.array([
+        [1, 2, 1],
+        [2, 4, 2],
+        [1, 2, 1]
+    ]) / 16.0
+    
+    # aplicam filtrul succesiv pentru a creste efortul de calcul
+    res = chunk.copy()
+    for _ in range(iterations):
+        res = apply_kernel_3x3(res, kernel)
+    return np.clip(res, 0, 255).astype(np.uint8)
+\end{lstlisting}
+\caption{Aplicarea iterativă a distribuției Gaussiene prin matricea de convoluție, numărul de iterații fiind dinamic.}
+\label{fig:algo_gaussian}
+\end{figure}
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:showcase_blur}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagini/showcase_blur.png}
+    \caption{Interfața aplicației rulând filtrul Gaussian Blur configurat la valoarea extremă de $30$ de iterații. Detaliile de înaltă frecvență ale peisajului au fost estompate sever, validând acumularea matricială a transformărilor.}
+    \label{fig:showcase_blur}
+\end{figure}
+
+\subsection{Extracția Contururilor (Sobel Edge Detection)}
+Cel mai agresiv filtru computațional testat este cel de detecție a muchiilor (Sobel). Așa cum a fost vizualizat anterior în capitolul de prezentare a interfeței, acest filtru vânează punctele cu variație ascuțită de intensitate (derivate mari). 
+
+Sistemul calculează un gradient spațial pe 2 axe, necesitând două convoluții separate simultane peste matricea $I$:
+\begin{equation}
+G_x = \begin{bmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{bmatrix} * I
+\quad \text{și} \quad
+G_y = \begin{bmatrix} -1 & -2 & -1 \\ 0 & 0 & 0 \\ 1 & 2 & 1 \end{bmatrix} * I
+\end{equation}
+
+Magnitudinea gradientului final care descrie conturul fiecărui obiect este dată de teorema lui Pitagora aplicată celor 2 vectori de convoluție:
+\begin{equation}
+G = \sqrt{G_x^2 + G_y^2}
+\end{equation}
+
+Această combinație de ridicări la putere, înmulțiri secvențiale și extragerea radicalului transformă funcția \texttt{algo\_sobel\_edge} în candidatul perfect pentru demonstrarea paralelizării asincrone.
+
+% =========================================================
+% GRAFICE: Sobel Inainte / Dupa
+% =========================================================
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:sobel_example_2}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagini/sobel_example.png}
+    \caption{Exemplu de aplicare a operatorului Sobel: imaginea originală (stânga) și magnitudinea gradientului detectat (dreapta).}
+    \label{fig:sobel_example_2}
+\end{figure}
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:algo_sobel}.
+
+\begin{figure}[H]
+\centering
+\begin{lstlisting}[language=Python]
+def algo_sobel_edge(chunk, params=None):
+    # eliminam culorile pentru a extrage corect contururile
+    r, g, b = chunk[:, :, 0], chunk[:, :, 1], chunk[:, :, 2]
+    gray = 0.299 * r + 0.587 * g + 0.114 * b
+    gray_3d = np.stack((gray, gray, gray), axis=2)
+    
+    kernel_x = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]])
+    kernel_y = np.array([[-1, -2, -1], [0, 0, 0], [1, 2, 1]])
+    
+    # repetam operatiunile pentru a permite masurarea timpilor
+    for _ in range(3):
+        gx = apply_kernel_3x3(gray_3d, kernel_x)
+        gy = apply_kernel_3x3(gray_3d, kernel_y)
+        mag = np.sqrt(gx**2 + gy**2)
+        
+    return np.clip(mag, 0, 255).astype(np.uint8)
+\end{lstlisting}
+\caption{Operațiunile matematice costisitoare din cadrul operatorului de derivare Sobel.}
+\label{fig:algo_sobel}
+\end{figure}
+
+\subsection{Modularea Luminozității (Brightness)}
+Filtrul de \textit{Brightness} constă în translatarea uniformă a intensității luminoase cu o constantă definită de utilizator printr-un \textit{Slider} din interfața React. Acest parametru are un interval de toleranță cuprins între $-100$ (întunecare completă) și $+100$ (supraexpunere absolută).
+
+\begin{equation}
+P_{c}' = P_{c} + \Delta V, \quad \Delta V \in [-100, 100]
+\end{equation}
+
+Algoritmul implementat previne fenomenul de \textit{Integer Overflow} și \textit{Underflow} (care ar duce valorile negative la 255 sau pe cele mai mari de 255 înapoi la 0, creând artefacte vizuale grave) prin funcția \texttt{np.clip}, ce limitează drastic plaja finală a valorilor la intervalul valid de uint8: $[0, 255]$.
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:algo_brightness}.
+
+\begin{figure}[H]
+\centering
+\begin{lstlisting}[language=Python]
+def algo_brightness(chunk, params=None):
+    value = params.get("value", 0)
+    add_val = value / 10.0
+    
+    # adaugam in chunk-uri mici pentru a simula timpul de procesare
+    res = chunk.copy().astype(np.float32)
+    for _ in range(10): # repetam adunarea pentru a simula un algoritm complex
+        res = res + add_val
+    return np.clip(res, 0, 255).astype(np.uint8)
+\end{lstlisting}
+\caption{Funcția de translație a luminanței cu protecție la depășirea limitelor superioare și inferioare (clipping).}
+\label{fig:algo_brightness}
+\end{figure}
+
+Pentru a demonstra capabilitatea algoritmului de a procesa ambele spectre de intensitate, au fost testate două extreme, ilustrate separat:
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:showcase_brightness_plus}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagini/showcase_brightness+70.png}
+    \caption{Supraexpunerea fotografiei: Filtrul Brightness aplicat cu o valoare pozitivă de $+70$.}
+    \label{fig:showcase_brightness_plus}
+\end{figure}
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:showcase_brightness_minus}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagini/showcase_brightness-67.png}
+    \caption{Întunecarea fotografiei: Filtrul Brightness aplicat cu o valoare negativă de $-67$, demonstrând retenția arhitecturii vizuale.}
+    \label{fig:showcase_brightness_minus}
+\end{figure}
+
+\subsection{Combinarea Filtrelor în Pipeline (Chaining)}
+Arhitectura distribuită și modulară a componentelor procesate în sistemul de brokeraj (Celery) permite nu doar execuția individuală a algoritmilor, ci și compunerea acestora în stive de execuție succesive (\textit{Task Chaining}). Astfel, un utilizator poate defini din interfață pre-procesări compuse (de exemplu, convertirea imaginii în monocrom urmată de aplicarea unei estompări pentru suprimarea zgomotului, iar în final trecerea prin operatorul derivat Sobel). 
+
+Această înlănțuire de algoritmi trece aceeași referință de memorie modificată de la un procedeu la altul, exploatând memoria RAM cu latență scăzută, și generează efecte vizuale deosebit de precise care nu pot fi atinse printr-un filtru izolat.
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:showcase_combined}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagini/showcase_combined.png}
+    \caption{Exemplu de flexibilitate arhitecturală: Aplicarea mai multor filtre matematice suprapuse pe aceeași imagine sursă.}
+    \label{fig:showcase_combined}
+\end{figure}
+
+\subsection{Partiționarea Datelor (\textit{Data Chunking}) pentru Procesare Paralelă}
+Pentru a eluda blocajele secvențiale și limitările GIL, imaginile de înaltă rezoluție sunt partiționate orizontal înainte de a fi procesate. Matricea este segmentată algoritmic în \textit{chunks} (blocuri) egale. Calculul de partiționare se bazează pe înălțimea imaginii împărțită la numărul de fire de execuție alocate (\texttt{num\_processes}).
+
+\begin{figure}[H]
+\centering
+\begin{lstlisting}[language=Python]
+def process_parallel_with_pool(pool, image_array, algo_name, params=None, num_processes=4):
+    # determinam numarul de randuri alocat fiecarui procesor
+    height = image_array.shape[0]
+    chunk_size = math.ceil(height / num_processes)
+    
+    chunks = []
+    for i in range(num_processes):
+        start = i * chunk_size
+        end = min((i + 1) * chunk_size, height)
+        if start < height:
+            chunks.append((image_array[start:end], algo_name, params))
+            
+    processed_chunks = pool.map(process_chunk_wrapper, chunks)
+    return np.vstack(processed_chunks)
+\end{lstlisting}
+\caption{Fragment de cod: partiționarea memoriei RAM și distribuția blocurilor în \textit{Pool-ul} asincron.}
+\label{lst:data_chunking}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        image/.style={rectangle, draw, thick, fill=gray!10, minimum width=3.5cm, minimum height=6cm, align=center},
+        chunk/.style={rectangle, draw, thick, fill=blue!10, minimum width=3.5cm, minimum height=1.3cm, align=center},
+        core/.style={circle, draw, thick, fill=orange!20, minimum size=1.5cm, align=center},
+        arrow/.style={->, thick, >=stealth}
+    ]
+    
+    % Original Image
+    \node[image] (orig) {Imagine \\ Sursă \\ (1920x1080)};
+    
+    % Chunks
+    \node[chunk, right=2cm of orig, yshift=2.25cm] (c1) {Chunk 1 \\ (liniile 0-270)};
+    \node[chunk, below=0.2cm of c1] (c2) {Chunk 2 \\ (liniile 270-540)};
+    \node[chunk, below=0.2cm of c2] (c3) {Chunk 3 \\ (liniile 540-810)};
+    \node[chunk, below=0.2cm of c3] (c4) {Chunk 4 \\ (liniile 810-1080)};
+    
+    \draw[arrow] (orig.east) -- (c1.west);
+    \draw[arrow] (orig.east) -- (c2.west);
+    \draw[arrow] (orig.east) -- (c3.west);
+    \draw[arrow] (orig.east) -- (c4.west);
+    
+    % Cores
+    \node[core, right=1.5cm of c1] (w1) {CPU 1};
+    \node[core, right=1.5cm of c2] (w2) {CPU 2};
+    \node[core, right=1.5cm of c3] (w3) {CPU 3};
+    \node[core, right=1.5cm of c4] (w4) {CPU 4};
+    
+    \draw[arrow] (c1.east) -- (w1.west);
+    \draw[arrow] (c2.east) -- (w2.west);
+    \draw[arrow] (c3.east) -- (w3.west);
+    \draw[arrow] (c4.east) -- (w4.west);
+    
+    % Reconstructed Image
+    \node[image, right=1.5cm of w2, yshift=-0.75cm, fill=green!10] (final) {Imagine \\ Recompusă \\ (\texttt{vstack})};
+    
+    \draw[arrow] (w1.east) to[out=0, in=180] (final.west);
+    \draw[arrow] (w2.east) to[out=0, in=180] (final.west);
+    \draw[arrow] (w3.east) to[out=0, in=180] (final.west);
+    \draw[arrow] (w4.east) to[out=0, in=180] (final.west);
+    
+    \end{tikzpicture}
+    \caption{Reprezentare arhitecturală a procedeului de partiționare algoritmică a matricelor de memorie (Data Chunking) pentru o executare concurentă pe procesoare cu 4 fire logice (\textit{threads}).}
+    \label{fig:data_chunking_tikz}
+\end{figure}
+
+Această abordare este superioară procesării bazate exclusiv pe fire de execuție (\textit{threads}), deoarece maximizează utilizarea memoriei cache de nivel L2/L3 a procesorului și minimalizează costul suplimentar (\textit{overhead}-ul) necesar transferului și copierii datelor între procese, oferind bucăți exacte și continue de memorie.
+
+\section{Definirea și Ordonanțarea Sarcinilor Asincrone}
+Modelul arhitectural se bazează pe decuplarea completă a interfeței API web de nucleele efective de prelucrare. Această izolare tehnologică se realizează declarând algoritmii ca \textit{sarcini Celery} (Tasks) ce sunt publicate pe rețeaua Redis \cite{celery_docs}. Utilizarea decoratorului \texttt{bind=True} reprezintă o dogmă arhitecturală obligatorie descrisă de Tragura \cite{tragura2022building}, singura modalitate sintactică prin care procesul poate accesa metodele interne pentru a raporta progresul în mediul de stocare asincron.
+
+De asemenea, decodificarea și normalizarea imaginilor sosite prin rețea se bazează pe mecanismele interne ale bibliotecii Pillow \cite{clark2025pillow}. Funcția \texttt{Image.open()} folosește \textit{Lazy Loading} pentru a parsa exclusiv metadatele, amânând blocarea memoriei RAM până la conversia obligatorie \texttt{.convert('RGB')}, prevenind erorile critice de dimensiune a tensorilor la injecția în algoritmii matematici NumPy prin crearea unei punți de transfer direct (\textit{Zero-Copy interface}).
+
+Un avantaj major tehnic al implementării prezente este flexibilitatea \textit{Task-ului}. În loc să creăm o funcție separată pe server pentru fiecare filtru (ex. un endpoint pentru Blur, unul pentru Invert), am dezvoltat un singur punct de intrare capabil să parseze secvențe infinite de filtre:
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:celery_task}.
+
+\begin{figure}[H]
+\centering
+\begin{lstlisting}[language=Python]
+@celery_app.task(bind=True)
+def process_image_task(self, file_path: str, operations: list, mode: str):
+    # definim functia asincrona rulata in fundal
+    # procesam lista de filtre ceruta de utilizator
+    img = Image.open(file_path).convert('RGB')
+    img_array = np.array(img)
+\end{lstlisting}
+\caption{Declararea punctului de intrare Celery folosind modelul decorator bind=True.}
+\label{fig:celery_task}
+\end{figure}
+
+Prin serializarea obiectului \texttt{operations} într-o listă JSON, sistemul permite înlănțuirea (chaining) operațiunilor (e.g., aplicarea unui Gaussian Blur masiv, urmat instant de Inversare Cromatică). Aceste modificări multiple se execută așadar într-un singur ciclu de scriere/citire, eliminând complet penalizarea temporală majoră a deschiderii și salvării fișierelor intermediare I/O pe unitatea de stocare HDD/SSD.
+
+\section{Integrarea Arhitecturii Docker și Gestiunea Mediilor}
+Containerizarea dincolo de simpla utilitate de dezvoltare, asigură platformei capabilitatea nativă de scalare elastică pe zeci de instanțe în sistemul de operare gazdă, bazându-se pe izolarea strictă oferită de mecanismele kernel-ului Linux (\textit{Cgroups} și \textit{Namespaces}) \cite{docker_docs}. Așa cum a demonstrat Boettiger \cite{boettiger2015introduction}, ea rezolvă fundamental ``criza reproductibilității științifice'', un standard preluat riguros și în ghidurile de bune practici elaborate de Nüst et al. \cite{nust2020ten}.
+
+În cadrul microserviciului de interfață (\textit{frontend}) (aplicația React), s-a adoptat metodologia superioară de asamblare denumită \textit{Multi-stage Build}, detaliată extensiv în literatura devops de specialitate \cite{poulton2023docker}:
+
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:docker_frontend}.
+
+\begin{figure}[H]
+\centering
+\begin{lstlisting}[language=bash]
+# Build stage (Mediul voluminos de compilare Node.js)
+FROM node:18-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+# Etapa de productie (Serverul web extrem de usor)
+FROM nginx:alpine
+COPY --from=builder /app/dist /usr/share/nginx/html
+EXPOSE 80
+\end{lstlisting}
+\caption{Fișierul Dockerfile alocat frontend-ului, implementând tehnica Multi-stage build pentru minimizarea amprentei în producția de tip Edge.}
+\label{fig:docker_frontend}
+\end{figure}
+
+Prin definirea a două faze complet disjuncte (\texttt{builder} și stadiul de producție \texttt{nginx:alpine}), fișierul compilat transferă strict "artefactele" statice (HTML/CSS/JS optimizate) de la faza I spre faza II. Restul mediului greoi Node.js (inclusiv miile de module stocate în directorul \texttt{node\_modules}) sunt abandonate și șterse automat. Astfel, dimensiunea imaginii Docker rezultate coboară de la nivelul de Gigabytes la doar câțiva zeci de Megabytes. Reducerea dramatică a amprentei stocării asigură timpi instantanei de descărcare (pull) pe clustere geografice noi, făcând întregul sistem rezistent și fluid sub sarcini majore.
+
+\section{Evoluția Arhitecturală și Rezolvarea Blocajelor (Trial and Error)}
+Proiectarea finală descrisă anterior nu a fost obținută spontan, ci a reprezentat rezultatul final al unui proces iterativ de inginerie a sistemelor, marcat de blocaje critice (bottlenecks) și defecte arhitecturale majore în fazele incipiente de dezvoltare. 
+
+\subsection{Faza 1: Încercarea Naivă și Capcana \texttt{fork}}
+Inițial, arhitectura a fost concepută simplist: cererile web primite de FastAPI \cite{fastapi_docs} declanșau direct procese noi de sistem pentru fiecare operațiune pe imagine, folosind modulul standard \texttt{multiprocessing} din Python. Pe sistemele POSIX (Linux), metoda implicită de creare a proceselor este apelul de kernel \texttt{fork()} \cite{polars_fork}.
+
+Sistemul clona întregul spațiu de memorie al procesului părinte (serverul FastAPI) către procesul copil. Deși rapidă, această clonare memora și firele de execuție de fundal, precum conexiunile active la baza de date și pool-urile asincrone de rețea. Sub trafic concurent moderat (mai mult de 5 cereri paralele), arhitectura s-a prăbușit iremediabil. S-au înregistrat cazuri de \textit{Deadlock} sever \cite{python_gil_multiprocessing}: un proces copil prelua lacătele de sincronizare (\textit{locks}) dintr-un thread care fusese blocat în procesul părinte exact în momentul execuției apelului \texttt{fork}. Fără mecanisme de eliberare, sistemul de operare îngheța întregul container. Astfel, s-a demonstrat că modelul de bifurcare nativ este incompatibil cu framework-urile asincrone moderne.
+
+\subsection{Faza 2: Coșmarul Serializării (\textit{Pickle Overhead})}
+Odată implementată metoda alternativă de \texttt{spawn} (care inițializează un interpretor complet curat, fără memoria coruptă a părintelui, recomandată oficial în \cite{python_spawn}), sistemul a devenit stabil, dar extrem de lent. Modulul de procesare distribuia fragmente de imagine (chunk-uri sub formă de matrice NumPy \cite{vanderwalt2011numpy}) prin mecanismul de conducte \texttt{mp.Queue}. 
+
+Măsurătorile de latență au dezvăluit un \textit{overhead} masiv cauzat de serializarea \textit{Pickle}. Așa cum precizează autorii din \cite{pep0574}, transformarea unui bloc binar de memorie de 100 MB într-un flux de octeți (pentru a trece prin coada IPC), urmată de deserializarea repetată în spațiul copilului, introduce penalizări critice. Această operațiune de serializare dura de 3 ori mai mult decât însăși aplicarea filtrului grafic! S-a tras așadar concluzia esențială: în calculul de înaltă performanță, mutarea biților dintr-o locație RAM în alta este adesea mult mai costisitoare decât procesarea lor logică.
+
+\subsection{Faza 3: Arhitectura Matură cu Memorie Partajată}
+Pentru a surmonta ambele crize, s-a abandonat complet procesarea locală în favoarea delegării globale (Brokerage). Nodul principal (FastAPI \cite{fastapi_docs}) și-a asumat un rol strict de dirijor, comunicând mesaje minime de text prin baza de date Redis \cite{celery_redis_arch}. Extragerea blocurilor grele de pixeli a fost transferată la o flotă independentă de instanțe \textit{Celery Workers} \cite{celery_docs}, orchestrată asincron. Pentru a evita paralizarea discului dur, s-a forțat sistemul Docker să monteze unitatea logică \texttt{/dev/shm} (Memoria Partajată POSIX RAM). Conform principiilor din \cite{tanenbaum_distributed}, prin această arhitectură orice componentă citește matricele uriașe de pixeli direct din tensiunea circuitelor volatile de memorie fizică, finalizând tranziția către un sistem complet scalabil și stabil.
+
+\chapter{Analiza Performanței și Rezultate Experimentale}
+
+\section{Metodologia de Testare și Configurația Mediului}
+Pentru a valida avantajele arhitecturii propuse (FastAPI + Celery + Redis cu memoria partajată POSIX activată) în fața prelucrării secvențiale clasice, a fost proiectat un experiment empiric masiv. 
+
+\textbf{Datele de Intrare:} Pentru a stresa în mod realist unitatea centrală de procesare, a fost sintetizată o matrice grafică la rezoluție 4K UHD ($3840 \times 2160$ pixeli, cu 3 canale RGB de tip \texttt{uint8}, respectând standardele de codare digitală din \cite{itu_bt601}). A fost evitată intenționat citirea unei imagini foto clasice (\texttt{.jpg} sau \texttt{.png}) de pe hard-disk pentru a preveni fenomenul de \textit{Disk I/O Bottleneck} (latența generată de suportul de stocare). Prin generarea zgomotului algoritmic în memorie ne asigurăm că izolăm strict performanța pură a CPU-ului, eliminând diferențele de viteză cauzate de algoritmii de decodare și compresie de imagine. Mărimea masivă garantează ieșirea din limitele cache-ului procesorului, forțând alocarea dinamică.
+
+\textbf{Algoritmul Testat:} S-a ales aplicarea convoluției \textit{Sobel Edge Detection}. Conform \cite{gonzalez_woods}, acest algoritm intensiv computațional necesită multiplicarea cu cele două matrice de gradient (pe axele $x$ și $y$) la nivelul întregii suprafețe, urmată de extracția radicalului pătratic pentru aflarea magnitudinii matematice, și aplicarea pe 3 canale separate.
+
+\textbf{Procedura de Testare (\textit{Benchmarking}):} Filtrul a fost rulat inițial în mod secvențial (\textit{1 Thread}, abordarea tradițională Python) pentru a stabili linia de bază (\textit{Baseline}). Ulterior, imaginea 4K a fost segmentată orizontal și a fost expediată către instanța unificată de lucrători (\textit{Workers}), alocându-se pe rând 1, 2, 4, 8 și 16 nuclee fizice/virtuale sub formă de procese independente dirijate prin coada de mesaje asincronă.
+
+\section{Rezultatele Timpului de Execuție}
+
+Scopul fundamental al paralelizării este scăderea dramatică a latenței resimțite de utilizator, metrică definită în literatura de specialitate de către \cite{hennessy_patterson_2019} drept \textit{Wall-Clock Time}. 
+
+Așa cum se observă în Figura \ref{fig:bench_time}, timpii au urmat o curbă de degradare logaritmică. Implementarea strict liniară (secvențială) a avut nevoie de 6.06 secunde de forjare intensă a singurului nucleu folosit. Paradoxal, alocarea unui singur proces asincron Celery (1 \textit{worker}) a prelungit timpul la 6.40 secunde. Acest comportament demonstrează perfect costul inițial (\textit{overhead}-ul) de care discutam în capitolele anterioare: gestionarea cozii IPC, împachetarea obiectului în memoria partajată și distribuirea datelor introduc latență suplimentară ce nu se justifică dacă nu dispunem de mai multe procesoare efective pentru calcul paralelel.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=20pt,
+    width=14cm,
+    height=8cm,
+    enlargelimits=0.15,
+    legend style={at={(0.5,1.15)}, anchor=north, legend columns=-1},
+    ylabel={Timp de Execuție (secunde)},
+    xlabel={Număr de Lucrători (\textit{Workers}) / Fire de execuție},
+    symbolic x coords={1, 2, 4, 8, 16},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+    ymin=0, ymax=7.5
+]
+\addplot[fill=cyan!60, draw=black] coordinates {(1, 6.40) (2, 4.41) (4, 3.89) (8, 3.38) (16, 3.71)};
+\addplot[sharp plot, update limits=false, red, thick, dashed] coordinates {(1, 6.06) (16, 6.06)};
+\legend{Sistem Paralel (Celery), Baseline Secvențial (6.06s)}
+\end{axis}
+\end{tikzpicture}
+\caption{Graficul timpului de execuție absolut ($T_p$). Se observă atingerea unui prag de performanță (\textit{Saturation Cliff}) în zona de 8-16 nuclee.}
+\label{fig:bench_time}
+\end{figure}
+
+Cu toate acestea, pe măsură ce numărul de noduri de lucru a urcat la 2 și apoi la 4, timpii au scăzut drastic la 4.41s, respectiv 3.89s, demonstrând o eliberare rapidă a memoriei și un trafic corect paralelizat. Valoarea minimă a fost înregistrată la 8 lucrători simultani (3.38 secunde, o scădere cu $\approx 44\%$ față de execuția secvențială). Deplasarea către 16 lucrători a dovedit teza \textit{Saturation Cliffs} propusă în \cite{gil_saturation_cliffs}: timpul a urcat înapoi la 3.71 secunde, paralelizarea devenind ineficientă din cauza limitărilor hardware (numărul insuficient de nuclee reale și suprasaturarea magistralei de memorie Cache L1/L2) și din cauza costului uriaș de sincronizare repetată (\textit{Context Switching}) \cite{tanenbaum_distributed}.
+
+\section{Analiza Factorului de Accelerare (Speedup) și Legea lui Amdahl}
+
+Cea mai importantă metrică în evaluarea arhitecturilor distribuite este \textit{Factorul Speedup} ($S$) \cite{hennessy_patterson_2019}, definit ca raportul matematic dintre timpul secvențial optim ($T_1$) și timpul paralelizat pe $p$ nuclee ($T_p$): $S = \frac{T_1}{T_p}$. 
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=14cm,
+    height=8cm,
+    xlabel={Număr de Lucrători (\textit{Workers})},
+    ylabel={Factor de Accelerare (\textit{Speedup})},
+    xmin=0, xmax=17,
+    ymin=0, ymax=2.5,
+    xtick={1, 2, 4, 8, 16},
+    legend pos=south east,
+    grid=both,
+    grid style={dashed, gray!50}
+]
+\addplot[color=blue, mark=*, thick] coordinates {
+    (1, 0.9475)
+    (2, 1.3749)
+    (4, 1.5587)
+    (8, 1.7917)
+    (16, 1.6359)
+};
+\addlegendentry{Speedup Empiric Măsurat ($S$)}
+
+\addplot[color=green!70!black, mark=square, thick, dashed] coordinates {
+    (1, 1)
+    (2, 2)
+    (4, 4)
+    (8, 8)
+    (16, 16)
+};
+\addlegendentry{Speedup Ideal (Linear)}
+\end{axis}
+\end{tikzpicture}
+\caption{Analiza curbei de accelerare. Diferența uriașă dintre \textit{Speedup Empiric} și \textit{Speedup Ideal} ilustrează limitările I/O și penalizările arhitecturale prevăzute de Legea lui Amdahl.}
+\label{fig:bench_speedup}
+\end{figure}
+
+Figura \ref{fig:bench_speedup} vizualizează perfect ecuațiile teoretice. Deși ne-am aștepta ca având de 4 ori mai multe procesoare sarcina să se finalizeze de 4 ori mai repede (\textit{Speedup Liniar}), curba reală se plafonează asimptotic în jurul factorului de $\approx 1.79\times$. Această plafonare demonstrează dur realitatea Legii lui Amdahl \cite{amdahl_1967}: chiar și cu împărțirea memoriei partajate, secțiunile strict secvențiale (inițializarea structurilor Python, agregarea matricelor prin \texttt{np.vstack} \cite{vanderwalt2011numpy}, rutarea mesajelor prin Redis \cite{celery_redis_arch}) ocupă o porțiune din timp ce nu poate fi accelerată, limitând factorul teoretic absolut indiferent de numărul de nuclee pe care sistemul încearcă să le scaleze orizontal.
+
+\section{Eficiența și Evaluarea Costurilor Computaționale}
+
+Ultimul aspect esențial al cercetării experimentale este \textit{Eficiența Paralelizării} ($\mathcal{E}$) \cite{hennessy_patterson_2019}, calculată ca raport între Speedup-ul obținut și numărul de procesoare alocate: $\mathcal{E} = \frac{S}{p} \times 100\%$. Această formulă dictează cât de util este consumat un nucleu suplimentar.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{gray!20}
+\textbf{Număr Lucrători ($p$)} & \textbf{Timp de Execuție ($T_p$)} & \textbf{Speedup ($S$)} & \textbf{Eficiență ($\mathcal{E}$)} \\
+\hline
+1 (Baseline Liniar) & 6.0649 s & 1.0000x & 100.00 \% \\
+\hline
+1 (Worker Celery) & 6.4012 s & 0.9475x & 94.75 \% \\
+\hline
+2 & 4.4110 s & 1.3749x & 68.75 \% \\
+\hline
+4 & 3.8910 s & 1.5587x & 38.97 \% \\
+\hline
+8 & 3.3850 s & 1.7917x & 22.40 \% \\
+\hline
+16 & 3.7073 s & 1.6359x & 10.22 \% \\
+\hline
+\end{tabular}
+\caption{Tabel comparativ cu rezultatele prelucrării distribuite pentru convoluția Sobel 4K.}
+\label{tab:bench_results}
+\end{table}
+
+Tabelul \ref{tab:bench_results} expune decăderea accelerată a randamentului energetic și investițional. La 2 nuclee, sistemul menține o eficiență acceptabilă de $68.75\%$. Însă, la alocarea a 16 nuclee, deși avem o accelerare generală de $1.63\times$, sistemul suferă o rată de ineficiență enormă, operând la o eficiență marginală de doar $10.22\%$. Majoritatea timpului procesorului nu este petrecut în unitatea aritmetică-logică calculând matrici de pixeli, ci așteptând instrucțiunile memoriei RAM, stând blocat în stări OS de așteptare (\textit{Wait States}) și negociind accesul la baza de date internă Redis.
+
+Așadar, scalabilitatea ideală pentru procesarea matricială la această rezoluție uriașă s-a dovedit a fi punctul optim de 4-8 lucrători (\textit{workers}). Sistemul asincron a demonstrat foarte clar că arhitecturile de microservicii \cite{microservices_vs_monolith} aduc beneficii de viteză tangibile, reușind să împartă o sarcină blocantă masivă. Chiar mai important decât timpul absolut scăzut este faptul că nodul primar (\textit{FastAPI}) a rămas capabil de a deservi nestingherit sute de alte conexiuni paralele pe parcursul operațiunilor.
+
+\section{Impactul Granularității Sarcinii: CPU-bound vs. I/O-bound}
+
+O analiză amănunțită a performanței distribuite trebuie să demonstreze nu doar succesul paralelizării pe sarcini masive, ci și degradarea ei pe operațiuni prea simple. Pentru a evidenția acest fenomen, s-a propus reluarea procedurii de \textit{Benchmarking} pe un al doilea filtru grafic: \textbf{Inversia Cromatică (Invert)}.
+
+Spre deosebire de filtrul Sobel (care implică radicali, ridicări la putere și zeci de accesări de memorie pentru convoluție per pixel - caracterizat drept \textit{CPU-bound}), filtrul Invert presupune o singură scădere elementară de biți ($255 - X$) la nivelul hardware. Această sarcină este extrem de "ușoară" pentru unitatea logico-aritmetică, devenind astfel limitată doar de lățimea de bandă a memoriei RAM (\textit{Memory/I/O-bound}). Autorii din \cite{amdahl_1967} demonstrează teoretic această limită fundamentală, afirmând că porțiunile de cod I/O bound dictează limitarea absolută a accelerării paralele.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=14cm,
+    height=8cm,
+    xlabel={Număr de Lucrători (\textit{Workers})},
+    ylabel={Factor de Accelerare (\textit{Speedup})},
+    xmin=0, xmax=17,
+    ymin=0, ymax=2.2,
+    xtick={1, 2, 4, 8, 16},
+    legend style={at={(0.97,0.5)}, anchor=east},
+    grid=both,
+    grid style={dashed, gray!50}
+]
+\addplot[color=blue, mark=*, thick] coordinates {
+    (1, 0.9475) (2, 1.3749) (4, 1.5587) (8, 1.7917) (16, 1.6359)
+};
+\addlegendentry{Speedup Sobel (CPU-Bound)}
+
+\addplot[color=red, mark=triangle, thick] coordinates {
+    (1, 0.1767) (2, 0.1994) (4, 0.1934) (8, 0.1652) (16, 0.1396)
+};
+\addlegendentry{Speedup Invert (I/O-Bound)}
+\end{axis}
+\end{tikzpicture}
+\caption{Demonstrarea plafonării masive a factorului de accelerare pe sarcini ușoare (Memory Bound). Algoritmul Invert paralelizat rulează mult mai lent decât varianta sa secvențială nativă, având un Speedup subunitar constant.}
+\label{fig:bench_compare}
+\end{figure}
+
+Așa cum demonstrează empiric Figura \ref{fig:bench_compare}, rezultatele pentru algoritmul Invert sunt total contraintuitive pentru un observator neavizat, dar validează teoretic Legile Sistemelor de Operare de calcul distribuit. 
+Timpul de execuție secvențial (baseline) a fost înregistrat la doar \textbf{0.068 secunde} (comparativ cu 6.06 secunde pentru Sobel). În momentul în care am forțat împărțirea acestei sarcini de câteva milisecunde prin Redis la un singur proces independent (\textit{Worker}), timpul a urcat dramatic la \textbf{0.385 secunde} - o încetinire extremă ce a generat un factor de accelerare (Speedup) subunitar de $0.17\times$. Creșterea artificială la 16 nuclee nu a salvat situația (timp de 0.48 secunde), înregistrând o eficiență de paralelizare de sub $1\%$.
+
+\textbf{Sinteză Arhitecturală:} Această prăbușire a performanței demonstrează la scară mică axioma \textit{Costului de Tranzacție}: împachetarea unui bloc masiv de memorie, obținerea unui lacăt (\textit{lock}) pe bus, comunicarea prin socket-uri IPC către rețeaua \textit{Celery} și readucerea datelor procesate costă sistemul mai mult de 0.3 secunde absolut necesare de latență internă de rețea. Atunci când algoritmul în sine se calculează în 0.06 secunde secvențial pe nucleul principal, încercarea de paralelizare devine o practică greșită (\textit{anti-pattern}) care produce doar încetiniri. Platforma de microservicii propusă este proiectată excepțional pentru operațiuni computaționale costisitoare (Filtre Complexe de Convoluție, Extracție Parametri, Randare Grafică), dar este o eroare ca ea să fie implementată orbește pentru micro-prelucrări banale care nu ating pragul de fezabilitate al rețelei.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        xbar stacked,
+        width=12cm, height=5cm,
+        legend style={at={(0.5,-0.5)}, anchor=north, legend columns=-1},
+        symbolic y coords={Sobel, Invert},
+        ytick=data,
+        xmin=0, xmax=100,
+        xlabel={Timp procentual de procesare din Total (\%)},
+        bar width=15pt,
+        y dir=reverse,
+        nodes near coords,
+        nodes near coords align={center},
+        point meta=rawx
+    ]
+    % Network Overhead (Latenta IPC + TCP/IP)
+    \addplot[fill=red!40] coordinates {(2,Sobel) (75,Invert)};
+    \addlegendentry{Cost suplimentar (\textit{overhead}) (Rețea/IPC)}
+    
+    % Serializare
+    \addplot[fill=orange!40] coordinates {(3,Sobel) (15,Invert)};
+    \addlegendentry{Serializare}
+    
+    % CPU pur (Procesare Matematica)
+    \addplot[fill=green!40] coordinates {(95,Sobel) (10,Invert)};
+    \addlegendentry{Timp Efectiv Computațional}
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Reprezentare vizuală a distribuției de timp. O sarcină ușoară cheltuie 90\% din timp pe costurile suplimentare de rețea (\textit{network overhead}), pe când sarcinile complexe folosesc resursele exclusiv pentru calcul matematic eficient.}
+    \label{fig:overhead_chart}
+\end{figure}
+
+\chapter{Interfața Grafică de Utilizator (\textit{Frontend} React)}
+Pentru ca platforma de procesare distribuită să aducă un aport de valoare în lumea reală, a fost vitală proiectarea unei punți de legătură vizuale între calculele reci de pe servere și utilizatorul final uman. Astfel, componenta de interfațare (\textit{Frontend}) a fost implementată folosind librăria de înaltă performanță React, facilitând operarea sistemului fără cunoștințe de linie de comandă (CLI). Aspectul complet al acestei interfețe grafice, precum și fluxul pas cu pas de utilizare pot fi consultate în \textbf{Anexa 2}.
+
+\section{Filosofia de Design și Experiența Utilizatorului (UX)}
+Aplicația vizuală adoptă principiul tehnologic de \textit{Single Page Application} (SPA) \cite{react_docs}, care înlocuiește modelul tradițional al reîncărcărilor obositoare de pagină la fiecare acțiune HTML. Pagina web principală acționează ca un mediu grafic interactiv fluid, menținând un stat (\textit{state management}) continuu pe parcursul sesiunii.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.5cm and 2cm,
+        component/.style={rectangle, draw=blue!60, fill=blue!5, thick, rounded corners, text width=3cm, text centered, minimum height=1cm, font=\small\sffamily},
+        state/.style={rectangle, draw=orange!60, fill=orange!5, thick, dashed, text width=2.5cm, text centered, minimum height=0.8cm, font=\scriptsize\sffamily},
+        arrow/.style={->, thick, >=stealth, draw=gray!80},
+        label/.style={font=\scriptsize\itshape, text=gray!80}
+    ]
+    
+    % Nodes
+    \node[component] (app) {\textbf{App.jsx} \\ (Root Component)};
+    \node[state, above=0.5cm of app] (globalstate) {Global State \\ (Image, Task ID)};
+    
+    \node[component, below left=of app] (sidebar) {\textbf{Sidebar.jsx} \\ (Filtre \& Setări)};
+    \node[component, below right=of app] (canvas) {\textbf{Canvas.jsx} \\ (Renderizare Blob)};
+    
+    \node[component, below=of sidebar] (uploader) {\textbf{Uploader.jsx} \\ (Drag \& Drop)};
+    \node[component, below=of canvas] (polling) {\textbf{PollingHook.js} \\ (Sincronizare API)};
+    
+    % Connections
+    \draw[arrow] (globalstate) -- (app);
+    \draw[arrow] (app) -| node[label, left, xshift=-0.1cm, yshift=0.3cm] {props: onSelect} (sidebar);
+    \draw[arrow] (app) -| node[label, right, xshift=0.1cm, yshift=0.3cm] {props: buffer} (canvas);
+    
+    \draw[arrow] (sidebar) -- node[label, left] {evenimente} (uploader);
+    \draw[arrow] (app) -- node[label, left, xshift=-0.1cm] {trigger polling} (polling);
+    \draw[arrow] (polling) -| node[label, right, yshift=-0.5cm] {update(status)} (app);
+    
+    \end{tikzpicture}
+    \caption{Arborele arhitectural al componentelor React. \texttt{App.jsx} funcționează ca o Sursă Unică de Adevăr (\textit{Single Source of Truth}), dirijând starea spre ramurile copil vizuale (\textit{Sidebar} și \textit{Canvas}) în timp ce reține controlul exclusiv asupra mecanismelor de rețea asincrone.}
+    \label{fig:react_components}
+\end{figure}
+
+Pentru a atinge cerințele unui mediu profesional de procesare a imaginilor, structura centrală a ecranului a fost dominată de o suprafață vastă de recepție a fișierelor. Aceasta oferă o experiență hibridă și extrem de flexibilă: utilizatorul poate opta pentru o selecție clasică prin navigarea în exploratorul de fișiere al sistemului de operare (\textit{File Browse}), sau își poate trage și plasa direct fotografiile pe interfață (\textit{Drag \& Drop}). Tehnologia JavaScript din spatele acestei zone apelează asincron API-ul nativ HTML5 File \cite{mdn_file_api}, validând pe loc semnătura \textit{MIME Type} a fișierului. Astfel, indiferent de metoda de încărcare aleasă, sistemul frontend respinge instant arhive, secvențe video sau documente PDF ne-grafice, înainte ca ele să fie expediate și să irosească lățimea de bandă a serverului HTTP backend.
+
+% =========================================================
+% GRAFICE: UI DASHBOARD - TOP (Upload & Filters)
+% =========================================================
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:ui_dash_top}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{imagini/ui_dash_top.png}
+    \caption{Zona superioară a panoului de control (Dashboard). Aceasta cuprinde suprafața interactivă de recepție a fișierelor și meniul lateral pentru configurarea instrumentelor avansate (inclusiv manipularea parametrilor numerici prin elemente de tip \textit{slider}).}
+    \label{fig:ui_dash_top}
+\end{figure}
+
+După recepționarea rezultatului din infrastructura distribuită, interfața web expune vizual comparația *Side-by-Side* și furnizează rapoarte transparente asupra timpului exact de procesare cheltuit pe serverele de fundal (\textit{backend}):
+
+% =========================================================
+% GRAFICE: UI DASHBOARD - RESULTS
+% =========================================================
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:ui_dash_results}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{imagini/ui_dash_results.png}
+    \caption{Vizualizarea analitică a rezultatelor finale. Utilizatorul poate compara direct efectul matematic al aplicării filtrelor concurente și are acces la metrici de performanță (timp de execuție) și opțiuni de salvare a imaginii procesate.}
+    \label{fig:ui_dash_results}
+\end{figure}
+
+\section{Orchestrarea Asincronă în Interfață (Mecanismul de Polling)}
+Poate cel mai complex aspect arhitectural al interfeței nu este design-ul vizual în sine, ci ingineria menținerii sincronizării datelor (\textit{State Sync}) cu statusul real din grupul de servere de fundal (\textit{backend cluster}) \cite{rfc6202}.
+
+Fiindcă anumiți algoritmi paraleli pot dura secunde sau chiar zeci de secunde pe imagini de dimensiuni extreme (gigapixel), conform \cite{rfc6202}, o cerere HTTP clasică de tip blocant (\textit{request and wait}) din browser ar duce inevitabil la erori fatale de protocol de tip limită de timp expirată (\textit{Timeout}) (504 Gateway Time-out) pe infrastructurile comerciale de tip Cloud sau servere intermediare (\textit{reverse proxies}) precum Nginx. 
+
+S-a adoptat și implementat astfel un flux asincron total decuplat în React:
+\begin{enumerate}
+    \item \textbf{Inițierea:} Utilizatorul încarcă imaginea grea și selectează matricea de filtre dorite din interfață.
+    \item \textbf{Recunoașterea:} Interfața React expediază pachetul multipart către serverul FastAPI. Serverul de fundal (\textit{backend}) primește fișierul, îl trece instant în partiția Redis, și răspunde către browser instant (\textless 50 milisecunde) oferind doar un șir de caractere unic de tip UUID (\texttt{Task ID}). Serverul nu așteaptă finalizarea calculului.
+    \item \textbf{Sondarea periodică (\textit{Short Polling}):} Browser-ul declanșează o buclă de temporizare logică invizibilă (folosind metoda \texttt{setInterval}). Această buclă interoghează endpoint-ul de status al serverului la fiecare $2000$ de milisecunde: \textit{"Care este procentajul sarcinii cu ID-ul XYZ?"}.
+    \item \textbf{Reactivitatea vizuală:} În tot acest interval critic de așteptare, browser-ul utilizatorului nu este "înghețat". Bara interactivă de progres (\textit{Progress Bar}) avansează fluid reflectând metadatele extrase din Redis, în timp ce utilizatorul poate schimba tab-urile sistemului de operare.
+    \item \textbf{Recepția Rezultatului:} Doar în fracțiunea de secundă în care FastAPI raportează mesajul de semaforizare \texttt{status: SUCCESS}, bucla browser-ului se autodistruge și invocă nativ un procedeu de recuperare a datelor (\textit{Fetch API}) secvențial pentru aducerea blocului final de date brute (\textit{blob}) și randarea imaginii procesate de către lucrătorii izolați (\textit{Celery workers}) pe ecran.
+\end{enumerate}
+
+% =========================================================
+% GRAFICE: UI PROCESSING / BARE DE PROGRESS
+% =========================================================
+Detaliile vizuale și arhitecturale pot fi analizate în Figura \ref{fig:ui_processing}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{imagini/ui_processing.png}
+    \caption{Interfața reactivă în momentul procesării concurente a mai multor cereri asincrone, afișând barele logice de progres.}
+    \label{fig:ui_processing}
+\end{figure}
+
+Această decuplare asimetrică între client (\textit{frontend}) și server (\textit{backend}) protejează platforma centrală și creează un sentiment de siguranță, fluență și stabilitate pentru clientul final care beneficiază invizibil de capabilități tehnice masive din Cloud-ul distribuit.
+
+\cleardoublepage
+\chapter*{Concluzii}
+\addcontentsline{toc}{chapter}{Concluzii}
+\markboth{Concluzii}{Concluzii}
+
+Proiectul dezvoltat în cadrul acestei lucrări de licență demonstrează o trecere matură și necesară de la programarea monolitică tradițională la o arhitectură web asincronă, orientată pe microservicii și procesare distribuită. Obiectivul fundamental a fost surmontarea blocajelor computaționale native ale limbajului Python - în principal limitarea impusă de \textit{Global Interpreter Lock} (GIL) - care paralizează execuția algoritmilor complecși de manipulare a matricelor gigapixel în scenarii de concurență web.
+
+Prin integrarea ecosistemului \textit{FastAPI}, capabil de managementul comunicațiilor I/O non-blocante, și delegarea calculului greu către un cluster de agenți executanți izolați (\textit{Celery Workers}) orchestrați printr-un broker de mesaje performant în RAM (\textit{Redis}), s-a obținut un sistem perfect decuplat. Această topologie a garantat faptul că interfața API nu cedează sub avalanșa de cereri simultane, menținându-și fluența și disponibilitatea absolută.
+
+Experimentele tehnice derulate și expuse în Capitolele de performanță au evidențiat o realitate arhitecturală critică: paralelizarea nu reprezintă o soluție universal valabilă. Măsurătorile empirice au dovedit că mecanismul de distribuire introduce costuri tranzacționale de rețea (latență IPC, costuri de deconstrucție și serializare) care devin o penalizare inacceptabilă pentru filtrele grafice banale. În contrast, pentru procesările intensive pur CPU-bound, precum operatorii numerici derivați (Sobel) rulați succesiv, delegarea asincronă este absolut esențială. De asemenea, a fost demonstrat și integrat conceptul avansat de memorie partajată POSIX (\textit{Shared Memory / Zero-Copy}), obliterând definitiv duplicarea redundantă a memoriei.
+
+Dincolo de fundamentul de infrastructură distribuită, izbucnirea asincronicității direct în interfața grafică (\textit{Frontend} React) printr-un sistem fluent de sondare (\textit{Short Polling}) consolidează o experiență de nivel comercial. Utilizatorul beneficiază de control vizual iterativ asupra parametrilor arhitecturii, monitorizare imediată a progresului cozilor de sarcini și acces garantat la produsele descărcabile finale, mascând cu succes complexitatea tehnologică extremă din spatele serverelor de fundal (\textit{backend}). 
+
+Așadar, arhitectura propusă servește nu doar ca o simplă aplicație web de manipulare a graficii digitale, ci ca un model demonstrativ stabil pentru ingineria sistemelor software de înaltă performanță. Aceasta validează principiul separării stricte a resurselor și oferă o fundație cloud-native pregătită oricând pentru a scala și a prelua tehnologii emergente, servind ca standard matur și scalabil de procesare digitală concurentă.
+
+\cleardoublepage
+\renewcommand{\bibname}{Bibliografie}
+\bibliographystyle{unsrt}
+\bibliography{referinte}
+
+
+\cleardoublepage
+\chapter*{Anexa 1. Codul Sursă al Aplicației}
+\addcontentsline{toc}{chapter}{Anexa 1. Codul Sursă al Aplicației}
+\markboth{Anexa 1}{Anexa 1}
+
+Această anexă prezintă secțiunile esențiale de cod sursă dezvoltate pentru implementarea lucrării. Au fost excluse fișierele de configurare standard, definițiile șabloanelor de design web (HTML/CSS) și importurile implicite ale framework-urilor pentru a evidenția exclusiv contribuția algoritmică și arhitecturală (matematica procesării și logica stărilor asincrone).
+
+\vspace{0.5cm}
+\textbf{1. Algoritmii Matematici (backend/algorithms.py)}
+
+Acest modul conține logica pură de procesare a blocurilor de pixeli (chunk-uri).
+\begin{lstlisting}[language=Python]
+import numpy as np
+import multiprocessing as mp
+import math
+
+try:
+    mp.set_start_method('spawn', force=True)
+except RuntimeError:
+    pass
+
+# - ALGORITMI MATEMATICI PENTRU PROCESAREA BLOCURILOR DE PIXELI -
+
+def algo_grayscale(chunk, params=None):
+    # formula standard grayscale: R*0.299 + G*0.587 + B*0.114
+    # input: matrice 3D (H, W, Canale)
+    # facem cateva calcule aiurea ca sa testam load-ul pe procesor
+    if len(chunk.shape) == 3 and chunk.shape[2] >= 3:
+        r, g, b = chunk[:, :, 0], chunk[:, :, 1], chunk[:, :, 2]
+        gray = 0.299 * r + 0.587 * g + 0.114 * b
+        for _ in range(5): # introducem o sarcina repetitiva pentru a testa procesorul
+            gray = np.sqrt(np.power(gray, 2))
+        res = np.stack((gray, gray, gray), axis=2)
+        return np.clip(res, 0, 255).astype(np.uint8)
+    return chunk
+
+def algo_invert(chunk, params=None):
+    # inversam culorile si solicitam procesorul suplimentar
+    res = 255 - chunk
+    for _ in range(5):
+        res = 255 - (255 - res)
+    return res.astype(np.uint8)
+
+def apply_kernel_3x3(chunk, kernel):
+    # adaugam padding ca sa nu stricam marginile
+    padded = np.pad(chunk, ((1,1), (1,1), (0,0)), mode='edge').astype(np.float32)
+    res = np.zeros_like(chunk, dtype=np.float32)
+    # extindem kernelul pe cele 3 canale RGB
+    k = kernel[:, :, np.newaxis]
+    for i in range(3):
+        for j in range(3):
+            res += padded[i:i+chunk.shape[0], j:j+chunk.shape[1]] * k[i, j]
+    return res
+
+def algo_gaussian_blur(chunk, params=None):
+    if params is None:
+        params = {}
+    iterations = params.get("iterations", 10)
+    
+    # definim matricea de convolutie pentru netezire
+    kernel = np.array([
+        [1, 2, 1],
+        [2, 4, 2],
+        [1, 2, 1]
+    ]) / 16.0
+    
+    # aplicam de "iterations" ori ca sa ingreunam CPU-ul
+    # aplicam filtrul succesiv pentru a creste efortul de calcul
+    res = chunk.copy()
+    for _ in range(iterations):
+        res = apply_kernel_3x3(res, kernel)
+    return np.clip(res, 0, 255).astype(np.uint8)
+
+def algo_sobel_edge(chunk, params=None):
+    # eliminam culorile pentru a extrage corect contururile
+    r, g, b = chunk[:, :, 0], chunk[:, :, 1], chunk[:, :, 2]
+    gray = 0.299 * r + 0.587 * g + 0.114 * b
+    gray_3d = np.stack((gray, gray, gray), axis=2)
+    
+    # matrici Sobel
+    kernel_x = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]])
+    kernel_y = np.array([[-1, -2, -1], [0, 0, 0], [1, 2, 1]])
+    
+    # repetam operatiunile pentru a permite masurarea timpilor
+    for _ in range(3):
+        gx = apply_kernel_3x3(gray_3d, kernel_x)
+        gy = apply_kernel_3x3(gray_3d, kernel_y)
+        mag = np.sqrt(gx**2 + gy**2)
+        
+    return np.clip(mag, 0, 255).astype(np.uint8)
+
+def algo_brightness(chunk, params=None):
+    if params is None:
+        params = {}
+    value = params.get("value", 0)
+    
+    # adaugam in chunk-uri mici pentru a simula timpul de procesare
+    add_val = value / 10.0
+    res = chunk.copy().astype(np.float32)
+    for _ in range(10): # dummy loop pentru a consuma cpu
+        res = res + add_val
+    return np.clip(res, 0, 255).astype(np.uint8)
+
+ALGORITHMS = {
+    "grayscale": algo_grayscale,
+    "invert": algo_invert,
+    "gaussian_blur": algo_gaussian_blur,
+    "brightness": algo_brightness,
+    "sobel_edge": algo_sobel_edge
+}
+
+# - EXECUTIE SECVENTIALA -
+
+def process_sequential(image_array, algo_name, params=None):
+    func = ALGORITHMS.get(algo_name)
+    if not func:
+        return image_array
+    return func(image_array, params=params)
+
+# - EXECUTIE PARALELA (Multiprocessing pe chunk-uri) -
+
+def process_chunk_wrapper(args):
+    chunk, algo_name, params = args
+    func = ALGORITHMS.get(algo_name)
+    if not func:
+        return chunk
+    return func(chunk, params=params)
+
+def process_parallel(image_array, algo_name, params=None, num_processes=4):
+    # impartim imaginea in fasii egale pe orizontala
+    height = image_array.shape[0]
+    chunk_size = math.ceil(height / num_processes)
+    
+    chunks = []
+    for i in range(num_processes):
+        start = i * chunk_size
+        end = min((i + 1) * chunk_size, height)
+        if start < height:
+            chunks.append((image_array[start:end], algo_name, params))
+            
+    # executam in paralel folosind Pool
+    with mp.Pool(processes=num_processes) as pool:
+        processed_chunks = pool.map(process_chunk_wrapper, chunks)
+        
+    # reasamblam imaginea
+    return np.vstack(processed_chunks)
+
+def process_parallel_with_pool(pool, image_array, algo_name, params=None, num_processes=4):
+    # impartim imaginea in sectiuni orizontale (linii)
+    height = image_array.shape[0]
+    chunk_size = math.ceil(height / num_processes)
+    chunks = []
+    for i in range(num_processes):
+        start = i * chunk_size
+        end = min((i + 1) * chunk_size, height)
+        if start < height:
+            chunks.append((image_array[start:end], algo_name, params))
+            
+    # folosim pool-ul primit ca parametru
+    processed_chunks = pool.map(process_chunk_wrapper, chunks)
+    # reasamblam imaginea
+    return np.vstack(processed_chunks)
+
+\end{lstlisting}
+
+\vspace{1cm}
+\textbf{2. Gestiunea Asincronă a Memoriei (backend/tasks.py)}
+
+Aici sunt definiți workerii Celery care preiau algoritmii și îi execută pe procese separate.
+\begin{lstlisting}[language=Python]
+import time
+from celery_worker import celery_app
+import os
+import json
+from PIL import Image
+import numpy as np
+from algorithms import process_sequential, process_parallel, process_parallel_with_pool
+
+@celery_app.task(bind=True)
+def process_image_task(self, file_path: str, operations: list, mode: str):
+    # definim functia asincrona rulata in fundal
+    # procesam lista de filtre ceruta de utilizator
+    # mod de executie: secvential/paralel/compare
+    if not os.path.exists(file_path):
+        return {"status": "error", "message": f"File not found: {file_path}"}
+    
+    try:
+        # incarcam imaginea si o convertim in array Numpy
+        img = Image.open(file_path).convert('RGB')
+        img_array = np.array(img)
+        
+        results = {}
+        
+        filename = os.path.basename(file_path)
+        processed_dir = os.path.join(os.path.dirname(file_path), "processed")
+        os.makedirs(processed_dir, exist_ok=True)
+        
+        def run_sequence(img_arr, ops, is_parallel):
+            start_time = time.time()
+            current_arr = img_arr.copy()
+            
+            if is_parallel:
+                import multiprocessing as mp
+                with mp.Pool(processes=4) as pool:
+                    for op in ops:
+                        op_name = op.get("name") if isinstance(op, dict) else op
+                        params = op.get("params", {}) if isinstance(op, dict) else {}
+                        current_arr = process_parallel_with_pool(pool, current_arr, op_name, params=params)
+            else:
+                for op in ops:
+                    op_name = op.get("name") if isinstance(op, dict) else op
+                    params = op.get("params", {}) if isinstance(op, dict) else {}
+                    current_arr = process_sequential(current_arr, op_name, params=params)
+                    
+            end_time = time.time()
+            return current_arr, end_time - start_time
+        
+        final_array = img_array
+        
+        if mode in ["sequential", "compare"]:
+            seq_arr, seq_time = run_sequence(img_array, operations, False)
+            results["sequential_time"] = round(seq_time, 4)
+            final_array = seq_arr
+            
+        if mode in ["parallel", "compare"]:
+            par_arr, par_time = run_sequence(img_array, operations, True)
+            results["parallel_time"] = round(par_time, 4)
+            final_array = par_arr
+            
+        if mode == "compare":
+            # calculam metricile de performanta paralela (Speedup si Eficienta)
+            # impartim la 4 considerand numarul de workeri activi din Celery
+            speedup = results["sequential_time"] / (results["parallel_time"] + 0.0001)
+            efficiency = speedup / 4.0
+            results["speedup"] = round(speedup, 2)
+            results["efficiency"] = round(efficiency, 2)
+            
+        # salvam poza modificata ca sa o poata lua React-ul
+        out_img = Image.fromarray(final_array)
+        output_path = os.path.join(processed_dir, f"{mode}_{filename}")
+        out_img.save(output_path)
+        
+        return {
+            "status": "success",
+            "message": f"Processed using {mode} mode",
+            "metrics": results,
+            "original": file_path,
+            "processed": output_path
+        }
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+\end{lstlisting}
+
+\textbf{3. API Gateway (backend/main.py)}
+
+Acestea sunt rutele centrale FastAPI (extrase din fișierul principal, omițând configurările de securitate CORS și inițializarea serverului).
+\begin{lstlisting}[language=Python]
+# extragem doar functiile efective de upload si status din aplicatie
+@app.post("/upload", status_code=202)
+async def upload_image(
+    files: List[UploadFile] = File(...), 
+    operations: str = Form('["grayscale"]'),
+    mode: str = Form("compare")
+):
+    # ruta de upload poze
+    if not os.path.exists(UPLOAD_DIR):
+        os.makedirs(UPLOAD_DIR, exist_ok=True)
+        
+    try:
+        # parse operations din JSON string
+        try:
+            ops_list = json.loads(operations)
+        except json.JSONDecodeError:
+            ops_list = ["grayscale"]
+            
+        results = []
+        
+        for file in files:
+            file_path = os.path.join(UPLOAD_DIR, file.filename)
+            
+            # salvam imaginea pe disk inainte de prelucrare
+            with open(file_path, "wb") as buffer:
+                shutil.copyfileobj(file.file, buffer)
+                
+            # trimitem asincron la celery fara sa blocam serverul
+            task = process_image_task.delay(file_path, ops_list, mode)
+            
+            results.append({
+                "filename": file.filename,
+                "task_id": task.id
+            })
+        
+        return {
+            "message": f"{len(files)} files uploaded and tasks submitted successfully",
+            "tasks": results
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/status/{task_id}")
+def get_task_status(task_id: str):
+    # ruta de status (polling) pt react
+    from celery.result import AsyncResult
+    from celery_worker import celery_app
+    
+    result = AsyncResult(task_id, app=celery_app)
+    
+    response = {
+        "task_id": task_id,
+        "status": result.status,
+    }
+    
+    if result.status == 'SUCCESS':
+        response["result"] = result.result
+    elif result.status == 'FAILURE':
+        response["error"] = str(result.result)
+        
+    return response
+
+\end{lstlisting}
+
+\textbf{4. Logica React pentru Sincronizare (frontend/src/App.jsx)}
+
+Am extras strict stările `useState` și metoda de Polling (`useEffect`) care menține legătura asincronă cu serverul, ignorând partea de vizual / randare UI (HTML).
+\begin{lstlisting}[language=Java]
+// extras doar logica de comunicare si stocare a starii in react
+function App() {
+  const [files, setFiles] = useState([])
+  const [tasks, setTasks] = useState({}) // state pentru track-uirea task-urilor
+  const [loading, setLoading] = useState(false)
+  
+  const [batchStartTime, setBatchStartTime] = useState(null)
+  const [batchEndTime, setBatchEndTime] = useState(null)
+  
+  const [selectedAlgos, setSelectedAlgos] = useState(['grayscale'])
+  const [algoParams, setAlgoParams] = useState({
+    gaussian_blur: { iterations: 10 },
+    brightness: { value: 0 }
+  })
+  const [executionMode, setExecutionMode] = useState('compare')
+
+  const handleFileChange = (e) => {
+    if (e.target.files) {
+      setFiles(Array.from(e.target.files))
+      setTasks({})
+    }
+  }
+
+  const toggleAlgo = (algoId) => {
+    setSelectedAlgos(prev => {
+      if (prev.includes(algoId)) {
+        return prev.filter(id => id !== algoId)
+      } else {
+        return [...prev, algoId]
+      }
+    })
+  }
+
+  const handleParamChange = (algoId, paramName, value) => {
+    setAlgoParams(prev => ({
+      ...prev,
+      [algoId]: {
+        ...prev[algoId],
+        [paramName]: Number(value)
+      }
+    }))
+  }
+
+  const handleUpload = async () => {
+    if (files.length === 0 || selectedAlgos.length === 0) return
+    
+    setLoading(true)
+    setTasks({})
+    setBatchStartTime(Date.now())
+    setBatchEndTime(null)
+    
+    const operationsPayload = selectedAlgos.map(algoId => {
+      if (algoId === 'gaussian_blur' || algoId === 'brightness') {
+        return { name: algoId, params: algoParams[algoId] }
+      }
+      return { name: algoId }
+    })
+    
+    const formData = new FormData()
+    files.forEach(file => {
+      formData.append('files', file)
+    })
+    formData.append('operations', JSON.stringify(operationsPayload))
+    formData.append('mode', executionMode)
+
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+      const response = await fetch(`${apiUrl}/upload`, {
+        method: 'POST',
+        body: formData,
+      })
+      
+      const data = await response.json()
+      if (data.tasks) {
+        const initialTasks = {}
+        data.tasks.forEach(t => {
+          initialTasks[t.task_id] = { 
+            status: 'PENDING', 
+            filename: t.filename 
+          }
+        })
+        setTasks(initialTasks)
+      }
+    } catch (error) {
+      console.error('A picat conexiunea cu serverul Python la upload:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    const pendingTaskIds = Object.keys(tasks).filter(id => tasks[id].status === 'PENDING')
+    if (pendingTaskIds.length === 0) return;
+    
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+    
+    const intervalId = setInterval(async () => {
+      const updates = {}
+      
+      for (const taskId of pendingTaskIds) {
+        try {
+          const response = await fetch(`${apiUrl}/status/${taskId}`)
+          const data = await response.json()
+          
+          if (data.status !== 'PENDING') {
+            updates[taskId] = { status: data.status }
+            
+            if (data.status === 'SUCCESS' && data.result) {
+              if (data.result.metrics) {
+                updates[taskId].metrics = data.result.metrics
+              }
+              if (data.result.original && data.result.processed) {
+                const originalPath = data.result.original.split('/uploads/')[1]
+                const processedPath = data.result.processed.split('/uploads/')[1]
+                const timestamp = new Date().getTime()
+                updates[taskId].images = {
+                  original: `${apiUrl}/uploads/${originalPath}?t=${timestamp}`,
+                  processed: `${apiUrl}/uploads/${processedPath}?t=${timestamp}`
+                }
+              }
+            } else if (data.status === 'FAILURE') {
+               updates[taskId].error = data.error
+            }
+          }
+        } catch (error) {
+          console.error(`Eroare la functia de polling (status check) pentru ID-ul ${taskId}:`, error)
+        }
+      }
+      
+      if (Object.keys(updates).length > 0) {
+        setTasks(prev => {
+          const next = { ...prev }
+          for (const [id, update] of Object.entries(updates)) {
+            next[id] = { ...next[id], ...update }
+          }
+          return next
+        })
+      }
+    }, 2000)
+
+    return () => clearInterval(intervalId)
+  }, [tasks])
+
+  useEffect(() => {
+    if (Object.keys(tasks).length > 0) {
+      const allDone = !Object.values(tasks).some(t => t.status === 'PENDING')
+      if (allDone && batchStartTime && !batchEndTime) {
+        setBatchEndTime(Date.now())
+      }
+    }
+  }, [tasks, batchStartTime, batchEndTime])
+
+  const hasPending = Object.values(tasks).some(t => t.status === 'PENDING')
+  
+  const taskValues = Object.values(tasks)
+  const isFinished = taskValues.length > 0 && !hasPending
+  
+  let totalSeq = 0
+  let totalPar = 0
+  let successCount = 0
+  
+  if (isFinished) {
+    taskValues.forEach(t => {
+      if (t.status === 'SUCCESS' && t.metrics) {
+        if (t.metrics.sequential_time) totalSeq += t.metrics.sequential_time
+        if (t.metrics.parallel_time) totalPar += t.metrics.parallel_time
+        successCount++
+      }
+    })
+  }
+  
+  const globalSpeedup = totalPar > 0 ? (totalSeq / totalPar).toFixed(2) : 0
+  const wallClockTime = batchEndTime && batchStartTime ? ((batchEndTime - batchStartTime) / 1000).toFixed(2) : 0
+
+\end{lstlisting}
+
+
+\cleardoublepage
+\chapter*{Anexa 2. Interfața Grafică și Fluxul de Utilizare}
+\addcontentsline{toc}{chapter}{Anexa 2. Interfața Grafică și Fluxul de Utilizare}
+\markboth{Anexa 2}{Anexa 2}
+
+Această anexă ilustrează vizual componentele principale ale interfeței cu utilizatorul (frontend-ul web) și modul în care acestea reacționează în mod asincron pe parcursul etapelor de selecție, așteptare (prin tehnica de \textit{polling}) și procesare finală a datelor. Adițional, este prezentat și panoul de monitorizare \textit{Flower}, care validează execuția sarcinilor distribuite la nivelul arhitecturii interne (backend).
+
+\vspace{1cm}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagini/ss_ui_init.png}
+    \caption{Starea inițială a aplicației web, prezentând meniul de configurare a filtrelor și zona de încărcare a fișierelor.}
+    \label{fig:anexa_ui_init}
+\end{figure}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagini/ss_ui_upload.png}
+    \caption{Interfața în faza de așteptare. Fiecărei imagini îi este atribuită starea PENDING pe durata prelucrării distribuite.}
+    \label{fig:anexa_ui_upload}
+\end{figure}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagini/ss_ui_results.png}
+    \caption{Sistemul finalizând execuția (starea SUCCESS). Se raportează accelerarea globală obținută și se prezintă comparația vizuală.}
+    \label{fig:anexa_ui_results}
+\end{figure}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagini/ss_flower_tasks.png}
+    \caption{Tabloul de bord Flower monitorizând în timp real sarcinile delegate către nodurile 	extit{Celery}. Se observă statusul operațiunilor și duratele de execuție.}
+    \label{fig:anexa_flower}
+\end{figure}
+
+\end{document}
