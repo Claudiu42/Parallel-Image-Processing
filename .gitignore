@@ -34,3 +34,8 @@ build/
 # Irrelevant Directories
 html2pdf/
 documentatie/temp_pascu/
+
+# Utility Python scripts
+/*.py
+documentatie/*.py
+documentatie/Documentatie_latex/*.py
